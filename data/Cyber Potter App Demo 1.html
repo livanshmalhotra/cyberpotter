@@ -1,0 +1,234 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cyber Potter App Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: prototype phone on the left, screen index and notes on the right; Admin CMS replaces the phone as a web panel */
+:root{--bg:#EEF0F6;--panel:#FFFFFF;--ink:#171A3A;--mute:#5B6085;--line:#D9DCEB;--brand:#2B2F8F;--brand-ink:#FFFFFF;--gold:#E8A317;--gold-soft:#FCEFCF;--ok:#1E8F6B;--ok-soft:#D9F2E8;--bad:#C93B3B;--bad-soft:#FBE0E0;--soft:#E7E9F7;--frame:#171A3A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D0F24;--panel:#171A38;--ink:#EEF0FF;--mute:#9A9FC8;--line:#2A2E5A;--brand:#8F94FF;--brand-ink:#0D0F24;--gold:#F2B73A;--gold-soft:#3A2F12;--ok:#4CD0A0;--ok-soft:#12362B;--bad:#FF7B7B;--bad-soft:#3E1A1A;--soft:#22264F;--frame:#05061A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D0F24;--panel:#171A38;--ink:#EEF0FF;--mute:#9A9FC8;--line:#2A2E5A;--brand:#8F94FF;--brand-ink:#0D0F24;--gold:#F2B73A;--gold-soft:#3A2F12;--ok:#4CD0A0;--ok-soft:#12362B;--bad:#FF7B7B;--bad-soft:#3E1A1A;--soft:#22264F;--frame:#05061A;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;margin:0;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{max-width:1080px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font-size:24px}.top p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:8px;font-weight:500;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
+.main{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+/* phone */
+.phone{width:min(100%,372px);margin:0 auto;background:var(--frame);border-radius:38px;padding:10px;box-shadow:0 18px 40px rgba(10,12,40,.28)}
+.screen{height:716px;max-height:86vh;min-height:560px;background:var(--panel);border-radius:30px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;font-size:11px;font-weight:700;padding:10px 20px 4px;color:var(--mute)}
+.body{flex:1;overflow-y:auto;padding:8px 18px 18px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.body.center{justify-content:center;align-items:center;text-align:center}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 14px 0}
+.bar h3{font-size:17px;flex:1}
+.ib{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;flex:none}
+.ib svg,.tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs{display:flex;border-top:1px solid var(--line);padding:6px 6px 10px}
+.tab{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);padding:4px}
+.tab[aria-current=true]{color:var(--brand);font-weight:700}
+.btn{border:0;background:var(--brand);color:var(--brand-ink);border-radius:12px;padding:13px 16px;font-weight:700;width:100%}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.gold{background:var(--gold);color:#171A3A}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel);text-align:left;width:100%}
+button.card{display:block}
+.sec{display:flex;justify-content:space-between;align-items:baseline}
+.sec h3{font-size:16px}.sec a,.sec button{font-size:12px;color:var(--brand);background:none;border:0;font-weight:700;padding:0}
+.hs{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scroll-snap-type:x mandatory}
+.hs>*{flex:none;scroll-snap-align:start}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.gold{background:var(--gold-soft);color:var(--ink)}
+.muted{color:var(--mute);font-size:13px;line-height:1.45}
+.alertc{width:236px;background:var(--bad-soft);border-color:transparent}
+.alertc b{display:block;margin:6px 0 4px;font-size:14px}
+.shortc{width:116px;height:164px;border-radius:14px;background:linear-gradient(160deg,var(--brand),#5A3FA8);color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;font-weight:700;border:0;text-align:left;position:relative}
+.shortc:before{content:"";position:absolute;top:10px;left:10px;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.topic{padding:12px;border-radius:12px;background:var(--soft);border:0;text-align:left;font-weight:700;font-size:13px}
+.field{display:flex;flex-direction:column;gap:5px;text-align:left;width:100%}
+.field label{font-size:12px;font-weight:700;color:var(--mute)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+.otp{display:flex;gap:8px;justify-content:center}.otp input{width:44px;text-align:center;font-size:20px;font-weight:700;padding:10px 0}
+.logo{width:84px;height:84px;border-radius:24px;background:var(--brand);display:grid;place-items:center;color:var(--brand-ink)}
+.logo svg{width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:8px;height:8px;border-radius:9px;background:var(--line)}.dots i.on{width:22px;background:var(--brand)}
+.art{width:170px;height:170px;border-radius:50%;background:var(--soft);display:grid;place-items:center}.art svg{width:84px;height:84px;stroke:var(--brand);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.opt{display:flex;gap:10px;align-items:center;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);width:100%;text-align:left;font-weight:500}
+.opt[aria-pressed=true]{border-color:var(--brand);background:var(--soft);font-weight:700}
+.opt:before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}
+.opt[aria-pressed=true]:before{border-color:var(--brand);background:radial-gradient(var(--brand) 45%,transparent 50%)}
+.chat{display:flex;flex-direction:column;gap:8px}
+.msg{max-width:84%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.45}
+.msg.bot{background:var(--soft);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--brand);color:var(--brand-ink);align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 11px;font-size:12px}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.45}
+.toast{position:absolute;left:18px;right:18px;bottom:78px;background:var(--ink);color:var(--panel);padding:10px 14px;border-radius:12px;font-size:13px;font-weight:500;z-index:5}
+.vid{height:190px;border-radius:14px;background:linear-gradient(160deg,var(--brand),#5A3FA8);display:grid;place-items:center}
+.vid span{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.vid span:after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.prog{height:5px;border-radius:5px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width 4s linear}
+/* side panel */
+.side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h2{font-size:18px;margin-bottom:6px}
+.jump{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.jump button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:12.5px}
+.jump button:hover{border-color:var(--brand)}
+.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:560px){.phase{grid-template-columns:1fr}}
+.phase div{background:var(--bg);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.5}
+.phase b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;margin-bottom:4px}
+/* admin */
+.admin{grid-column:1/-1;display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px}
+@media(max-width:820px){.admin{grid-template-columns:minmax(0,1fr)}}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:9px;color:var(--mute);font-weight:500}
+.nav button[aria-current=true]{background:var(--soft);color:var(--ink);font-weight:700}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .full{grid-column:1/-1}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
+th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.kpis div{background:var(--bg);border-radius:12px;padding:12px}.kpis b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-variant-numeric:tabular-nums}.kpis span{font-size:12px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+
+<div class="top">
+  <div><h1>Cyber Potter</h1><p>Clickable MVP prototype: 33 screens, plus the admin CMS. Sample content only.</p></div>
+  <div class="seg" role="group" aria-label="View"><button id="vApp" aria-pressed="true">Mobile app</button><button id="vAdm" aria-pressed="false">Admin CMS</button></div>
+</div>
+
+<div class="main" id="appView">
+  <div class="phone"><div class="screen" id="screen"></div></div>
+  <div class="side">
+    <div class="panel"><h2>Jump to a screen</h2><p class="muted" style="margin:0">Skips onboarding. Publish a scam alert in the Admin CMS and it appears on the app home.</p><div class="jump" id="jump"></div></div>
+    <div class="panel"><h2>Build scope</h2>
+      <div class="phase"><div><b>MVP (shown here)</b>Onboarding, OTP or guest, personalised feed, scam alerts, tips, shorts, search, chatbot, what-to-do, report, expert request, profile.</div><div><b>Phase 2</b>Learning modules, quizzes, badges, school codes and dashboards, family accounts, expert directory, internships.</div><div><b>Future</b>Link, message and screenshot checker, breach check, AI assistant.</div></div>
+    </div>
+  </div>
+</div>
+<div class="main" id="admView" hidden></div>
+
+<script>
+const I={
+ home:'<path d="M3 11l9-8 9 8v10H3z"/>',info:'<path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z"/><path d="M8 9h8M8 13h6"/>',
+ help:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+ bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',back:'<path d="M15 5l-7 7 7 7"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+ people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0114 0M16 4a3.5 3.5 0 010 7M18 20a6 6 0 00-3-5"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const S={alerts:[
+ {t:'Fake KYC update SMS',tag:'Banking',sev:'High',d:'A message says your bank account will be blocked today unless you click a link and update KYC.',do:['Do not click the link or call the number in the SMS','Open your bank app directly to check any notice','Report the SMS number on cybercrime.gov.in','If you shared details, call your bank and 1930 immediately']},
+ {t:'Part-time job offer on WhatsApp',tag:'Job scam',sev:'High',d:'Strangers offer Rs 5,000 a day for liking videos, then ask for a deposit to unlock earnings.',do:['Never pay to get a job','Block and report the number on WhatsApp','Keep screenshots as evidence','Report at cybercrime.gov.in']},
+ {t:'Fake courier delivery call',tag:'Impersonation',sev:'Medium',d:'A caller claims a parcel with illegal items is in your name and asks you to stay on a video call.',do:['Hang up. Police never conduct "digital arrest"','Do not share OTP, Aadhaar or card details','Tell a family member','Call 1930 if money was sent']}],
+ tips:[{t:'Never share your OTP',b:'No bank, courier or government office will ask for your OTP. If someone does, it is a scam. Hang up and call the official number yourself.'},{t:'Check the link before you tap',b:'Look at the full web address. Fake sites use small changes like paytm-support.in. When unsure, type the official address yourself.'},{t:'Turn on 2-step verification',b:'Add a second check to email, WhatsApp and social media. A stolen password alone then cannot open your account.'}],
+ shorts:['Spot a fake profile in 20 seconds','What to do if you get a loan-app threat','Safe gaming for teens','Digital arrest scam explained'],
+ topics:['Cyberbullying','Phishing','Online banking','Social media','Gaming safety','Privacy'],
+ user:{name:'Guest',guest:true,lang:'English',age:'18-24',notif:'Alerts only'},stack:[],cur:'splash',toast:'',chat:[{b:1,t:'Hi, I am the Cyber Potter assistant. Ask me about a scam, a suspicious message or what to do after an incident.'}]};
+const LANGS=['English','हिन्दी','தமிழ்','తెలుగు','বাংলা','मराठी'],AGES=['Under 13','13-17','18-24','25-45','46-60','60+'];
+const TABS={home:'Home',info:'Info',help:'Help',profile:'Profile'};
+const tabbar=a=>`<nav class="tabs" aria-label="Main">${[['home','home'],['info','info'],['help','help'],['profile','user']].map(([k,i])=>`<button class="tab" data-go="${k}" data-root="1" ${a===k?'aria-current="true"':''}>${ic(i)}${TABS[k]}</button>`).join('')}</nav>`;
+const bar=(t,r='')=>`<div class="bar"><button class="ib" data-back aria-label="Back">${ic('back')}</button><h3>${t}</h3>${r}</div>`;
+const st='<div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>';
+const alertCard=(a,i)=>`<button class="card alertc" data-go="alertD" data-i="${i}"><span class="pill bad">${a.sev}</span> <span class="pill">${a.tag}</span><b>${a.t}</b><span class="muted">${a.d.slice(0,70)}…</span></button>`;
+const R={
+splash:()=>({b:`<div class="logo">${ic('shield')}</div><h1 style="font-size:30px">Cyber Potter</h1><p class="muted">Your cyber-safety companion</p><div class="prog"style="width:120px"><i id="pg"></i></div>`,c:'center',auto:'onb0'}),
+onb0:()=>onb(0,'Stop cyberbullying','Learn how to spot, block and report online bullying and harassment.','people'),
+onb1:()=>onb(1,'Stay aware of the latest cybercrimes','Fresh scam alerts, explained in simple words.','warn'),
+onb2:()=>onb(2,'Know what to do and where to report','Step-by-step help after something goes wrong.','shield'),
+login:()=>({b:`<div class="logo">${ic('shield')}</div><h2>Welcome</h2><p class="muted">Sign in to get alerts and content made for you.</p><button class="btn" data-go="mobile">Continue with mobile number</button><button class="btn alt" data-guest>Explore as guest</button>`,c:'center'}),
+mobile:()=>({t:'Your mobile number',b:`<div class="field"><label for="ph">Mobile number</label><div class="row"><input style="width:62px" value="+91" aria-label="Country code" readonly><input id="ph" inputmode="numeric" maxlength="10" placeholder="98765 43210" value="9876543210"></div></div><p class="muted">We will send a 6-digit OTP. India numbers only for now.</p><button class="btn" data-go="otp">Get OTP</button>`}),
+otp:()=>({t:'Verify OTP',b:`<p class="muted">Enter the code sent to +91 98765 43210.</p><div class="otp">${[4,8,2,6,1,9].map(n=>`<input value="${n}" aria-label="digit">`).join('')}</div><button class="btn" data-go="lang">Verify</button><button class="btn ghost" data-toast="OTP resent">Resend OTP</button>`}),
+lang:()=>({t:'Choose language',b:`<p class="muted">More Indian languages are added over time.</p>${LANGS.map(l=>`<button class="opt" data-set="lang" data-v="${l}" aria-pressed="${S.user.lang===l}">${l}</button>`).join('')}<button class="btn" data-go="age">Next</button>`}),
+age:()=>({t:'Your age group',b:`<p class="muted">Content is matched to your age.</p><div class="grid">${AGES.map(a=>`<button class="opt" data-set="age" data-v="${a}" aria-pressed="${S.user.age===a}">${a}</button>`).join('')}</div><button class="btn" data-go="notif">Next</button>`}),
+notif:()=>({t:'Notifications',b:`${['All updates','Alerts only','None'].map(a=>`<button class="opt" data-set="notif" data-v="${a}" aria-pressed="${S.user.notif===a}">${a}</button>`).join('')}<button class="btn" data-signin>Start</button>`}),
+home:()=>({tab:'home',b:`<div class="row"><div style="flex:1"><div class="muted">${S.user.guest?'Browsing as guest':'Welcome back'}</div><h2 style="font-size:21px">Hi, ${S.user.name}</h2></div><button class="ib" data-go="alertL" aria-label="Alerts">${ic('bell')}</button></div>
+<button class="card" data-go="search" style="color:var(--mute)"><span class="row">${ic('search').replace('<svg','<svg width="16"')}Search scams, tips, topics</span></button>
+${S.user.guest?`<button class="card" data-go="login" style="background:var(--gold-soft);border-color:transparent"><b>Sign in for personal alerts</b><div class="muted">Guests see public content only.</div></button>`:''}
+<div class="sec"><h3>Scam alerts</h3><button data-go="alertL">See all</button></div><div class="hs">${S.alerts.map(alertCard).join('')}</div>
+<div class="sec"><h3>Quick cyber tips</h3></div>${S.tips.map((t,i)=>`<button class="card" data-go="tip" data-i="${i}"><b>${t.t}</b><div class="muted">${t.b.slice(0,60)}…</div></button>`).join('')}
+<div class="sec"><h3>Cyber shorts</h3></div><div class="hs">${S.shorts.map((s,i)=>`<button class="shortc" data-go="short" data-i="${i}">${s}</button>`).join('')}</div>
+<div class="sec"><h3>Explore topics</h3></div><div class="grid">${S.topics.map(t=>`<button class="topic" data-go="deep" data-v="${t}">${t}</button>`).join('')}</div>
+<div class="sec"><h3>For you · ${S.user.age}</h3></div><button class="card" data-go="deep" data-v="Phishing"><span class="pill ok">Matched to your age</span><b style="display:block;margin-top:6px">How to recognise a phishing message</b></button>`}),
+info:()=>({tab:'info',t:'Information hub',b:`<button class="card" data-go="search" style="color:var(--mute)">Search information</button><div class="grid">${S.topics.map(t=>`<button class="topic" data-go="deep" data-v="${t}">${t}</button>`).join('')}</div><div class="sec"><h3>Latest videos</h3></div>${S.shorts.map((s,i)=>`<button class="card" data-go="short" data-i="${i}"><b>${s}</b><div class="muted">Video · 1 min</div></button>`).join('')}`}),
+help:()=>({tab:'help',t:'Help',b:`<button class="card" data-go="chat"><span class="row">${ic('chat').replace('<svg','<svg width="22"')}<span><b>Cyber Potter chatbot</b><div class="muted">Ask anything about online safety</div></span></span></button>
+<button class="card" data-go="what" style="background:var(--bad-soft);border-color:transparent"><b>What do I do now?</b><div class="muted">Something went wrong. Get steps right away.</div></button>
+<button class="card" data-go="report"><b>Report cybercrime</b><div class="muted">Prepare your report and find official portals</div></button>
+<button class="card" data-go="expert"><b>Ask an expert</b><div class="muted">Send a question to a cyber-safety professional</div></button>
+<div class="card"><b>Emergency</b><div class="muted">Financial fraud helpline: <b style="color:var(--ink)">1930</b></div></div>`}),
+alertL:()=>({t:'Scam alerts',b:S.alerts.map((a,i)=>alertCard(a,i).replace('alertc','alertc" style="width:100%')).join('')}),
+alertD:()=>{const a=S.alerts[S.i];return{t:'Alert',b:`<div><span class="pill bad">${a.sev}</span> <span class="pill">${a.tag}</span></div><h2 style="font-size:21px">${a.t}</h2><p class="muted" style="font-size:14px">${a.d}</p><h3>What to do</h3><ol class="steps">${a.do.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn gold" data-go="report">Report this scam</button><button class="btn alt" data-toast="Link copied to share">Share with family</button>`}},
+tip:()=>{const t=S.tips[S.i];return{t:'Cyber tip',b:`<div class="art" style="align-self:center">${ic('lock').replace('<svg','<svg')}</div><h2 style="font-size:21px">${t.t}</h2><p style="font-size:15px;line-height:1.55;margin:0">${t.b}</p><button class="btn alt" data-go="deep" data-v="Privacy">Learn more</button>`}},
+short:()=>({t:'Cyber short',auto0:1,b:`<div class="vid" role="img" aria-label="Video player"><span></span></div><h2 style="font-size:19px">${S.shorts[S.i]}</h2><div class="prog"><i></i></div><p class="muted">Captions on. Audio available in ${S.user.lang}.</p><div class="row"><button class="btn alt" data-toast="Saved to your list">Save</button><button class="btn alt" data-toast="Link copied">Share</button></div>`}),
+deep:()=>({t:S.v,b:`<h2 style="font-size:21px">${S.v}</h2><p class="muted" style="font-size:14px">Short guides in plain language. Written for ${S.user.age} and reviewed by cybersecurity professionals.</p>${['What it is and how it happens','Warning signs to look for','How to protect yourself','If it already happened'].map(x=>`<button class="card" data-toast="Article opens here"><b>${x}</b><div class="muted">3 min read</div></button>`).join('')}`}),
+search:()=>({t:'Search',b:`<input id="q" placeholder="Try: OTP, job, loan, bullying" aria-label="Search" autofocus><div id="res" class="chat"></div>`}),
+chat:()=>({t:'Chatbot',b:`<div class="chat" id="msgs">${S.chat.map(m=>`<div class="msg ${m.b?'bot':'me'}">${m.t}</div>`).join('')}</div><div class="chips">${['Is this link safe?','I shared my OTP','Someone is bullying me'].map(c=>`<button data-ask="${c}">${c}</button>`).join('')}</div><div class="row"><input id="ci" placeholder="Type your question" aria-label="Message"><button class="ib" style="width:44px;height:44px;background:var(--brand);color:var(--brand-ink)" data-send aria-label="Send">➤</button></div>`}),
+what:()=>({t:'What happened?',b:`<p class="muted">Pick the closest match. We will show the steps.</p>${[['Money was taken','money'],['My account was hacked','hack'],['I am being bullied or threatened','bully'],['I clicked a suspicious link','link']].map(([l,k])=>`<button class="card" data-go="steps" data-v="${k}"><b>${l}</b></button>`).join('')}`}),
+steps:()=>{const m={money:['Money was taken',['Call 1930 now. The first hour matters most','Tell your bank to freeze the transaction','Save SMS, screenshots and transaction IDs','File a complaint on cybercrime.gov.in']],hack:['Account hacked',['Reset your password from the official app','Turn on 2-step verification','Log out of all devices','Warn your contacts']],bully:['Bullying or threats',['Do not reply or delete anything','Screenshot messages and profiles','Block and report in the app','Tell a trusted adult. Report to cybercrime.gov.in']],link:['Suspicious link clicked',['Disconnect from the internet','Change passwords from another device','Check bank and UPI activity','Run a security scan']]}[S.v];return{t:m[0],b:`<ol class="steps">${m[1].map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn gold" data-go="report">Report it</button><button class="btn alt" data-go="expert">Talk to an expert</button>`}},
+report:()=>({t:'Report cybercrime',b:`<h3>Prepare your report</h3><div class="card"><label class="row"><input type="checkbox" style="width:auto" checked> Screenshots of messages</label></div><div class="card"><label class="row"><input type="checkbox" style="width:auto" checked> Phone numbers or profile links</label></div><div class="card"><label class="row"><input type="checkbox" style="width:auto"> Transaction IDs and bank details</label></div><h3>Official resources</h3><div class="card"><b>Helpline 1930</b><div class="muted">Financial fraud, 24x7</div></div><div class="card"><b>cybercrime.gov.in</b><div class="muted">National Cyber Crime Reporting Portal</div></div>`}),
+expert:()=>({t:'Ask an expert',b:`<div class="field"><label for="et">Topic</label><select id="et"><option>Online fraud</option><option>Cyberbullying</option><option>Account security</option><option>Child safety</option></select></div><div class="field"><label for="eq">Your question</label><textarea id="eq" rows="4" placeholder="Describe what happened. Do not include passwords or OTPs."></textarea></div><button class="btn" data-go="expertD">Send request</button>`}),
+expertD:()=>({b:`<div class="logo" style="background:var(--ok)">${ic('shield')}</div><h2>Request sent</h2><p class="muted">Reference CP-2041. An expert will reply within 48 hours by notification.</p><button class="btn" data-go="home" data-root="1">Back to home</button>`,c:'center'}),
+profile:()=>({tab:'profile',t:'Profile',b:`<div class="row"><div class="art" style="width:64px;height:64px">${ic('user').replace('<svg','<svg width="28"')}</div><div><h2 style="font-size:19px">${S.user.name}</h2><div class="muted">${S.user.guest?'Guest':'+91 98765 43210'}</div></div></div><div class="card"><span class="muted">Language</span><br><b>${S.user.lang}</b></div><div class="card"><span class="muted">Age group</span><br><b>${S.user.age}</b></div><button class="btn alt" data-go="settings">Settings</button><button class="btn ghost" data-go="about">About Cyber Potter</button>${S.user.guest?'':'<button class="btn ghost" data-signout>Sign out</button>'}`}),
+settings:()=>({t:'Settings',b:`<div class="card row"><span style="flex:1">Senior Safety Mode<div class="muted">Larger text, simpler screens</div></span><input type="checkbox" style="width:auto" id="sen" aria-label="Senior mode"></div><div class="card row"><span style="flex:1">Push notifications<div class="muted">${S.user.notif}</div></span><input type="checkbox" style="width:auto" checked aria-label="Notifications"></div><button class="btn alt" data-go="lang">Change language</button>`}),
+about:()=>({t:'About',b:`<h2 style="font-size:20px">A student-led cyber-safety initiative</h2><p class="muted" style="font-size:14px">Cyber Potter turns cybersecurity into clear steps anyone can follow. Content is reviewed by industry professionals. Version 1.0 (MVP).</p>`})
+};
+function onb(i,t,d,icn){return{b:`<div class="art">${ic(icn)}</div><h2 style="font-size:22px">${t}</h2><p class="muted" style="font-size:14px">${d}</p><div class="dots">${[0,1,2].map(n=>`<i class="${n===i?'on':''}"></i>`).join('')}</div><div class="row" style="width:100%"><button class="btn ghost" data-go="login">Skip</button><button class="btn" data-go="${i<2?'onb'+(i+1):'login'}">${i<2?'Next':'Get started'}</button></div>`,c:'center'}}
+const root=document.getElementById('screen');let timer;
+function draw(){clearTimeout(timer);const s=R[S.cur]();
+ root.innerHTML=st+(s.t?bar(s.t):'')+`<div class="body ${s.c||''}">${s.b}</div>`+(s.tab?tabbar(s.tab):'')+(S.toast?`<div class="toast" role="status">${S.toast}</div>`:'');
+ if(s.auto){const p=document.getElementById('pg');setTimeout(()=>p&&(p.style.width='100%'),30);timer=setTimeout(()=>go(s.auto),1800)}
+ if(S.cur==='short'){const p=root.querySelector('.prog i');setTimeout(()=>p&&(p.style.width='100%'),30)}
+ if(S.cur==='search')bindSearch();
+ if(S.cur==='settings')document.getElementById('sen').onchange=e=>document.querySelector('.screen').style.fontSize=e.target.checked?'118%':'';
+ if(S.toast){const t=S.toast;setTimeout(()=>{if(S.toast===t){S.toast='';const e=root.querySelector('.toast');e&&e.remove()}},1800)}}
+function go(k,o={}){if(!o.noPush&&S.cur!==k)S.stack.push(S.cur);if(o.root)S.stack=[];S.cur=k;draw()}
+function bindSearch(){const q=document.getElementById('q'),r=document.getElementById('res');
+ const items=[...S.alerts.map((a,i)=>({t:a.t,k:'Scam alert',g:'alertD',i})),...S.tips.map((a,i)=>({t:a.t,k:'Tip',g:'tip',i})),...S.shorts.map((a,i)=>({t:a,k:'Video',g:'short',i})),...S.topics.map(a=>({t:a,k:'Topic',g:'deep',v:a}))];
+ const f=()=>{const v=q.value.toLowerCase();const m=items.filter(x=>!v||x.t.toLowerCase().includes(v)||x.k.toLowerCase().includes(v)).slice(0,8);r.innerHTML=m.length?m.map(x=>`<button class="card" data-go="${x.g}" data-i="${x.i??''}" data-v="${x.v??''}"><span class="pill">${x.k}</span><b style="display:block;margin-top:4px">${x.t}</b></button>`).join(''):'<p class="muted">No results. Ask the chatbot instead.</p>'};q.oninput=f;f()}
+function reply(t){const l=t.toLowerCase();return l.includes('otp')?'Never share your OTP with anyone. If you already did, call your bank and 1930 right away, then change your banking passwords.':l.includes('link')?'Do not open it. Check the full address, and if it asks for a login or payment, treat it as phishing. You can report it on cybercrime.gov.in.':l.includes('bull')?'You are not alone. Do not reply. Screenshot the messages, block the person and tell a trusted adult. I can show you where to report.':'I can help with scams, links, accounts and bullying. Try "What do I do now?" in the Help tab for step-by-step guidance.'}
+root.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;const d=el.dataset;
+ if('back' in d){const p=S.stack.pop();if(p){S.cur=p;draw()}return}
+ if('guest' in d){S.user={...S.user,name:'Guest',guest:true};S.stack=[];S.cur='home';draw();return}
+ if('signin' in d){S.user={...S.user,name:'Aarav',guest:false};S.stack=[];S.cur='home';draw();return}
+ if('signout' in d){S.user={...S.user,name:'Guest',guest:true};S.stack=[];S.cur='home';draw();return}
+ if(d.set){S.user[d.set]=d.v;root.querySelectorAll(`[data-set="${d.set}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===d.v));return}
+ if(d.toast){S.toast=d.toast;draw();return}
+ if('ask' in d){S.chat.push({t:d.ask},{b:1,t:reply(d.ask)});draw();return}
+ if('send' in d){const i=document.getElementById('ci');if(i.value.trim()){S.chat.push({t:i.value},{b:1,t:reply(i.value)});draw()}return}
+ if(d.go){if(d.i!==undefined&&d.i!=='')S.i=+d.i;if(d.v)S.v=d.v;go(d.go,{root:!!d.root})}});
+const J=[['Splash','splash'],['Onboarding','onb0'],['Login','login'],['OTP','otp'],['Language','lang'],['Age group','age'],['Home','home'],['Info hub','info'],['Search','search'],['Scam alerts','alertL'],['Alert detail','alertD'],['Cyber tip','tip'],['Short video','short'],['Help hub','help'],['Chatbot','chat'],['What happened?','what'],['Report cybercrime','report'],['Ask an expert','expert'],['Profile','profile'],['Settings','settings']];
+document.getElementById('jump').innerHTML=J.map(([l,k])=>`<button data-j="${k}">${l}</button>`).join('');
+document.getElementById('jump').onclick=e=>{const k=e.target.dataset.j;if(!k)return;if(['home','info','help','profile'].includes(k)||k==='splash')S.stack=[];else if(S.stack.length===0)S.stack=['home'];if(k!=='splash'&&S.user.guest&&S.cur==='splash')S.user={...S.user,name:'Aarav',guest:false};S.i=S.i||0;S.cur=k;draw()};
+/* Admin CMS */
+const adm=document.getElementById('admView'),A={items:[{t:'Fake KYC update SMS',k:'Scam alert',a:'All',u:'All',l:'English',s:'Published'},{t:'Never share your OTP',k:'Tip',a:'All',u:'Senior',l:'हिन्दी',s:'Published'},{t:'Safe gaming for teens',k:'Video',a:'13-17',u:'Student',l:'English',s:'Scheduled'}],tab:'Content'};
+function drawAdm(){const rows=A.items.map(x=>`<tr><td><b>${x.t}</b></td><td>${x.k}</td><td>${x.a} · ${x.u}</td><td>${x.l}</td><td><span class="pill ${x.s==='Published'?'ok':x.s==='Draft'?'':'gold'}">${x.s}</span></td></tr>`).join('');
+ const body={Content:`<div class="panel"><h2>Publish content</h2><form class="form" id="cf"><div class="field"><label for="ck">Type</label><select id="ck"><option>Scam alert</option><option>Tip</option><option>Video</option><option>Article</option></select></div><div class="field"><label for="cl">Language</label><select id="cl">${LANGS.map(l=>`<option>${l}</option>`).join('')}</select></div><div class="field full"><label for="ct">Title</label><input id="ct" value="Fake electricity bill disconnection call" required></div><div class="field full"><label for="cb">Body</label><textarea id="cb" rows="3">Callers threaten to cut power tonight unless you pay through a link. Hang up and check your bill on the official app.</textarea></div><div class="field"><label for="ca">Age group</label><select id="ca"><option>All</option>${AGES.map(a=>`<option>${a}</option>`).join('')}</select></div><div class="field"><label for="cu">User type</label><select id="cu"><option>All</option><option>Student</option><option>Parent</option><option>Senior</option></select></div><div class="field"><label for="cs">Status</label><select id="cs"><option>Published</option><option>Draft</option><option>Scheduled</option></select></div><div class="field"><label for="cd">Schedule</label><input type="datetime-local" id="cd"></div><div class="full row"><button class="btn" style="width:auto" type="submit">Save</button><span class="muted" id="cm"></span></div></form></div><div class="panel tw"><h2>All content</h2><table><thead><tr><th>Title</th><th>Type</th><th>Audience</th><th>Language</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`,
+ Requests:`<div class="panel tw"><h2>Expert requests</h2><table><thead><tr><th>Ref</th><th>Topic</th><th>Question</th><th>Status</th></tr></thead><tbody><tr><td>CP-2041</td><td>Online fraud</td><td>Paid Rs 2,000 for a job offer…</td><td><span class="pill gold">New</span></td></tr><tr><td>CP-2040</td><td>Cyberbullying</td><td>Classmates made a fake profile…</td><td><span class="pill ok">Replied</span></td></tr></tbody></table></div>`,
+ Users:`<div class="panel tw"><h2>Users</h2><table><thead><tr><th>Mobile</th><th>Age</th><th>Language</th><th>Type</th></tr></thead><tbody><tr><td>+91 98••• ••210</td><td>18-24</td><td>English</td><td>Registered</td></tr><tr><td>+91 90••• ••671</td><td>60+</td><td>हिन्दी</td><td>Registered</td></tr><tr><td>Guest</td><td>-</td><td>English</td><td>Guest</td></tr></tbody></table></div>`,
+ Analytics:`<div class="kpis"><div><b>12,480</b><span>Installs</span></div><div><b>4,120</b><span>Weekly active</span></div><div><b>38%</b><span>Alert open rate</span></div><div><b>212</b><span>Expert requests</span></div></div><div class="panel"><h2>Most viewed</h2><p class="muted">Fake KYC update SMS · Never share your OTP · Digital arrest scam explained</p></div>`}[A.tab];
+ adm.innerHTML=`<div class="admin"><div class="panel nav" role="tablist">${['Content','Requests','Users','Analytics'].map(t=>`<button data-t="${t}" ${A.tab===t?'aria-current="true"':''}>${t}</button>`).join('')}</div><div style="display:flex;flex-direction:column;gap:18px;min-width:0">${body}</div></div>`;
+ const f=document.getElementById('cf');if(f)f.onsubmit=e=>{e.preventDefault();const g=i=>document.getElementById(i).value,k=g('ck'),t=g('ct'),s=g('cs');A.items.unshift({t,k,a:g('ca'),u:g('cu'),l:g('cl'),s});
+  if(k==='Scam alert'&&s==='Published')S.alerts.unshift({t,tag:'New',sev:'High',d:g('cb'),do:['Do not click links or share OTP','Verify on the official app or website','Report on cybercrime.gov.in','Call 1930 if money was lost']});
+  if(k==='Tip'&&s==='Published')S.tips.unshift({t,b:g('cb')});
+  drawAdm();document.getElementById('cm').textContent=s==='Published'?'Published. Check the app home.':'Saved as '+s.toLowerCase();draw()}}
+adm.onclick=e=>{const t=e.target.dataset.t;if(t){A.tab=t;drawAdm()}};
+const vA=document.getElementById('vApp'),vD=document.getElementById('vAdm');
+function view(a){document.getElementById('appView').hidden=!a;adm.hidden=a;vA.setAttribute('aria-pressed',a);vD.setAttribute('aria-pressed',!a);if(!a)drawAdm()}
+vA.onclick=()=>view(true);vD.onclick=()=>view(false);
+draw();
+</script>
+
+</body></html>

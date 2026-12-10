@@ -1,0 +1,2329 @@
+[
+  {
+    "id": "a_kyc",
+    "type": "alert",
+    "categoryId": "banking",
+    "severity": "urgent",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "kyc",
+      "bank",
+      "sms",
+      "account blocked",
+      "link",
+      "pan",
+      "aadhaar",
+      "update"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": "g_link",
+    "updatedAt": "2026-12-04T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Fake \"KYC update\" messages",
+        "summary": "An SMS or WhatsApp says your bank account will be blocked today unless you update KYC through a link.",
+        "sections": [
+          {
+            "heading": "What's happening",
+            "body": "Scammers are sending messages that look like they come from your bank. They say your account, card or UPI will be blocked within hours unless you \"update KYC\" by tapping a link or calling a number.",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "How it works",
+            "bullets": [
+              "The link opens a website that looks like your bank.",
+              "It asks for your customer ID, password, card details or OTP.",
+              "Scammers use these details right away to take money from your account."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Warning signs",
+            "bullets": [
+              "Pressure to act \"today\" or \"within 24 hours\".",
+              "A link that is not your bank's official website.",
+              "A message from a normal mobile number instead of your bank's sender name.",
+              "Spelling mistakes or odd wording."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "What not to do",
+            "bullets": [
+              "Don't tap the link or call the number in the message.",
+              "Don't share your OTP, PIN, password or card details with anyone.",
+              "Don't install any app the message or caller asks you to install."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "If you've already interacted",
+            "bullets": [
+              "If money has left your account, call 1930 now.",
+              "Call your bank on the number printed on your card or in the official app, and ask them to block your card and account access.",
+              "Change your net banking password from the official app.",
+              "Keep the message and take screenshots as evidence."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "Where to report",
+            "body": "Report the message on Sanchar Saathi (Chakshu). If you lost money, call 1930 and file a complaint at cybercrime.gov.in.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      },
+      "hi": {
+        "title": "नकली \"KYC अपडेट\" मैसेज",
+        "summary": "SMS या WhatsApp पर कहा जाता है कि लिंक से KYC अपडेट न करने पर आज ही आपका बैंक खाता बंद हो जाएगा।",
+        "sections": [
+          {
+            "heading": "क्या हो रहा है",
+            "body": "ठग ऐसे मैसेज भेज रहे हैं जो आपके बैंक से आए हुए लगते हैं। उनमें लिखा होता है कि कुछ ही घंटों में आपका खाता, कार्ड या UPI बंद हो जाएगा, जब तक आप लिंक पर टैप करके या किसी नंबर पर कॉल करके \"KYC अपडेट\" नहीं करते।",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "यह कैसे काम करता है",
+            "bullets": [
+              "लिंक एक ऐसी वेबसाइट खोलता है जो आपके बैंक जैसी दिखती है।",
+              "वह आपकी कस्टमर ID, पासवर्ड, कार्ड की जानकारी या OTP माँगती है।",
+              "ठग इस जानकारी से तुरंत आपके खाते से पैसे निकाल लेते हैं।"
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "चेतावनी के संकेत",
+            "bullets": [
+              "\"आज ही\" या \"24 घंटे के अंदर\" कुछ करने का दबाव।",
+              "ऐसा लिंक जो आपके बैंक की आधिकारिक वेबसाइट नहीं है।",
+              "बैंक के नाम की जगह किसी आम मोबाइल नंबर से आया मैसेज।"
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "क्या न करें",
+            "bullets": [
+              "मैसेज में दिए लिंक पर टैप न करें और उस नंबर पर कॉल न करें।",
+              "अपना OTP, PIN, पासवर्ड या कार्ड की जानकारी किसी को न बताएँ।",
+              "मैसेज या कॉल करने वाले के कहने पर कोई ऐप इंस्टॉल न करें।"
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "अगर आप जवाब दे चुके हैं",
+            "bullets": [
+              "अगर खाते से पैसे कट गए हैं, तो तुरंत 1930 पर कॉल करें।",
+              "कार्ड पर छपे नंबर या आधिकारिक ऐप से बैंक को कॉल करें और कार्ड व खाता ब्लॉक करवाएँ।",
+              "आधिकारिक ऐप से अपना नेट बैंकिंग पासवर्ड बदलें।",
+              "मैसेज संभालकर रखें और सबूत के लिए स्क्रीनशॉट लें।"
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "कहाँ शिकायत करें",
+            "body": "मैसेज की शिकायत संचार साथी (चक्षु) पर करें। पैसे गए हैं तो 1930 पर कॉल करें और cybercrime.gov.in पर शिकायत दर्ज करें।",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "a_digital_arrest",
+    "type": "alert",
+    "categoryId": "impersonation",
+    "severity": "urgent",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "digital arrest",
+      "police",
+      "cbi",
+      "customs",
+      "courier",
+      "parcel",
+      "video call",
+      "drugs",
+      "ed",
+      "narcotics"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": "g_money",
+    "updatedAt": "2026-12-03T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "\"Digital arrest\" video calls",
+        "summary": "Callers pretending to be police, CBI or customs say you are under \"digital arrest\" and must pay to clear your name.",
+        "sections": [
+          {
+            "heading": "What's happening",
+            "body": "A caller says a parcel in your name contains drugs or fake passports, or that your Aadhaar was used in a crime. They move you to a video call with people in uniform, tell you not to speak to anyone, and demand money to \"verify\" or \"settle\" the case.",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "How it works",
+            "bullets": [
+              "It often starts with an automated call about a courier, phone number or bank account.",
+              "You are \"transferred\" to a fake officer who shows fake ID or documents.",
+              "They keep you on camera for hours so you can't check with family.",
+              "They ask you to move money to a \"safe\" or \"RBI verification\" account."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Warning signs",
+            "bullets": [
+              "Real police never arrest anyone over a video call. \"Digital arrest\" does not exist in Indian law.",
+              "Being told to keep it secret from family.",
+              "Threats of immediate arrest if you hang up.",
+              "Any request to transfer money to \"verify\" your account."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "What not to do",
+            "bullets": [
+              "Don't stay on the call. Hang up.",
+              "Don't transfer money or share Aadhaar, PAN or bank details.",
+              "Don't install screen-sharing apps."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "If you've already interacted",
+            "bullets": [
+              "If you sent money, call 1930 immediately.",
+              "Tell a family member or friend what happened.",
+              "Save the caller's number, screenshots and any transaction IDs."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "Where to report",
+            "body": "Call 1930 and file a complaint at cybercrime.gov.in. Report the number on Sanchar Saathi (Chakshu).",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      },
+      "hi": {
+        "title": "\"डिजिटल अरेस्ट\" वीडियो कॉल",
+        "summary": "पुलिस, CBI या कस्टम अधिकारी बनकर ठग कहते हैं कि आप \"डिजिटल अरेस्ट\" में हैं और नाम साफ़ करने के लिए पैसे देने होंगे।",
+        "sections": [
+          {
+            "heading": "क्या हो रहा है",
+            "body": "कॉल करने वाला कहता है कि आपके नाम के पार्सल में ड्रग्स हैं या आपके आधार का इस्तेमाल किसी अपराध में हुआ है। फिर वीडियो कॉल पर वर्दी पहने लोग आते हैं, किसी से बात न करने को कहते हैं, और केस \"निपटाने\" के लिए पैसे माँगते हैं।",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "यह कैसे काम करता है",
+            "bullets": [
+              "शुरुआत अक्सर कूरियर या बैंक खाते के बारे में एक ऑटोमेटेड कॉल से होती है।",
+              "आपको एक नकली अधिकारी से जोड़ा जाता है जो नकली पहचान पत्र दिखाता है।",
+              "वे आपको घंटों कैमरे पर रखते हैं ताकि आप परिवार से बात न कर सकें।"
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "चेतावनी के संकेत",
+            "bullets": [
+              "असली पुलिस वीडियो कॉल पर किसी को गिरफ़्तार नहीं करती। \"डिजिटल अरेस्ट\" जैसा कुछ नहीं होता।",
+              "परिवार से बात छिपाने को कहा जाना।",
+              "पैसे \"वेरिफ़ाई\" करने के लिए ट्रांसफ़र करने को कहा जाना।"
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "क्या न करें",
+            "bullets": [
+              "कॉल पर न रुकें। फ़ोन काट दें।",
+              "पैसे ट्रांसफ़र न करें और आधार, PAN या बैंक की जानकारी न दें।",
+              "स्क्रीन शेयर करने वाले ऐप इंस्टॉल न करें।"
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "अगर आप जवाब दे चुके हैं",
+            "bullets": [
+              "अगर पैसे भेज दिए हैं, तो तुरंत 1930 पर कॉल करें।",
+              "परिवार के किसी सदस्य या दोस्त को बताएँ।",
+              "नंबर, स्क्रीनशॉट और ट्रांज़ैक्शन ID संभालकर रखें।"
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "कहाँ शिकायत करें",
+            "body": "1930 पर कॉल करें और cybercrime.gov.in पर शिकायत दर्ज करें। नंबर की शिकायत संचार साथी (चक्षु) पर करें।",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "a_task_job",
+    "type": "alert",
+    "categoryId": "jobs",
+    "severity": "important",
+    "audience": {
+      "all": false,
+      "userTypes": [
+        "student",
+        "youngAdult",
+        "general"
+      ],
+      "ageBands": []
+    },
+    "keywords": [
+      "job",
+      "part time",
+      "task",
+      "telegram",
+      "whatsapp",
+      "like videos",
+      "review",
+      "work from home",
+      "deposit"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": "g_money",
+    "updatedAt": "2026-12-02T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Paid \"task\" jobs on WhatsApp and Telegram",
+        "summary": "Strangers offer easy money for liking videos or writing reviews, then ask you to deposit money to \"unlock\" your earnings.",
+        "sections": [
+          {
+            "heading": "What's happening",
+            "body": "You get a message offering ₹3,000–₹5,000 a day for simple tasks. The first few tasks pay small amounts so it feels real. Then you're added to a Telegram group and asked to \"invest\" or \"prepay\" to get bigger tasks. Your money is never returned.",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "How it works",
+            "bullets": [
+              "Small early payouts build trust.",
+              "A fake dashboard shows growing earnings you can't withdraw.",
+              "Each withdrawal attempt needs a new \"tax\" or \"fee\"."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Warning signs",
+            "bullets": [
+              "A job you never applied for.",
+              "Pay that is far too high for the work.",
+              "Any request to pay money to get or keep a job."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "What not to do",
+            "bullets": [
+              "Never pay to get a job or to withdraw earnings.",
+              "Don't share your bank or UPI details with a \"recruiter\".",
+              "Don't send more money to \"recover\" what you lost."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "If you've already interacted",
+            "bullets": [
+              "If you paid, call 1930 as soon as possible.",
+              "Save chats, group names, UPI IDs and transaction IDs.",
+              "Block and report the accounts in the app."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "Where to report",
+            "body": "Call 1930 and file a complaint at cybercrime.gov.in.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "a_upi_collect",
+    "type": "alert",
+    "categoryId": "upi",
+    "severity": "important",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "upi",
+      "collect request",
+      "receive money",
+      "qr",
+      "pin",
+      "olx",
+      "refund",
+      "gpay",
+      "phonepe",
+      "paytm"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": "g_money",
+    "updatedAt": "2026-11-30T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "\"Scan to receive money\" UPI tricks",
+        "summary": "A buyer or \"refund agent\" sends a QR code or payment request and says entering your PIN will credit money to you.",
+        "sections": [
+          {
+            "heading": "What's happening",
+            "body": "When you sell something online or wait for a refund, someone sends a QR code or a UPI request. They say you'll receive money once you enter your PIN. In fact, entering the PIN sends money out of your account.",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "How it works",
+            "bullets": [
+              "Scammers pose as buyers, delivery staff or customer-care agents.",
+              "They send a \"collect request\" or QR code that is really a payment.",
+              "They rush you so you don't read the screen carefully."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Warning signs",
+            "bullets": [
+              "Being asked to enter your UPI PIN to receive money.",
+              "A \"refund\" that needs you to scan something.",
+              "A buyer who agrees to your price without any questions and is in a hurry."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "What not to do",
+            "bullets": [
+              "You never need your UPI PIN to receive money. Don't enter it.",
+              "Don't scan QR codes sent by strangers.",
+              "Don't search for \"customer care\" numbers on the internet. Use the official app."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "If you've already interacted",
+            "bullets": [
+              "Call 1930 straight away if money left your account.",
+              "Report the transaction in your UPI app's help section.",
+              "Save the UPI ID, phone number and transaction ID."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "Where to report",
+            "body": "Call 1930 and file a complaint at cybercrime.gov.in.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "a_gaming_currency",
+    "type": "alert",
+    "categoryId": "gaming",
+    "severity": "important",
+    "audience": {
+      "all": false,
+      "userTypes": [],
+      "ageBands": [
+        "a11to13",
+        "a14to15",
+        "a16to18",
+        "a19to25"
+      ]
+    },
+    "keywords": [
+      "game",
+      "gaming",
+      "free diamonds",
+      "uc",
+      "skins",
+      "robux",
+      "free fire",
+      "bgmi",
+      "roblox",
+      "minecraft"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": "g_hacked",
+    "updatedAt": "2026-11-29T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "\"Free diamonds and skins\" links",
+        "summary": "Links promising free game currency or rare skins steal your game account and sometimes your parents' payment details.",
+        "sections": [
+          {
+            "heading": "What's happening",
+            "body": "Posts, comments and in-game chats share links for free diamonds, UC, Robux or skins. The site asks you to log in with your game or social account, or to \"verify\" with a parent's card. Then your account is taken over.",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "How it works",
+            "bullets": [
+              "A fake site copies the look of the game's login page.",
+              "It asks for your password or a one-time code.",
+              "Some ask you to install an app or pay a small \"verification fee\"."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Warning signs",
+            "bullets": [
+              "Anything that offers free paid currency.",
+              "A website that isn't the official game store.",
+              "Requests for your password, OTP or a card number."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "What not to do",
+            "bullets": [
+              "Don't log in through links in chats or comments.",
+              "Don't share your password or OTP with \"teammates\" or \"moderators\".",
+              "Don't use a parent's card without asking them."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "If you've already interacted",
+            "bullets": [
+              "Change your game and email passwords now.",
+              "Turn on 2-step verification.",
+              "Tell a parent or trusted adult, especially if a card was used."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "Where to report",
+            "body": "Report the account or link inside the game. If money was taken, call 1930 with a parent.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "a_voice_clone",
+    "type": "alert",
+    "categoryId": "ai",
+    "severity": "important",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "voice",
+      "ai",
+      "clone",
+      "deepfake",
+      "family emergency",
+      "accident",
+      "relative",
+      "urgent money"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": "g_deepfake",
+    "updatedAt": "2026-11-27T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "AI voice calls from \"family\"",
+        "summary": "Scammers use AI to copy a relative's voice and call asking for urgent money after an \"accident\" or \"arrest\".",
+        "sections": [
+          {
+            "heading": "What's happening",
+            "body": "With just a few seconds of someone's voice from social media, AI tools can create a convincing copy. Scammers call parents and grandparents, crying or panicking, and ask for money to be sent right away.",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "How it works",
+            "bullets": [
+              "The call comes from an unknown number, often late at night.",
+              "The \"relative\" says they can't talk long and asks you not to tell anyone.",
+              "A second person may join, claiming to be a police officer or doctor."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Warning signs",
+            "bullets": [
+              "Extreme urgency and secrecy.",
+              "A new or unknown number.",
+              "The caller avoids questions only the real person would know."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "What not to do",
+            "bullets": [
+              "Don't send money during the call.",
+              "Don't share OTPs or bank details."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "If you've already interacted",
+            "bullets": [
+              "Hang up and call your relative on the number you already have.",
+              "Agree a family \"safe word\" to use in emergencies.",
+              "If you sent money, call 1930 immediately."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "Where to report",
+            "body": "Call 1930 if money was sent, and file a complaint at cybercrime.gov.in.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "a_electricity",
+    "type": "alert",
+    "categoryId": "phishing",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "electricity",
+      "bill",
+      "power cut",
+      "disconnection",
+      "sms",
+      "apk",
+      "app"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": "g_link",
+    "updatedAt": "2026-11-23T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Electricity \"disconnection tonight\" SMS",
+        "summary": "A message says your power will be cut tonight because of an unpaid bill and gives a number to call.",
+        "sections": [
+          {
+            "heading": "What's happening",
+            "body": "The caller asks you to pay a small amount through a link or to install an app to \"update\" your bill. The app lets them see your screen and read your OTPs.",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "How it works",
+            "bullets": [
+              "Fear of losing power makes people act quickly.",
+              "A \"small\" payment link collects your card details.",
+              "Screen-sharing apps give scammers control of your phone."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Warning signs",
+            "bullets": [
+              "Sent from a personal mobile number.",
+              "Threatens disconnection the same night.",
+              "Asks you to install an app."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "What not to do",
+            "bullets": [
+              "Don't call the number in the SMS.",
+              "Don't install apps a caller suggests."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "If you've already interacted",
+            "bullets": [
+              "Uninstall any app you installed and restart your phone.",
+              "Call your bank to block your card if you entered its details.",
+              "Check your bill on the electricity board's official app or website."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "Where to report",
+            "body": "Report the SMS on Sanchar Saathi (Chakshu). If money was taken, call 1930.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "t_otp",
+    "type": "tip",
+    "categoryId": "banking",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "otp",
+      "one time password",
+      "code",
+      "bank",
+      "share"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-12-01T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Never share your OTP",
+        "summary": "No bank, courier or government office will ever ask for your OTP. If someone does, it is a scam.",
+        "sections": [
+          {
+            "heading": "Why it matters",
+            "body": "An OTP is the final key to your account. Whoever has it can approve payments or log in as you.",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "What to do",
+            "bullets": [
+              "Read the whole OTP message. It often says what the code is for.",
+              "If anyone asks for it, hang up.",
+              "Call the official number yourself, from the bank's app or the back of your card."
+            ],
+            "tone": "action"
+          }
+        ],
+        "frames": []
+      },
+      "hi": {
+        "title": "अपना OTP कभी न बताएँ",
+        "summary": "कोई बैंक, कूरियर या सरकारी दफ़्तर आपका OTP कभी नहीं माँगता। अगर कोई माँगे, तो यह धोखा है।",
+        "sections": [
+          {
+            "heading": "यह क्यों ज़रूरी है",
+            "body": "OTP आपके खाते की आख़िरी चाबी है। जिसके पास यह है, वह आपके नाम से पेमेंट कर सकता है या लॉग इन कर सकता है।",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "क्या करें",
+            "bullets": [
+              "पूरा OTP मैसेज पढ़ें। उसमें अक्सर लिखा होता है कि कोड किस काम का है।",
+              "अगर कोई इसे माँगे, तो फ़ोन काट दें।",
+              "बैंक के ऐप या कार्ड के पीछे लिखे आधिकारिक नंबर पर ख़ुद कॉल करें।"
+            ],
+            "tone": "action"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "t_link",
+    "type": "tip",
+    "categoryId": "phishing",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "link",
+      "url",
+      "website",
+      "phishing",
+      "check"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-11-29T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Check the link before you tap",
+        "summary": "Fake sites use tiny changes like \"sbi-kyc-update.in\". When unsure, type the official address yourself.",
+        "sections": [
+          {
+            "heading": "Look closely",
+            "bullets": [
+              "Read the full web address, not just the start.",
+              "Watch for extra words, hyphens or swapped letters.",
+              "A padlock icon does not mean a site is genuine."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Safer habit",
+            "body": "Open the official app or type the address you know. Don't log in through links in messages.",
+            "bullets": [],
+            "tone": "action"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "t_2sv",
+    "type": "tip",
+    "categoryId": "accounts",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "2fa",
+      "two factor",
+      "two step",
+      "verification",
+      "password",
+      "security"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-11-26T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Turn on 2-step verification",
+        "summary": "Add a second check to WhatsApp, email and social media. A stolen password alone can't open your account.",
+        "sections": [
+          {
+            "heading": "Where to find it",
+            "bullets": [
+              "WhatsApp: Settings → Account → Two-step verification.",
+              "Instagram: Settings → Accounts Centre → Password and security.",
+              "Gmail: Google Account → Security → 2-Step Verification."
+            ],
+            "tone": "action"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "t_passphrase",
+    "type": "tip",
+    "categoryId": "accounts",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "password",
+      "passphrase",
+      "strong password"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-11-25T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Use a passphrase, not a password",
+        "summary": "Three or four random words, like \"mango-river-cycle-blue\", are long, strong and easy to remember.",
+        "sections": [
+          {
+            "heading": "Good habits",
+            "bullets": [
+              "Use a different password for your email. It can reset everything else.",
+              "Avoid names, birthdays and phone numbers.",
+              "A password manager can remember them for you."
+            ],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "t_upi_pin",
+    "type": "tip",
+    "categoryId": "upi",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "upi",
+      "pin",
+      "receive",
+      "qr"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-12-02T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "UPI PIN means money is leaving",
+        "summary": "You only enter your UPI PIN to send money, never to receive it.",
+        "sections": [
+          {
+            "heading": "Remember",
+            "bullets": [
+              "Receiving money needs nothing from you.",
+              "Read the amount and the name before you enter your PIN.",
+              "Don't scan QR codes from strangers."
+            ],
+            "tone": "action"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "t_callback",
+    "type": "tip",
+    "categoryId": "impersonation",
+    "severity": "info",
+    "audience": {
+      "all": false,
+      "userTypes": [
+        "senior",
+        "parent",
+        "general"
+      ],
+      "ageBands": []
+    },
+    "keywords": [
+      "call",
+      "caller",
+      "verify",
+      "bank",
+      "police",
+      "customer care"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-11-28T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Hang up and call back yourself",
+        "summary": "If a caller says they're from a bank or the police, hang up and call the official number you already know.",
+        "sections": [
+          {
+            "heading": "Why it works",
+            "body": "Scammers can fake the name or number that shows on your screen. Calling back on a number you trust puts you in control.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "t_footprint",
+    "type": "tip",
+    "categoryId": "social",
+    "severity": "info",
+    "audience": {
+      "all": false,
+      "userTypes": [],
+      "ageBands": [
+        "a11to13",
+        "a14to15",
+        "a16to18",
+        "a19to25"
+      ]
+    },
+    "keywords": [
+      "privacy",
+      "post",
+      "social media",
+      "location",
+      "instagram",
+      "snapchat",
+      "footprint"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-11-30T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Think before you post",
+        "summary": "School name, uniform, live location and daily routine can tell strangers exactly where to find you.",
+        "sections": [
+          {
+            "heading": "Quick check",
+            "bullets": [
+              "Set your account to private.",
+              "Turn off live location sharing.",
+              "Post holiday photos after you're back home."
+            ],
+            "tone": "action"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "t_talk_kids",
+    "type": "tip",
+    "categoryId": "parents",
+    "severity": "info",
+    "audience": {
+      "all": false,
+      "userTypes": [
+        "parent",
+        "teacher"
+      ],
+      "ageBands": []
+    },
+    "keywords": [
+      "child",
+      "kids",
+      "parent",
+      "talk",
+      "conversation"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-11-24T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Make it safe to tell you",
+        "summary": "Children hide problems when they fear losing their phone. Promise to help first, not punish.",
+        "sections": [
+          {
+            "heading": "Try saying",
+            "bullets": [
+              "\"If anything online ever feels wrong, you can tell me and you won't be in trouble.\"",
+              "\"Has anyone online asked you to keep a secret?\""
+            ],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "s_fake_profile",
+    "type": "short",
+    "categoryId": "strangers",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "fake profile",
+      "fake account",
+      "stranger",
+      "catfish"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 1,
+    "relatedId": null,
+    "updatedAt": "2026-12-03T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Spot a fake profile in 20 seconds",
+        "summary": "Four quick checks before you accept a request.",
+        "sections": [],
+        "frames": [
+          "New follow request from someone you don't know?",
+          "Check 1: Is the account brand new, with very few posts?",
+          "Check 2: Do the photos look like a model or a stock image?",
+          "Check 3: Do you share no real-life friends?",
+          "Check 4: Are they moving fast to private chat or asking for photos?",
+          "Two or more yes answers? Don't accept. Block and report."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s_digital_arrest",
+    "type": "short",
+    "categoryId": "impersonation",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "digital arrest",
+      "police",
+      "video call"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 1,
+    "relatedId": null,
+    "updatedAt": "2026-12-02T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Digital arrest, explained",
+        "summary": "Why real police never arrest you on a video call.",
+        "sections": [],
+        "frames": [
+          "A video call. Someone in uniform says you're under \"digital arrest\".",
+          "Here's the truth: there is no such thing as a digital arrest.",
+          "Police don't investigate over WhatsApp or Skype.",
+          "And they never ask you to transfer money to \"verify\" your account.",
+          "Hang up. Tell family. If you paid, call 1930 right away."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s_upi_pin",
+    "type": "short",
+    "categoryId": "upi",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "upi",
+      "pin",
+      "qr"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 1,
+    "relatedId": null,
+    "updatedAt": "2026-12-01T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "UPI PIN = sending money",
+        "summary": "The one rule that stops most UPI scams.",
+        "sections": [],
+        "frames": [
+          "\"Scan this QR to receive your refund.\"",
+          "Stop. Receiving money never needs your PIN.",
+          "If an app asks for your PIN, money is about to leave your account.",
+          "Read the amount. Read the name. Then decide."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s_gaming",
+    "type": "short",
+    "categoryId": "gaming",
+    "severity": "info",
+    "audience": {
+      "all": false,
+      "userTypes": [],
+      "ageBands": [
+        "a11to13",
+        "a14to15",
+        "a16to18",
+        "a19to25"
+      ]
+    },
+    "keywords": [
+      "gaming",
+      "game",
+      "teens",
+      "chat"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 1,
+    "relatedId": null,
+    "updatedAt": "2026-11-30T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Safe gaming for teens",
+        "summary": "Play hard, stay safe.",
+        "sections": [],
+        "frames": [
+          "Free diamonds? Free skins? It's a trap.",
+          "Your password is yours. Not your squad's, not a \"moderator's\".",
+          "Someone in chat asking to move to another app? Red flag.",
+          "Anything feels off? Mute, block, report, and tell someone you trust."
+        ]
+      }
+    }
+  },
+  {
+    "id": "s_loan_app",
+    "type": "short",
+    "categoryId": "phishing",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "loan",
+      "loan app",
+      "threat",
+      "harassment",
+      "recovery"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 1,
+    "relatedId": null,
+    "updatedAt": "2026-11-28T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Threatened by a loan app?",
+        "summary": "What to do when instant-loan apps harass you.",
+        "sections": [],
+        "frames": [
+          "Instant loan, no documents. Then threats, and morphed photos sent to your contacts.",
+          "You are not alone, and this is a crime.",
+          "Don't pay more to make it stop. It usually doesn't.",
+          "Save every message. Tell your contacts it's a scam.",
+          "Report it at cybercrime.gov.in. Check the lender on RBI's Sachet portal."
+        ]
+      }
+    }
+  },
+  {
+    "id": "ar_bullying",
+    "type": "article",
+    "categoryId": "bullying",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "bullying",
+      "cyberbullying",
+      "troll",
+      "harassment",
+      "mean",
+      "friend"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 4,
+    "relatedId": null,
+    "updatedAt": "2026-11-21T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Understanding cyberbullying",
+        "summary": "What it looks like, why it hurts, and how to stop it, for yourself or a friend.",
+        "sections": [
+          {
+            "heading": "What counts as cyberbullying",
+            "body": "Repeated, hurtful behaviour online: mean comments, spreading rumours, leaving someone out of groups on purpose, sharing embarrassing photos, or making fake accounts to mock someone.",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "It is not your fault",
+            "body": "Bullying says more about the person doing it than about you. You deserve to feel safe online.",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "What helps",
+            "bullets": [
+              "Don't reply. Bullies want a reaction.",
+              "Take screenshots before you block, so you have proof.",
+              "Block and report the account in the app.",
+              "Tell a trusted adult: a parent, teacher or counsellor."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "If a friend is being bullied",
+            "bullets": [
+              "Message them privately to check in.",
+              "Don't share or like the hurtful post.",
+              "Offer to go with them to talk to an adult."
+            ],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "ar_phishing",
+    "type": "article",
+    "categoryId": "phishing",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "phishing",
+      "email",
+      "sms",
+      "link",
+      "fake website",
+      "smishing",
+      "vishing"
+    ],
+    "requiresLogin": true,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 5,
+    "relatedId": null,
+    "updatedAt": "2026-11-19T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "How phishing really works",
+        "summary": "The psychology behind fake messages, and a simple 3-step check you can use on anything.",
+        "sections": [
+          {
+            "heading": "The trick",
+            "body": "Phishing messages create a feeling such as fear, excitement or urgency, so you act before you think. They pretend to be a bank, delivery company, employer or friend.",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "Common forms",
+            "bullets": [
+              "SMS (\"smishing\"): fake delivery, KYC or bill messages.",
+              "Calls (\"vishing\"): fake bank or police officers.",
+              "Email: fake invoices, prizes or account warnings.",
+              "Social media: fake giveaways and hacked friends' accounts."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "The 3-step check",
+            "bullets": [
+              "Pause: is this pushing me to act right now?",
+              "Check: did it come from an official sender or address?",
+              "Verify: open the official app or call the number I already know."
+            ],
+            "tone": "action"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "ar_footprint",
+    "type": "article",
+    "categoryId": "social",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "digital footprint",
+      "privacy",
+      "social media",
+      "settings"
+    ],
+    "requiresLogin": true,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 4,
+    "relatedId": null,
+    "updatedAt": "2026-11-17T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Your digital footprint",
+        "summary": "Everything you post leaves a trail. Here's how to keep yours clean and under control.",
+        "sections": [
+          {
+            "heading": "What is a digital footprint",
+            "body": "Posts, comments, likes, tagged photos and even deleted messages that someone screenshotted. Colleges and employers sometimes look.",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "Take control",
+            "bullets": [
+              "Search your own name and see what shows up.",
+              "Review old posts and archive anything you'd not want shared.",
+              "Turn on tag approval so you choose what appears on your profile.",
+              "Check which apps are connected to your accounts and remove old ones."
+            ],
+            "tone": "action"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "ar_deepfakes",
+    "type": "article",
+    "categoryId": "ai",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "deepfake",
+      "ai",
+      "morphed",
+      "fake video",
+      "voice clone"
+    ],
+    "requiresLogin": true,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 5,
+    "relatedId": null,
+    "updatedAt": "2026-11-15T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Deepfakes and AI misuse",
+        "summary": "How AI can fake faces and voices, the signs to look for, and what to do if it happens to you.",
+        "sections": [
+          {
+            "heading": "What they are",
+            "body": "Deepfakes are videos, images or audio made with AI to show someone saying or doing something they never did.",
+            "bullets": [],
+            "tone": "normal"
+          },
+          {
+            "heading": "Signs to look for",
+            "bullets": [
+              "Odd blinking, blurry edges around the face, or lips that don't match the words.",
+              "Lighting on the face that doesn't match the background.",
+              "A voice that sounds flat or skips.",
+              "Detection is getting harder, so always check the source."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "If you are targeted",
+            "bullets": [
+              "Don't engage with or pay anyone threatening to share it.",
+              "Save links and screenshots.",
+              "Report it on the platform and at cybercrime.gov.in."
+            ],
+            "tone": "action"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "ar_after_breach",
+    "type": "article",
+    "categoryId": "accounts",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "breach",
+      "leak",
+      "password",
+      "hacked",
+      "data leak"
+    ],
+    "requiresLogin": true,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 4,
+    "relatedId": null,
+    "updatedAt": "2026-11-20T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "After a data leak: secure your accounts",
+        "summary": "Heard your details were in a leak? A calm, 15-minute checklist.",
+        "sections": [
+          {
+            "heading": "Start with email",
+            "bullets": [
+              "Change your email password first. It can reset your other accounts.",
+              "Turn on 2-step verification.",
+              "Check \"recent activity\" and sign out of devices you don't recognise."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "Then",
+            "bullets": [
+              "Change any password you reused anywhere else.",
+              "Be extra careful with calls and messages that mention your details. Scammers use leaked data to sound real."
+            ],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "ar_parents_talk",
+    "type": "article",
+    "categoryId": "parents",
+    "severity": "info",
+    "audience": {
+      "all": false,
+      "userTypes": [
+        "parent",
+        "teacher"
+      ],
+      "ageBands": []
+    },
+    "keywords": [
+      "parent",
+      "child",
+      "parental controls",
+      "screen time",
+      "talk"
+    ],
+    "requiresLogin": true,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 6,
+    "relatedId": null,
+    "updatedAt": "2026-11-22T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Talking to your child about online safety",
+        "summary": "Age-by-age conversation starters, and the settings worth turning on together.",
+        "sections": [
+          {
+            "heading": "Ages 8–12",
+            "bullets": [
+              "Use apps and games together and ask them to teach you.",
+              "Agree simple rules: no sharing your school name, address or photos with strangers."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Ages 13–18",
+            "bullets": [
+              "Talk about privacy settings, fake profiles and pressure to share photos.",
+              "Ask open questions and listen more than you speak."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Set up together",
+            "bullets": [
+              "Private accounts and approved followers only.",
+              "Purchase approvals in app stores.",
+              "Use the parental controls built into the device."
+            ],
+            "tone": "action"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "ar_strangers",
+    "type": "article",
+    "categoryId": "strangers",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "stranger",
+      "grooming",
+      "fake profile",
+      "secret",
+      "online friend"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 4,
+    "relatedId": null,
+    "updatedAt": "2026-11-18T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Online strangers and grooming signs",
+        "summary": "Not everyone online is who they say. These signs help you spot when a \"friend\" is a risk.",
+        "sections": [
+          {
+            "heading": "Warning signs",
+            "bullets": [
+              "They give lots of compliments and gifts, like game currency.",
+              "They ask you to keep your chats secret.",
+              "They want to move to a private or disappearing-message app.",
+              "They ask for photos, or to meet in person."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "What to do",
+            "bullets": [
+              "Stop replying, and don't send anything.",
+              "Save the chat and block the account.",
+              "Tell a trusted adult. You won't be in trouble.",
+              "In danger? Call 112. Children can also call Childline on 1098."
+            ],
+            "tone": "action"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "ar_fake_jobs",
+    "type": "article",
+    "categoryId": "jobs",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "job",
+      "internship",
+      "offer letter",
+      "registration fee",
+      "hr"
+    ],
+    "requiresLogin": true,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 4,
+    "relatedId": null,
+    "updatedAt": "2026-11-16T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Spotting fake job and internship offers",
+        "summary": "Real employers don't charge you. Here's how to check any offer in five minutes.",
+        "sections": [
+          {
+            "heading": "Red flags",
+            "bullets": [
+              "A fee for registration, training, laptop or \"security deposit\".",
+              "An offer without an interview.",
+              "An email from a free address (gmail, yahoo) for a big company."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "How to check",
+            "bullets": [
+              "Find the job on the company's official careers page.",
+              "Call the company on a number from its official website.",
+              "Search the recruiter's name with the word \"scam\"."
+            ],
+            "tone": "action"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "g_money",
+    "type": "guide",
+    "categoryId": "banking",
+    "severity": "urgent",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "lost money",
+      "payment scam",
+      "fraud",
+      "upi fraud",
+      "money taken",
+      "debited",
+      "sent money"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-12-04T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Money was taken or I paid a scammer",
+        "summary": "Act fast. The first hours matter most for stopping the money.",
+        "sections": [
+          {
+            "heading": "Do this right now",
+            "bullets": [
+              "Call 1930, the National Cyber Crime Helpline, right away.",
+              "Call your bank using the number on your card or in the official app. Ask them to block your card, UPI and net banking.",
+              "Don't send any more money, even if the scammer promises a refund."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "What not to do",
+            "bullets": [
+              "Don't trust \"recovery agents\" who offer to get your money back for a fee. That's a second scam.",
+              "Don't delete chats or messages."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "Save this evidence",
+            "bullets": [
+              "Transaction IDs (UTR numbers), amounts, dates and times.",
+              "The scammer's phone number, UPI ID or bank account.",
+              "Screenshots of chats, websites and payment screens.",
+              "Your bank statement showing the transaction."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Secure your accounts",
+            "bullets": [
+              "Change your banking and UPI PINs and passwords.",
+              "Uninstall any app the scammer asked you to install."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Where to report",
+            "body": "Call 1930 and file a complaint at cybercrime.gov.in under financial fraud. Note your complaint number and keep it safe.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "g_otp",
+    "type": "guide",
+    "categoryId": "banking",
+    "severity": "urgent",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "shared otp",
+      "gave otp",
+      "told otp",
+      "shared details",
+      "shared pin",
+      "shared password",
+      "card details"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-12-04T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "I shared my OTP or bank details",
+        "summary": "Stay calm and act now. You may be able to stop anything from happening.",
+        "sections": [
+          {
+            "heading": "Do this right now",
+            "bullets": [
+              "Call your bank on its official number. Ask them to block your card and pause online transactions.",
+              "Change your net banking password and UPI PIN from the official app.",
+              "If any money has already left your account, call 1930."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "What not to do",
+            "bullets": [
+              "Don't share any more codes, even if the caller says it's to \"cancel\" the first one."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "Save this evidence",
+            "bullets": [
+              "The number that called or messaged you.",
+              "The OTP message you received (don't delete it)."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Secure your accounts",
+            "bullets": [
+              "Turn on transaction alerts by SMS and email.",
+              "Check for new payees or linked devices in your banking app."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Where to report",
+            "body": "Report the call or message on Sanchar Saathi (Chakshu). If money was taken, call 1930 and file at cybercrime.gov.in.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "g_link",
+    "type": "guide",
+    "categoryId": "phishing",
+    "severity": "important",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "clicked link",
+      "opened link",
+      "suspicious link",
+      "phishing",
+      "downloaded",
+      "apk"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-12-03T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "I clicked a suspicious link",
+        "summary": "Clicking alone is often harmless. What matters is what you entered or installed.",
+        "sections": [
+          {
+            "heading": "Do this right now",
+            "bullets": [
+              "Close the page. Don't enter anything else.",
+              "If you typed a password, change it now on the official app or site.",
+              "If you entered card or bank details, call your bank to block your card.",
+              "If an app was installed, uninstall it and restart your phone."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "Save this evidence",
+            "bullets": [
+              "The message containing the link (screenshot it).",
+              "The full web address, if you can copy it."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Secure your accounts",
+            "bullets": [
+              "Turn on 2-step verification for email and social media.",
+              "Update your phone's software."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Where to report",
+            "body": "Report the message on Sanchar Saathi (Chakshu). If money was lost, call 1930.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "g_hacked",
+    "type": "guide",
+    "categoryId": "accounts",
+    "severity": "important",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "hacked",
+      "account hacked",
+      "can't log in",
+      "password changed",
+      "instagram hacked",
+      "whatsapp hacked"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-12-03T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "My account was hacked",
+        "summary": "You can usually get it back. Start with the app's official recovery page.",
+        "sections": [
+          {
+            "heading": "Do this right now",
+            "bullets": [
+              "Try to log in and reset your password from the official app.",
+              "If you can't, use the app's \"hacked account\" help page. Search inside the app, not on Google.",
+              "Warn friends and family that messages from your account may be fake."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "What not to do",
+            "bullets": [
+              "Don't pay anyone who claims they can \"hack it back\"."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "Save this evidence",
+            "bullets": [
+              "Screenshots of security emails (\"your password was changed\").",
+              "Any messages the hacker sent from your account."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Secure your accounts",
+            "bullets": [
+              "Once you're back in, turn on 2-step verification.",
+              "Sign out of all other devices.",
+              "Change the password on your email account too."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Where to report",
+            "body": "If someone is misusing your account to cheat others or threaten you, file a complaint at cybercrime.gov.in.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "g_bullying",
+    "type": "guide",
+    "categoryId": "bullying",
+    "severity": "important",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "bullied",
+      "bullying",
+      "harassed",
+      "troll",
+      "mean messages",
+      "humiliated"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-12-02T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "I'm being bullied or harassed",
+        "summary": "It's not your fault, and you don't have to deal with it alone.",
+        "sections": [
+          {
+            "heading": "Do this right now",
+            "bullets": [
+              "Don't reply, even if you want to.",
+              "Take screenshots of messages, posts and profiles.",
+              "Block and report the account in the app.",
+              "Tell someone you trust: a parent, teacher, counsellor or friend."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "Save this evidence",
+            "bullets": [
+              "Screenshots that show the username, date and time.",
+              "Links to posts or profiles."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Who to contact",
+            "bullets": [
+              "A trusted adult or school counsellor.",
+              "Childline 1098, if you're under 18.",
+              "Tele-MANAS 14416, if you're feeling overwhelmed."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Where to report",
+            "body": "Report it in the app first. If it includes threats, sexual content or keeps happening, file a complaint at cybercrime.gov.in. There's a dedicated section for women and children.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "g_suspicious",
+    "type": "guide",
+    "categoryId": "phishing",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "suspicious message",
+      "is this a scam",
+      "strange call",
+      "sms",
+      "whatsapp message",
+      "email"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-12-02T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "I got a suspicious message or call",
+        "summary": "Good instinct. Pausing is the best thing you can do. Here's how to check.",
+        "sections": [
+          {
+            "heading": "Do this right now",
+            "bullets": [
+              "Don't tap links, call back numbers in the message, or share any codes.",
+              "Ask: is it pushing me to act right now? Is it asking for money, OTP or details?",
+              "Check by opening the official app or calling the official number yourself."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "What not to do",
+            "bullets": [
+              "Don't forward it to friends \"just to check\". Send a screenshot instead."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "Where to report",
+            "body": "Report suspected fraud calls and messages on Sanchar Saathi (Chakshu), then delete or block.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "g_fake_profile",
+    "type": "guide",
+    "categoryId": "strangers",
+    "severity": "info",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "fake profile",
+      "impersonating me",
+      "using my photos",
+      "fake account"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-12-01T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Someone made a fake profile of me",
+        "summary": "Platforms take impersonation seriously. Reporting it usually gets it removed.",
+        "sections": [
+          {
+            "heading": "Do this right now",
+            "bullets": [
+              "Screenshot the profile, including the username and link.",
+              "Report it as \"impersonation\" in the app. Ask friends to report it too.",
+              "Post on your real account that the other one is fake."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "Save this evidence",
+            "bullets": [
+              "Profile link and screenshots.",
+              "Any messages it sent to others."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Where to report",
+            "body": "If it's used to harass, threaten or cheat people, file a complaint at cybercrime.gov.in.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "g_threat",
+    "type": "guide",
+    "categoryId": "bullying",
+    "severity": "urgent",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "blackmail",
+      "sextortion",
+      "threat",
+      "leak photos",
+      "private photos",
+      "video call recorded",
+      "morphed photos"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-12-04T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "Someone is threatening or blackmailing me",
+        "summary": "This is a crime, and it is not your fault. Help is available, and you are not alone.",
+        "sections": [
+          {
+            "heading": "Do this right now",
+            "bullets": [
+              "Stop replying. Don't pay. Paying almost always leads to more demands.",
+              "Don't delete the chat. Save screenshots of everything.",
+              "Tell someone you trust today.",
+              "If you are in immediate danger, call 112."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "Save this evidence",
+            "bullets": [
+              "Screenshots of the threats, the account and the username.",
+              "Any payment details they asked you to use."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Who to contact",
+            "bullets": [
+              "Childline 1098, if you're under 18.",
+              "Women Helpline 181.",
+              "Tele-MANAS 14416, for free, private support.",
+              "Adults can use StopNCII.org to help stop intimate images being shared on major platforms."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Where to report",
+            "body": "File a complaint at cybercrime.gov.in. Use the section for crimes against women and children where it applies.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  },
+  {
+    "id": "g_deepfake",
+    "type": "guide",
+    "categoryId": "ai",
+    "severity": "important",
+    "audience": {
+      "all": true,
+      "userTypes": [],
+      "ageBands": []
+    },
+    "keywords": [
+      "deepfake",
+      "fake video of me",
+      "morphed",
+      "ai photo",
+      "voice clone"
+    ],
+    "requiresLogin": false,
+    "status": "published",
+    "publishAt": null,
+    "readMinutes": 2,
+    "relatedId": null,
+    "updatedAt": "2026-12-01T11:46:45.538220Z",
+    "text": {
+      "en": {
+        "title": "A deepfake of me is being shared",
+        "summary": "You can get it taken down. Act quickly and save proof first.",
+        "sections": [
+          {
+            "heading": "Do this right now",
+            "bullets": [
+              "Save links and screenshots before reporting. Posts can disappear.",
+              "Report it to the platform as fake, non-consensual or impersonation content.",
+              "Tell people close to you that it is fake."
+            ],
+            "tone": "action"
+          },
+          {
+            "heading": "What not to do",
+            "bullets": [
+              "Don't engage with or pay anyone using it to threaten you."
+            ],
+            "tone": "caution"
+          },
+          {
+            "heading": "Save this evidence",
+            "bullets": [
+              "Links to every post you find.",
+              "Screenshots that show the account and the date."
+            ],
+            "tone": "normal"
+          },
+          {
+            "heading": "Where to report",
+            "body": "File a complaint at cybercrime.gov.in. If you're being threatened, also see the blackmail guide.",
+            "bullets": [],
+            "tone": "normal"
+          }
+        ],
+        "frames": []
+      }
+    }
+  }
+]

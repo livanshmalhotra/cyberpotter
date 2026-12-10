@@ -1,0 +1,48 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+.flutter-plugins
+.flutter-plugins-dependencies
+.swiftpm/
+app.*.symbols
+app.*.map.json
+
+# IDE / editor
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+.history/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Secrets and local environment (keep the *.env.example templates)
+.env
+.env.*
+!.env.example
+*.pem
+
+# Node (backend/ and admin/ also have their own ignore files)
+node_modules/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Platform build output
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/app/.cxx/
+/ios/Pods/
+/ios/.symlinks/

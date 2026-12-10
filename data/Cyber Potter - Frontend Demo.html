@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Potter Frontend Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{--pg-bg:#E7E3DC;--pg-panel:#FAF9F6;--pg-ink:#24313B;--pg-mute:#56636D;--pg-line:#D7D2CA;--pg-soft:#EFECE6;--pg-accent:#011A3D;--pg-accent-ink:#FFFFFF;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg-bg:#0D131A;--pg-panel:#16202A;--pg-ink:#E6ECF1;--pg-mute:#9AA9B6;--pg-line:#2A3845;--pg-soft:#1E2A36;--pg-accent:#7CC4F5;--pg-accent-ink:#06121C;color-scheme:dark}}
+:root[data-theme="dark"]{--pg-bg:#0D131A;--pg-panel:#16202A;--pg-ink:#E6ECF1;--pg-mute:#9AA9B6;--pg-line:#2A3845;--pg-soft:#1E2A36;--pg-accent:#7CC4F5;--pg-accent-ink:#06121C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg-bg);color:var(--pg-ink);font-family:Inter,system-ui,sans-serif;padding:20px 16px 48px}
+.top{max-width:1140px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.top h1{font:800 24px/1.2 Manrope,sans-serif;margin:0}
+.top p{margin:4px 0 0;color:var(--pg-mute);font-size:13.5px;max-width:640px;line-height:1.5}
+.pbtn{border:1px solid var(--pg-line);background:var(--pg-panel);color:var(--pg-ink);border-radius:10px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+.pbtn:hover{border-color:var(--pg-mute)}
+.pbtn:focus-visible,.side button:focus-visible,.side input:focus-visible,.side select:focus-visible,.side textarea:focus-visible{outline:3px solid #1F9EF0;outline-offset:2px}
+.main{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:minmax(0,392px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:880px){.main{grid-template-columns:minmax(0,1fr)}.phone{position:relative;top:0}}
+.phone{width:100%;max-width:392px;position:sticky;top:16px;margin:0 auto;background:#0A1420;border-radius:46px;padding:11px;box-shadow:0 22px 50px rgba(1,26,61,.28);position:relative}
+.side{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:20px;padding:20px;min-width:0}
+.side h2{font:700 17px Manrope,sans-serif;margin:0 0 10px}
+.side h3{font:700 14px Manrope,sans-serif;margin:18px 0 8px}
+.side p{font-size:13.5px;line-height:1.5;color:var(--pg-mute);margin:0 0 10px}
+.seg{display:inline-flex;background:var(--pg-soft);border-radius:12px;padding:3px;gap:3px;margin-bottom:16px}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:9px;font:600 13px Inter,sans-serif;color:var(--pg-mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pg-panel);color:var(--pg-ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.jump{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.jump button{border:1px solid var(--pg-line);background:var(--pg-soft);color:var(--pg-ink);border-radius:10px;padding:9px 11px;font:600 12.5px Inter,sans-serif;text-align:left;cursor:pointer}
+.jump button:hover{border-color:var(--pg-mute)}
+.jump button.new{border-color:#1F9EF0}
+.notes{margin:0;padding-left:18px}
+.notes li{margin-bottom:6px;font-size:13px;color:var(--pg-mute);line-height:1.5}
+.notes b{color:var(--pg-ink)}
+.tag{display:inline-block;font:700 10.5px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:#1F9EF0;color:#fff;margin-left:4px;vertical-align:1px}
+/* admin */
+.atools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.atools select,.af input,.af select,.af textarea{font:14px Inter,sans-serif;color:var(--pg-ink);background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:9px;padding:8px 10px}
+.abtn{border:0;background:var(--pg-accent);color:var(--pg-accent-ink);border-radius:9px;padding:8px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.abtn.ghost{background:none;color:var(--pg-ink);border:1px solid var(--pg-line)}
+.arows{border:1px solid var(--pg-line);border-radius:14px;overflow:hidden}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:11px 14px;border-bottom:1px solid var(--pg-line);align-items:center}
+.arow:last-child{border-bottom:0}
+.arow b{font-size:13.5px;display:block}
+.arow small{color:var(--pg-mute);font-size:12px}
+.aacts{display:flex;gap:6px;align-items:center;grid-column:1/-1;flex-wrap:wrap}
+.st{font:700 11px Inter,sans-serif;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.st-published{background:#DFEDE5;color:#2F6B4E}.st-draft{background:#E5EBEF;color:#24313B}.st-scheduled{background:#E2F0FA;color:#0B6BAE}.st-withdrawn{background:#F6E5D8;color:#A9521C}
+.st-received{background:#E5EBEF;color:#24313B}.st-inReview{background:#E2F0FA;color:#0B6BAE}.st-replied{background:#DFEDE5;color:#2F6B4E}.st-closed{background:#EFECE6;color:#56636D}
+.af{border:1px solid var(--pg-line);border-radius:14px;padding:16px;margin-bottom:14px;display:grid;gap:10px}
+.af label{font:600 12.5px Inter,sans-serif;display:grid;gap:5px}
+.af .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.af fieldset{border:1px solid var(--pg-line);border-radius:10px;padding:10px 12px;margin:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.af legend{font:600 12.5px Inter,sans-serif;padding:0 4px}
+.af fieldset label{display:flex;gap:6px;align-items:center;font-weight:500}
+.aerr{color:#C0392B;font-size:12.5px;margin:0}
+.aerr:empty{display:none}
+
+/* ───────── App (phone screen) ───────── */
+.screen{--canvas:#F0EDE8;--paper:#FAF9F6;--border:#D7D2CA;--ink:#24313B;--muted:#56636D;--navy:#011A3D;--quiet:#6F8FA3;--spark:#1F9EF0;--sparkText:#0B6BAE;--sparkSoft:#E2F0FA;--blueSoft:#E5EBEF;--warm:#A9521C;--warmSoft:#F6E5D8;--ok:#2F6B4E;--okSoft:#DFEDE5;--gold:#F4EBC9;--goldText:#6B4E00;--ts:1;
+  color-scheme:light;height:780px;max-height:calc(100vh - 40px);min-height:620px;background:var(--canvas);color:var(--ink);border-radius:35px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-size:calc(15px * var(--ts));line-height:1.45;font-family:Inter,system-ui,sans-serif}
+.screen.hc{--paper:#FFFFFF;--border:#8E877D;--ink:#011A3D;--muted:#2E3A44;--quiet:#3F5D70;--spark:#0B6BAE;--sparkText:#08548A;--warm:#8A3F10}
+:where(.screen) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;padding:0;margin:0}
+.screen :focus-visible{outline:3px solid var(--spark);outline-offset:2px}
+.screen p{margin:0}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:14px 28px 6px;font:600 13px Inter,sans-serif;color:var(--navy);flex:none}
+.sb.dark{color:#fff;position:absolute;top:0;left:0;right:0;z-index:3}
+.sbi{display:flex;gap:6px;align-items:center;font-size:11px}
+.bat{width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative}
+.bat:after{content:"";position:absolute;top:1.5px;bottom:1.5px;left:1.5px;right:5px;background:currentColor;border-radius:1px}
+.ab{display:flex;align-items:center;gap:2px;padding:2px 10px 6px;flex:none;min-height:52px}
+.ab h2{flex:1;margin:0 0 0 8px;font:700 1.08em Manrope,sans-serif;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--navy);flex:none}
+.ib:hover{background:var(--blueSoft)}
+.tb{color:var(--sparkText);font-weight:600;padding:8px 10px;border-radius:10px}
+.tb:hover{background:var(--sparkSoft)}
+.ct{flex:1;min-height:0;overflow-y:auto;padding:4px 20px 28px;display:flex;flex-direction:column;gap:1em;scrollbar-width:thin}
+.ct>*{flex-shrink:0}
+.field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{outline:none}
+.ct.center{justify-content:center;text-align:center}
+.ct.pad-fab{padding-bottom:84px}
+.h1{font:800 1.5em/1.2 Manrope,sans-serif;color:var(--navy);margin:0;text-wrap:balance}
+.lead{font-size:1.02em}
+.muted{color:var(--muted);font-size:.88em}
+.shd{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:.5em}
+.shd h2{margin:0;font:700 1.08em Manrope,sans-serif;color:var(--navy)}
+.shd p{margin:2px 0 0;color:var(--muted);font-size:.8em}
+.shd button{color:var(--sparkText);font-weight:600;font-size:.88em;white-space:nowrap}
+.card{background:var(--paper);border:1px solid var(--border);border-radius:18px;padding:1em}
+.list{background:var(--paper);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.tile{display:flex;align-items:center;gap:.8em;width:100%;padding:.85em 1em;border-bottom:1px solid var(--border);text-align:left}
+.tile:last-child{border-bottom:0}
+.tile:hover{background:var(--blueSoft)}
+.tile>svg.i:last-child{color:var(--quiet)}
+.tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tt b{font-weight:600;color:var(--navy);font-size:.97em;line-height:1.3}
+.meta{color:var(--muted);font-size:.8em;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.meta svg.i{width:1.05em;height:1.05em}
+.bub{width:2.5em;height:2.5em;border-radius:50%;background:var(--sparkSoft);color:var(--sparkText);display:grid;place-items:center;flex:none}
+.bub.w{background:var(--warmSoft);color:var(--warm)}
+.bub.g{background:var(--okSoft);color:var(--ok)}
+.bub.lg{width:3.6em;height:3.6em}
+.bub.lg svg.i{width:1.7em;height:1.7em}
+a.btn{text-decoration:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5em;width:100%;padding:.85em 1em;border-radius:12px;background:var(--navy);color:#fff;font-weight:600;text-align:center}
+.btn:hover{filter:brightness(1.15)}
+.btn.sec{background:var(--paper);color:var(--navy);border:1.5px solid var(--border)}
+.btn.sec:hover{filter:none;border-color:var(--quiet)}
+.btn.lnk{background:none;color:var(--sparkText);padding:.6em}
+.btn.lnk:hover{filter:none;background:var(--sparkSoft)}
+.btn.warm{background:var(--warm)}
+.btn.sm{width:auto;padding:.5em .9em;font-size:.86em;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.stack{display:flex;flex-direction:column;gap:.55em}
+.row{display:flex;gap:.6em;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:.72em;padding:.28em .7em;border-radius:99px;background:var(--blueSoft);color:var(--navy);white-space:nowrap}
+.pill.urgent{background:var(--warmSoft);color:var(--warm)}
+.pill.important{background:var(--gold);color:var(--goldText)}
+.pill.info{background:var(--sparkSoft);color:var(--sparkText)}
+.pill svg.i{width:1.1em;height:1.1em}
+.hs{display:flex;gap:.75em;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.hs>*{flex:none;scroll-snap-align:start}
+.acard{width:15em;display:flex;flex-direction:column;gap:.45em;text-align:left;background:var(--paper);border:1px solid var(--border);border-radius:18px;padding:1em}
+.acard:hover,.tcard2:hover,.searchbtn:hover{border-color:var(--quiet)}
+.acard b{color:var(--navy);font-weight:700;font-size:.97em;line-height:1.3}
+.acard .meta{margin-top:auto}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:.85em}
+.scard{width:8.6em;height:12.2em;border-radius:18px;background:linear-gradient(165deg,#011A3D 12%,#0B6BAE);color:#fff;padding:.8em;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.scard .pb{width:2.2em;height:2.2em;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.scard .pb svg.i{width:1em;height:1em;fill:#fff;stroke:none}
+.scard b{font-size:.88em;line-height:1.25}
+.scard small{opacity:.8;font-size:.72em;display:block;margin-top:.3em}
+.ucard{display:flex;flex-direction:column;gap:.5em;text-align:left;background:var(--warmSoft);border:1px solid #E9C9B1;border-radius:20px;padding:1.1em}
+.ucard b{font:800 1.12em/1.25 Manrope,sans-serif;color:var(--navy)}
+.ucard .clamp{color:var(--ink)}
+.ucard .go{color:var(--warm);font-weight:700;font-size:.9em}
+.hh{display:flex;align-items:center;justify-content:space-between;gap:1em;padding-top:.2em}
+.hello{font:800 1.45em/1.2 Manrope,sans-serif;color:var(--navy)}
+.av{width:2.8em;height:2.8em;border-radius:50%;display:grid;place-items:center;font-size:1.35em;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--border);flex:none}
+.av.xl{width:4.6em;height:4.6em;font-size:2em}
+.searchbtn{display:flex;align-items:center;gap:.6em;width:100%;padding:.85em 1em;background:var(--paper);border:1.5px solid var(--border);border-radius:14px;color:var(--muted);font-size:.92em;text-align:left}
+.gb{display:flex;align-items:center;gap:.8em;background:var(--sparkSoft);border-radius:18px;padding:.9em 1em}
+.gb b{color:var(--navy);display:block;font-size:.95em}
+.gb .btn{flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+.tcard2{display:flex;flex-direction:column;gap:.5em;text-align:left;background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:.85em}
+.tcard2 b{color:var(--navy);font-size:.9em;line-height:1.25}
+.tcard2 span{color:var(--muted);font-size:.78em;line-height:1.35}
+.tcard2 .bub{width:2.2em;height:2.2em}
+.fab{position:absolute;right:18px;bottom:86px;display:flex;align-items:center;gap:.4em;background:var(--navy);color:#fff;border-radius:99px;padding:.75em 1.1em;font-weight:700;box-shadow:0 8px 20px rgba(1,26,61,.3);z-index:2}
+.nav{display:flex;border-top:1px solid var(--border);background:var(--paper);padding:6px 8px 14px;flex:none}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.72em;color:var(--muted);padding:4px 2px;border-radius:12px}
+.nav button[aria-current=page]{color:var(--navy);font-weight:700}
+.nb{padding:4px 18px;border-radius:99px;display:grid;place-items:center}
+.nav button[aria-current=page] .nb{background:var(--sparkSoft);color:var(--sparkText)}
+.opts{display:flex;flex-direction:column;gap:.55em}
+.opt{display:flex;align-items:center;gap:.8em;width:100%;padding:.85em 1em;background:var(--paper);border:1.5px solid var(--border);border-radius:14px;text-align:left}
+.opt:hover{border-color:var(--quiet)}
+.opt[aria-checked=true]{border-color:var(--spark);background:var(--sparkSoft)}
+.radio{width:1.25em;height:1.25em;border-radius:50%;border:2px solid var(--quiet);flex:none;display:grid;place-items:center}
+.opt[aria-checked=true] .radio{border-color:var(--sparkText)}
+.opt[aria-checked=true] .radio:after{content:"";width:.62em;height:.62em;border-radius:50%;background:var(--sparkText)}
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chip{padding:.55em .95em;border-radius:99px;border:1.5px solid var(--border);background:var(--paper);font-weight:600;font-size:.88em;color:var(--navy)}
+.chip:hover{border-color:var(--quiet)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.reqd{font-weight:600;font-size:.78em;color:var(--warm);margin-left:.4em}
+.lbl{font-weight:600;font-size:.88em;color:var(--navy);display:block;margin-bottom:-.55em}
+.field{display:flex;align-items:center;gap:.55em;background:var(--paper);border:1.5px solid var(--border);border-radius:12px;padding:0 .9em;color:var(--muted)}
+.field:focus-within{border-color:var(--spark);box-shadow:0 0 0 3px var(--sparkSoft)}
+.field input,.field textarea,.field select{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:var(--ink);padding:.85em 0}
+.field textarea{resize:vertical;min-height:7em}
+.pre{font-weight:700;color:var(--navy);padding-right:.6em;border-right:1.5px solid var(--border)}
+.err{color:#B3261E;font-size:.86em;font-weight:500}
+.err:empty{display:none}
+.hint{color:var(--muted);font-size:.8em;margin-top:-.45em !important}
+.dd{position:relative}
+.ddl{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--paper);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 28px rgba(1,26,61,.18);z-index:5;overflow:hidden}
+.ddi{display:flex;flex-direction:column;width:100%;padding:.65em 1em;text-align:left;border-bottom:1px solid var(--border)}
+.ddi b{font-weight:600;color:var(--navy);font-size:.92em}
+.ddi b mark{background:none;color:var(--sparkText);font-weight:800}
+.ddi span{color:var(--muted);font-size:.78em}
+.ddi.act,.ddi:hover{background:var(--sparkSoft)}
+.ddi.free b{color:var(--sparkText)}
+.ddn{padding:.75em 1em;color:var(--muted);font-size:.86em;border-bottom:1px solid var(--border)}
+.ddf{padding:.45em 1em;font-size:.72em;color:var(--muted);text-align:right;background:var(--canvas)}
+.ddf b{color:#5F6368}
+.selc{display:flex;gap:.8em;align-items:center}
+.banner{display:flex;gap:.7em;align-items:flex-start;border-radius:16px;padding:.85em 1em;background:var(--blueSoft);font-size:.88em;text-align:left}
+.banner>svg.i{margin-top:.1em;color:var(--navy)}
+.banner.caution{background:var(--warmSoft)}
+.banner.caution>svg.i{color:var(--warm)}
+.banner.ok{background:var(--okSoft)}
+.banner b{display:block;color:var(--navy)}
+.sec{border-radius:16px;padding:1em;background:var(--paper);border:1px solid var(--border)}
+.sec h3{margin:0 0 .45em;font:700 1em Manrope,sans-serif;color:var(--navy)}
+.sec ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:.35em}
+.sec.caution{background:var(--warmSoft);border-color:transparent}
+.sec.caution h3{color:var(--warm)}
+.sec.action{background:var(--okSoft);border-color:transparent}
+.sec.action h3{color:var(--ok)}
+.toggle{width:3em;height:1.75em;border-radius:99px;background:var(--border);position:relative;flex:none;transition:background .2s}
+.toggle:after{content:"";position:absolute;top:.2em;left:.2em;width:1.35em;height:1.35em;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+[aria-checked=true]>.toggle{background:var(--ok)}
+[aria-checked=true]>.toggle:after{transform:translateX(1.25em)}
+.swrow{display:flex;align-items:center;gap:.8em;width:100%;text-align:left}
+.chk{display:flex;gap:.7em;align-items:flex-start;width:100%;text-align:left;padding:.45em 0}
+.box{width:1.3em;height:1.3em;border:2px solid var(--quiet);border-radius:6px;flex:none;display:grid;place-items:center;margin-top:.1em;color:transparent}
+[aria-checked=true]>.box{background:var(--navy);border-color:var(--navy);color:#fff}
+.box svg.i{width:.9em;height:.9em;stroke-width:3}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:99px;background:var(--border);transition:width .2s}
+.dots i.on{width:22px;background:var(--navy)}
+.ill{width:9.5em;height:9.5em;border-radius:50%;background:var(--sparkSoft);color:var(--sparkText);display:grid;place-items:center;margin:0 auto}
+.ill svg.i{width:4.2em;height:4.2em;stroke-width:1.5}
+.logo{width:5.2em;height:5.2em;margin:0 auto}
+.chat{display:flex;flex-direction:column;gap:.7em}
+.msg{max-width:86%;padding:.7em .9em;border-radius:16px;font-size:.93em}
+.msg.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--paper);border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg.bot.esc{border:2px solid var(--warm)}
+.msg ul{margin:.4em 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:.25em}
+.acts{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.65em}
+.acts button{border:1.5px solid var(--navy);color:var(--navy);border-radius:99px;padding:.35em .8em;font-size:.82em;font-weight:600}
+.acts button:hover{background:var(--blueSoft)}
+.acts button.call{background:var(--warm);border-color:var(--warm);color:#fff}
+.escl{display:flex;align-items:center;gap:4px;color:var(--warm);font-weight:700;font-size:.78em;margin-bottom:.3em}
+.typing{display:flex;gap:4px;padding:.95em 1em}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--quiet);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.foot{flex:none;padding:8px 14px 14px;border-top:1px solid var(--border);background:var(--paper);display:flex;gap:.5em;align-items:center}
+.foot .field{flex:1}
+.send{width:2.8em;height:2.8em;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
+.sp{position:absolute;inset:0;background:linear-gradient(165deg,#011A3D 20%,#0B6BAE);color:#fff;display:flex;flex-direction:column;padding:46px 18px 18px;z-index:1}
+.spbars{display:flex;gap:4px}
+.spbars span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.spbars i{display:block;height:100%;background:#fff;width:0}
+.spbars i.done{width:100%}
+.spbars i.run{animation:fill var(--dur) linear forwards}
+.sp.paused .spbars i.run{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.sptop{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-weight:600;font-size:.9em;gap:8px;position:relative;z-index:2}
+.sptop .ib{color:#fff}
+.sptop .ib:hover{background:rgba(255,255,255,.15)}
+.spbody{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;position:relative;z-index:1;pointer-events:none}
+.cap{font:800 1.45em/1.32 Manrope,sans-serif;text-wrap:balance}
+.spl,.spr{position:absolute;top:100px;bottom:76px;width:45%;z-index:0}
+.spl{left:0}.spr{right:0}
+.spfoot{display:flex;align-items:center;gap:.6em;font-size:.8em;position:relative;z-index:2}
+.spfoot button{width:2.5em;height:2.5em;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;color:#fff}
+.endc{display:flex;flex-direction:column;gap:.7em;width:100%;pointer-events:auto}
+.endc .btn{background:#fff;color:var(--navy)}
+.endc .btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.ov{position:absolute;inset:11px;border-radius:35px;overflow:hidden;pointer-events:none;z-index:10}
+.ov:empty{display:none}
+.ov:not(:empty){pointer-events:auto}
+.scrim{position:absolute;inset:0;background:rgba(1,26,61,.45);display:flex;align-items:flex-end;font-size:calc(15px * var(--ts,1));color:#24313B}
+.scrim.mid{align-items:center;padding:20px}
+.sheet{background:#FAF9F6;width:100%;border-radius:22px 22px 0 0;padding:1.4em 1.4em 1.8em;display:flex;flex-direction:column;gap:.8em;animation:up .22s ease-out}
+.dialog{background:#FAF9F6;border-radius:22px;padding:1.4em;display:flex;flex-direction:column;gap:.8em;width:100%}
+.sheet h3,.dialog h3{margin:0;font:800 1.25em Manrope,sans-serif;color:#011A3D}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.toast{position:absolute;left:50%;bottom:104px;transform:translate(-50%,10px);background:#011A3D;color:#fff;padding:.7em 1.1em;border-radius:12px;font:500 13px/1.4 Inter,sans-serif;width:max-content;max-width:300px;text-align:center;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:20;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.emo{display:grid;grid-template-columns:repeat(6,1fr);gap:.5em}
+.emo button{aspect-ratio:1;border-radius:14px;font-size:1.45em;display:grid;place-items:center;border:2px solid transparent;background:#F0EDE8}
+.emo button[aria-pressed=true]{border-color:#011A3D}
+.cols{display:flex;gap:.6em;flex-wrap:wrap}
+.cols button{width:2.2em;height:2.2em;border-radius:50%;border:1px solid #D7D2CA}
+.cols button[aria-pressed=true]{box-shadow:0 0 0 3px #011A3D}
+.kv{display:flex;justify-content:space-between;gap:1em;padding:.65em 0;border-bottom:1px solid var(--border);font-size:.92em}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--muted)}
+.kv span:last-child{font-weight:600;color:var(--navy);text-align:right}
+.otpin{letter-spacing:.45em;font-size:1.35em;font-weight:700;text-align:center}
+.demo{border:1.5px dashed var(--spark);background:var(--sparkSoft);border-radius:14px;padding:.75em 1em;font-size:.85em;text-align:left}
+.demo b{font-size:1.2em;letter-spacing:.15em;color:var(--navy)}
+.hlc{display:flex;gap:.8em;padding:1em;border-bottom:1px solid var(--border)}
+.hlc:last-child{border-bottom:0}
+.hlc .tt span{color:var(--muted);font-size:.84em}
+.hlc .btn{margin-top:.5em;align-self:flex-start}
+.emg{background:var(--warm);color:#fff;border-radius:20px;padding:1.1em;display:flex;flex-direction:column;gap:.5em}
+.emg b{font:800 1.15em Manrope,sans-serif}
+.emg p{font-size:.9em;opacity:.95}
+.emg .btn{background:#fff;color:var(--warm);margin-top:.3em}
+.range{width:100%;accent-color:var(--navy)}
+.center-col{display:flex;flex-direction:column;align-items:center;gap:.6em;text-align:center}
+.req{display:flex;flex-direction:column;gap:.35em;padding:1em;border-bottom:1px solid var(--border)}
+.req:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Cyber Potter · frontend demo</h1>
+    <p>Every MVP screen, running in your browser with no backend. Content and chatbot scripts come from the app's code. The OTP is shown on screen, and institute suggestions use a sample list in place of Google.</p>
+  </div>
+  <button class="pbtn" id="reset" type="button">Reset demo</button>
+</header>
+<main class="main">
+  <div class="phone">
+    <div class="screen" id="screen"></div>
+    <div class="ov" id="ov"></div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <aside class="side" id="side" aria-label="Demo guide and admin panel"></aside>
+</main>
+<script>const DATA = {"items":[{"id":"a_kyc","type":"alert","cat":"banking","sev":"urgent","days":1,"related":"g_link","aud":{"all":true},"kw":["kyc","bank","sms","account blocked","link","pan","aadhaar","update"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"Fake \"KYC update\" messages","summary":"An SMS or WhatsApp says your bank account will be blocked today unless you update KYC through a link.","sections":[{"h":"What's happening","body":"Scammers are sending messages that look like they come from your bank. They say your account, card or UPI will be blocked within hours unless you \"update KYC\" by tapping a link or calling a number.","bullets":[],"tone":"normal"},{"h":"How it works","body":null,"bullets":["The link opens a website that looks like your bank.","It asks for your customer ID, password, card details or OTP.","Scammers use these details right away to take money from your account."],"tone":"normal"},{"h":"Warning signs","body":null,"bullets":["Pressure to act \"today\" or \"within 24 hours\".","A link that is not your bank's official website.","A message from a normal mobile number instead of your bank's sender name.","Spelling mistakes or odd wording."],"tone":"caution"},{"h":"What not to do","body":null,"bullets":["Don't tap the link or call the number in the message.","Don't share your OTP, PIN, password or card details with anyone.","Don't install any app the message or caller asks you to install."],"tone":"caution"},{"h":"If you've already interacted","body":null,"bullets":["If money has left your account, call 1930 now.","Call your bank on the number printed on your card or in the official app, and ask them to block your card and account access.","Change your net banking password from the official app.","Keep the message and take screenshots as evidence."],"tone":"action"},{"h":"Where to report","body":"Report the message on Sanchar Saathi (Chakshu). If you lost money, call 1930 and file a complaint at cybercrime.gov.in.","bullets":[],"tone":"normal"}]},"hi":{"title":"नकली \"KYC अपडेट\" मैसेज","summary":"SMS या WhatsApp पर कहा जाता है कि लिंक से KYC अपडेट न करने पर आज ही आपका बैंक खाता बंद हो जाएगा।","sections":[{"h":"क्या हो रहा है","body":"ठग ऐसे मैसेज भेज रहे हैं जो आपके बैंक से आए हुए लगते हैं। उनमें लिखा होता है कि कुछ ही घंटों में आपका खाता, कार्ड या UPI बंद हो जाएगा, जब तक आप लिंक पर टैप करके या किसी नंबर पर कॉल करके \"KYC अपडेट\" नहीं करते।","bullets":[],"tone":"normal"},{"h":"यह कैसे काम करता है","body":null,"bullets":["लिंक एक ऐसी वेबसाइट खोलता है जो आपके बैंक जैसी दिखती है।","वह आपकी कस्टमर ID, पासवर्ड, कार्ड की जानकारी या OTP माँगती है।","ठग इस जानकारी से तुरंत आपके खाते से पैसे निकाल लेते हैं।"],"tone":"normal"},{"h":"चेतावनी के संकेत","body":null,"bullets":["\"आज ही\" या \"24 घंटे के अंदर\" कुछ करने का दबाव।","ऐसा लिंक जो आपके बैंक की आधिकारिक वेबसाइट नहीं है।","बैंक के नाम की जगह किसी आम मोबाइल नंबर से आया मैसेज।"],"tone":"caution"},{"h":"क्या न करें","body":null,"bullets":["मैसेज में दिए लिंक पर टैप न करें और उस नंबर पर कॉल न करें।","अपना OTP, PIN, पासवर्ड या कार्ड की जानकारी किसी को न बताएँ।","मैसेज या कॉल करने वाले के कहने पर कोई ऐप इंस्टॉल न करें।"],"tone":"caution"},{"h":"अगर आप जवाब दे चुके हैं","body":null,"bullets":["अगर खाते से पैसे कट गए हैं, तो तुरंत 1930 पर कॉल करें।","कार्ड पर छपे नंबर या आधिकारिक ऐप से बैंक को कॉल करें और कार्ड व खाता ब्लॉक करवाएँ।","आधिकारिक ऐप से अपना नेट बैंकिंग पासवर्ड बदलें।","मैसेज संभालकर रखें और सबूत के लिए स्क्रीनशॉट लें।"],"tone":"action"},{"h":"कहाँ शिकायत करें","body":"मैसेज की शिकायत संचार साथी (चक्षु) पर करें। पैसे गए हैं तो 1930 पर कॉल करें और cybercrime.gov.in पर शिकायत दर्ज करें।","bullets":[],"tone":"normal"}]}}},{"id":"a_digital_arrest","type":"alert","cat":"impersonation","sev":"urgent","days":2,"related":"g_money","aud":{"all":true},"kw":["digital arrest","police","cbi","customs","courier","parcel","video call","drugs","ed","narcotics"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"\"Digital arrest\" video calls","summary":"Callers pretending to be police, CBI or customs say you are under \"digital arrest\" and must pay to clear your name.","sections":[{"h":"What's happening","body":"A caller says a parcel in your name contains drugs or fake passports, or that your Aadhaar was used in a crime. They move you to a video call with people in uniform, tell you not to speak to anyone, and demand money to \"verify\" or \"settle\" the case.","bullets":[],"tone":"normal"},{"h":"How it works","body":null,"bullets":["It often starts with an automated call about a courier, phone number or bank account.","You are \"transferred\" to a fake officer who shows fake ID or documents.","They keep you on camera for hours so you can't check with family.","They ask you to move money to a \"safe\" or \"RBI verification\" account."],"tone":"normal"},{"h":"Warning signs","body":null,"bullets":["Real police never arrest anyone over a video call. \"Digital arrest\" does not exist in Indian law.","Being told to keep it secret from family.","Threats of immediate arrest if you hang up.","Any request to transfer money to \"verify\" your account."],"tone":"caution"},{"h":"What not to do","body":null,"bullets":["Don't stay on the call. Hang up.","Don't transfer money or share Aadhaar, PAN or bank details.","Don't install screen-sharing apps."],"tone":"caution"},{"h":"If you've already interacted","body":null,"bullets":["If you sent money, call 1930 immediately.","Tell a family member or friend what happened.","Save the caller's number, screenshots and any transaction IDs."],"tone":"action"},{"h":"Where to report","body":"Call 1930 and file a complaint at cybercrime.gov.in. Report the number on Sanchar Saathi (Chakshu).","bullets":[],"tone":"normal"}]},"hi":{"title":"\"डिजिटल अरेस्ट\" वीडियो कॉल","summary":"पुलिस, CBI या कस्टम अधिकारी बनकर ठग कहते हैं कि आप \"डिजिटल अरेस्ट\" में हैं और नाम साफ़ करने के लिए पैसे देने होंगे।","sections":[{"h":"क्या हो रहा है","body":"कॉल करने वाला कहता है कि आपके नाम के पार्सल में ड्रग्स हैं या आपके आधार का इस्तेमाल किसी अपराध में हुआ है। फिर वीडियो कॉल पर वर्दी पहने लोग आते हैं, किसी से बात न करने को कहते हैं, और केस \"निपटाने\" के लिए पैसे माँगते हैं।","bullets":[],"tone":"normal"},{"h":"यह कैसे काम करता है","body":null,"bullets":["शुरुआत अक्सर कूरियर या बैंक खाते के बारे में एक ऑटोमेटेड कॉल से होती है।","आपको एक नकली अधिकारी से जोड़ा जाता है जो नकली पहचान पत्र दिखाता है।","वे आपको घंटों कैमरे पर रखते हैं ताकि आप परिवार से बात न कर सकें।"],"tone":"normal"},{"h":"चेतावनी के संकेत","body":null,"bullets":["असली पुलिस वीडियो कॉल पर किसी को गिरफ़्तार नहीं करती। \"डिजिटल अरेस्ट\" जैसा कुछ नहीं होता।","परिवार से बात छिपाने को कहा जाना।","पैसे \"वेरिफ़ाई\" करने के लिए ट्रांसफ़र करने को कहा जाना।"],"tone":"caution"},{"h":"क्या न करें","body":null,"bullets":["कॉल पर न रुकें। फ़ोन काट दें।","पैसे ट्रांसफ़र न करें और आधार, PAN या बैंक की जानकारी न दें।","स्क्रीन शेयर करने वाले ऐप इंस्टॉल न करें।"],"tone":"caution"},{"h":"अगर आप जवाब दे चुके हैं","body":null,"bullets":["अगर पैसे भेज दिए हैं, तो तुरंत 1930 पर कॉल करें।","परिवार के किसी सदस्य या दोस्त को बताएँ।","नंबर, स्क्रीनशॉट और ट्रांज़ैक्शन ID संभालकर रखें।"],"tone":"action"},{"h":"कहाँ शिकायत करें","body":"1930 पर कॉल करें और cybercrime.gov.in पर शिकायत दर्ज करें। नंबर की शिकायत संचार साथी (चक्षु) पर करें।","bullets":[],"tone":"normal"}]}}},{"id":"a_task_job","type":"alert","cat":"jobs","sev":"important","days":3,"related":"g_money","aud":{"types":["student","youngAdult","general"],"ages":[]},"kw":["job","part time","task","telegram","whatsapp","like videos","review","work from home","deposit"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"Paid \"task\" jobs on WhatsApp and Telegram","summary":"Strangers offer easy money for liking videos or writing reviews, then ask you to deposit money to \"unlock\" your earnings.","sections":[{"h":"What's happening","body":"You get a message offering ₹3,000–₹5,000 a day for simple tasks. The first few tasks pay small amounts so it feels real. Then you're added to a Telegram group and asked to \"invest\" or \"prepay\" to get bigger tasks. Your money is never returned.","bullets":[],"tone":"normal"},{"h":"How it works","body":null,"bullets":["Small early payouts build trust.","A fake dashboard shows growing earnings you can't withdraw.","Each withdrawal attempt needs a new \"tax\" or \"fee\"."],"tone":"normal"},{"h":"Warning signs","body":null,"bullets":["A job you never applied for.","Pay that is far too high for the work.","Any request to pay money to get or keep a job."],"tone":"caution"},{"h":"What not to do","body":null,"bullets":["Never pay to get a job or to withdraw earnings.","Don't share your bank or UPI details with a \"recruiter\".","Don't send more money to \"recover\" what you lost."],"tone":"caution"},{"h":"If you've already interacted","body":null,"bullets":["If you paid, call 1930 as soon as possible.","Save chats, group names, UPI IDs and transaction IDs.","Block and report the accounts in the app."],"tone":"action"},{"h":"Where to report","body":"Call 1930 and file a complaint at cybercrime.gov.in.","bullets":[],"tone":"normal"}]}}},{"id":"a_upi_collect","type":"alert","cat":"upi","sev":"important","days":5,"related":"g_money","aud":{"all":true},"kw":["upi","collect request","receive money","qr","pin","olx","refund","gpay","phonepe","paytm"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"\"Scan to receive money\" UPI tricks","summary":"A buyer or \"refund agent\" sends a QR code or payment request and says entering your PIN will credit money to you.","sections":[{"h":"What's happening","body":"When you sell something online or wait for a refund, someone sends a QR code or a UPI request. They say you'll receive money once you enter your PIN. In fact, entering the PIN sends money out of your account.","bullets":[],"tone":"normal"},{"h":"How it works","body":null,"bullets":["Scammers pose as buyers, delivery staff or customer-care agents.","They send a \"collect request\" or QR code that is really a payment.","They rush you so you don't read the screen carefully."],"tone":"normal"},{"h":"Warning signs","body":null,"bullets":["Being asked to enter your UPI PIN to receive money.","A \"refund\" that needs you to scan something.","A buyer who agrees to your price without any questions and is in a hurry."],"tone":"caution"},{"h":"What not to do","body":null,"bullets":["You never need your UPI PIN to receive money. Don't enter it.","Don't scan QR codes sent by strangers.","Don't search for \"customer care\" numbers on the internet. Use the official app."],"tone":"caution"},{"h":"If you've already interacted","body":null,"bullets":["Call 1930 straight away if money left your account.","Report the transaction in your UPI app's help section.","Save the UPI ID, phone number and transaction ID."],"tone":"action"},{"h":"Where to report","body":"Call 1930 and file a complaint at cybercrime.gov.in.","bullets":[],"tone":"normal"}]}}},{"id":"a_gaming_currency","type":"alert","cat":"gaming","sev":"important","days":6,"related":"g_hacked","aud":{"types":[],"ages":["a11to13","a14to15","a16to18","a19to25"]},"kw":["game","gaming","free diamonds","uc","skins","robux","free fire","bgmi","roblox","minecraft"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"\"Free diamonds and skins\" links","summary":"Links promising free game currency or rare skins steal your game account and sometimes your parents' payment details.","sections":[{"h":"What's happening","body":"Posts, comments and in-game chats share links for free diamonds, UC, Robux or skins. The site asks you to log in with your game or social account, or to \"verify\" with a parent's card. Then your account is taken over.","bullets":[],"tone":"normal"},{"h":"How it works","body":null,"bullets":["A fake site copies the look of the game's login page.","It asks for your password or a one-time code.","Some ask you to install an app or pay a small \"verification fee\"."],"tone":"normal"},{"h":"Warning signs","body":null,"bullets":["Anything that offers free paid currency.","A website that isn't the official game store.","Requests for your password, OTP or a card number."],"tone":"caution"},{"h":"What not to do","body":null,"bullets":["Don't log in through links in chats or comments.","Don't share your password or OTP with \"teammates\" or \"moderators\".","Don't use a parent's card without asking them."],"tone":"caution"},{"h":"If you've already interacted","body":null,"bullets":["Change your game and email passwords now.","Turn on 2-step verification.","Tell a parent or trusted adult, especially if a card was used."],"tone":"action"},{"h":"Where to report","body":"Report the account or link inside the game. If money was taken, call 1930 with a parent.","bullets":[],"tone":"normal"}]}}},{"id":"a_voice_clone","type":"alert","cat":"ai","sev":"important","days":8,"related":"g_deepfake","aud":{"all":true},"kw":["voice","ai","clone","deepfake","family emergency","accident","relative","urgent money"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"AI voice calls from \"family\"","summary":"Scammers use AI to copy a relative's voice and call asking for urgent money after an \"accident\" or \"arrest\".","sections":[{"h":"What's happening","body":"With just a few seconds of someone's voice from social media, AI tools can create a convincing copy. Scammers call parents and grandparents, crying or panicking, and ask for money to be sent right away.","bullets":[],"tone":"normal"},{"h":"How it works","body":null,"bullets":["The call comes from an unknown number, often late at night.","The \"relative\" says they can't talk long and asks you not to tell anyone.","A second person may join, claiming to be a police officer or doctor."],"tone":"normal"},{"h":"Warning signs","body":null,"bullets":["Extreme urgency and secrecy.","A new or unknown number.","The caller avoids questions only the real person would know."],"tone":"caution"},{"h":"What not to do","body":null,"bullets":["Don't send money during the call.","Don't share OTPs or bank details."],"tone":"caution"},{"h":"If you've already interacted","body":null,"bullets":["Hang up and call your relative on the number you already have.","Agree a family \"safe word\" to use in emergencies.","If you sent money, call 1930 immediately."],"tone":"action"},{"h":"Where to report","body":"Call 1930 if money was sent, and file a complaint at cybercrime.gov.in.","bullets":[],"tone":"normal"}]}}},{"id":"a_electricity","type":"alert","cat":"phishing","sev":"info","days":12,"related":"g_link","aud":{"all":true},"kw":["electricity","bill","power cut","disconnection","sms","apk","app"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"Electricity \"disconnection tonight\" SMS","summary":"A message says your power will be cut tonight because of an unpaid bill and gives a number to call.","sections":[{"h":"What's happening","body":"The caller asks you to pay a small amount through a link or to install an app to \"update\" your bill. The app lets them see your screen and read your OTPs.","bullets":[],"tone":"normal"},{"h":"How it works","body":null,"bullets":["Fear of losing power makes people act quickly.","A \"small\" payment link collects your card details.","Screen-sharing apps give scammers control of your phone."],"tone":"normal"},{"h":"Warning signs","body":null,"bullets":["Sent from a personal mobile number.","Threatens disconnection the same night.","Asks you to install an app."],"tone":"caution"},{"h":"What not to do","body":null,"bullets":["Don't call the number in the SMS.","Don't install apps a caller suggests."],"tone":"caution"},{"h":"If you've already interacted","body":null,"bullets":["Uninstall any app you installed and restart your phone.","Call your bank to block your card if you entered its details.","Check your bill on the electricity board's official app or website."],"tone":"action"},{"h":"Where to report","body":"Report the SMS on Sanchar Saathi (Chakshu). If money was taken, call 1930.","bullets":[],"tone":"normal"}]}}},{"id":"t_otp","type":"tip","cat":"banking","sev":"info","days":4,"related":null,"aud":{"all":true},"kw":["otp","one time password","code","bank","share"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"Never share your OTP","summary":"No bank, courier or government office will ever ask for your OTP. If someone does, it is a scam.","sections":[{"h":"Why it matters","body":"An OTP is the final key to your account. Whoever has it can approve payments or log in as you.","bullets":[],"tone":"normal"},{"h":"What to do","body":null,"bullets":["Read the whole OTP message. It often says what the code is for.","If anyone asks for it, hang up.","Call the official number yourself, from the bank's app or the back of your card."],"tone":"action"}],"frames":[]},"hi":{"title":"अपना OTP कभी न बताएँ","summary":"कोई बैंक, कूरियर या सरकारी दफ़्तर आपका OTP कभी नहीं माँगता। अगर कोई माँगे, तो यह धोखा है।","sections":[{"h":"यह क्यों ज़रूरी है","body":"OTP आपके खाते की आख़िरी चाबी है। जिसके पास यह है, वह आपके नाम से पेमेंट कर सकता है या लॉग इन कर सकता है।","bullets":[],"tone":"normal"},{"h":"क्या करें","body":null,"bullets":["पूरा OTP मैसेज पढ़ें। उसमें अक्सर लिखा होता है कि कोड किस काम का है।","अगर कोई इसे माँगे, तो फ़ोन काट दें।","बैंक के ऐप या कार्ड के पीछे लिखे आधिकारिक नंबर पर ख़ुद कॉल करें।"],"tone":"action"}],"frames":[]}}},{"id":"t_link","type":"tip","cat":"phishing","sev":"info","days":6,"related":null,"aud":{"all":true},"kw":["link","url","website","phishing","check"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"Check the link before you tap","summary":"Fake sites use tiny changes like \"sbi-kyc-update.in\". When unsure, type the official address yourself.","sections":[{"h":"Look closely","body":null,"bullets":["Read the full web address, not just the start.","Watch for extra words, hyphens or swapped letters.","A padlock icon does not mean a site is genuine."],"tone":"normal"},{"h":"Safer habit","body":"Open the official app or type the address you know. Don't log in through links in messages.","bullets":[],"tone":"action"}],"frames":[]}}},{"id":"t_2sv","type":"tip","cat":"accounts","sev":"info","days":9,"related":null,"aud":{"all":true},"kw":["2fa","two factor","two step","verification","password","security"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"Turn on 2-step verification","summary":"Add a second check to WhatsApp, email and social media. A stolen password alone can't open your account.","sections":[{"h":"Where to find it","body":null,"bullets":["WhatsApp: Settings → Account → Two-step verification.","Instagram: Settings → Accounts Centre → Password and security.","Gmail: Google Account → Security → 2-Step Verification."],"tone":"action"}],"frames":[]}}},{"id":"t_passphrase","type":"tip","cat":"accounts","sev":"info","days":10,"related":null,"aud":{"all":true},"kw":["password","passphrase","strong password"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"Use a passphrase, not a password","summary":"Three or four random words, like \"mango-river-cycle-blue\", are long, strong and easy to remember.","sections":[{"h":"Good habits","body":null,"bullets":["Use a different password for your email. It can reset everything else.","Avoid names, birthdays and phone numbers.","A password manager can remember them for you."],"tone":"normal"}],"frames":[]}}},{"id":"t_upi_pin","type":"tip","cat":"upi","sev":"info","days":3,"related":null,"aud":{"all":true},"kw":["upi","pin","receive","qr"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"UPI PIN means money is leaving","summary":"You only enter your UPI PIN to send money, never to receive it.","sections":[{"h":"Remember","body":null,"bullets":["Receiving money needs nothing from you.","Read the amount and the name before you enter your PIN.","Don't scan QR codes from strangers."],"tone":"action"}],"frames":[]}}},{"id":"t_callback","type":"tip","cat":"impersonation","sev":"info","days":7,"related":null,"aud":{"types":["senior","parent","general"],"ages":[]},"kw":["call","caller","verify","bank","police","customer care"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"Hang up and call back yourself","summary":"If a caller says they're from a bank or the police, hang up and call the official number you already know.","sections":[{"h":"Why it works","body":"Scammers can fake the name or number that shows on your screen. Calling back on a number you trust puts you in control.","bullets":[],"tone":"normal"}],"frames":[]}}},{"id":"t_footprint","type":"tip","cat":"social","sev":"info","days":5,"related":null,"aud":{"types":[],"ages":["a11to13","a14to15","a16to18","a19to25"]},"kw":["privacy","post","social media","location","instagram","snapchat","footprint"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"Think before you post","summary":"School name, uniform, live location and daily routine can tell strangers exactly where to find you.","sections":[{"h":"Quick check","body":null,"bullets":["Set your account to private.","Turn off live location sharing.","Post holiday photos after you're back home."],"tone":"action"}],"frames":[]}}},{"id":"t_talk_kids","type":"tip","cat":"parents","sev":"info","days":11,"related":null,"aud":{"types":["parent","teacher"],"ages":[]},"kw":["child","kids","parent","talk","conversation"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"Make it safe to tell you","summary":"Children hide problems when they fear losing their phone. Promise to help first, not punish.","sections":[{"h":"Try saying","body":null,"bullets":["\"If anything online ever feels wrong, you can tell me and you won't be in trouble.\"","\"Has anyone online asked you to keep a secret?\""],"tone":"normal"}],"frames":[]}}},{"id":"s_fake_profile","type":"short","cat":"strangers","sev":"info","days":2,"related":null,"aud":{"all":true},"kw":["fake profile","fake account","stranger","catfish"],"login":false,"mins":1,"status":"published","text":{"en":{"title":"Spot a fake profile in 20 seconds","summary":"Four quick checks before you accept a request.","sections":[],"frames":["New follow request from someone you don't know?","Check 1: Is the account brand new, with very few posts?","Check 2: Do the photos look like a model or a stock image?","Check 3: Do you share no real-life friends?","Check 4: Are they moving fast to private chat or asking for photos?","Two or more yes answers? Don't accept. Block and report."]}}},{"id":"s_digital_arrest","type":"short","cat":"impersonation","sev":"info","days":3,"related":null,"aud":{"all":true},"kw":["digital arrest","police","video call"],"login":false,"mins":1,"status":"published","text":{"en":{"title":"Digital arrest, explained","summary":"Why real police never arrest you on a video call.","sections":[],"frames":["A video call. Someone in uniform says you're under \"digital arrest\".","Here's the truth: there is no such thing as a digital arrest.","Police don't investigate over WhatsApp or Skype.","And they never ask you to transfer money to \"verify\" your account.","Hang up. Tell family. If you paid, call 1930 right away."]}}},{"id":"s_upi_pin","type":"short","cat":"upi","sev":"info","days":4,"related":null,"aud":{"all":true},"kw":["upi","pin","qr"],"login":false,"mins":1,"status":"published","text":{"en":{"title":"UPI PIN = sending money","summary":"The one rule that stops most UPI scams.","sections":[],"frames":["\"Scan this QR to receive your refund.\"","Stop. Receiving money never needs your PIN.","If an app asks for your PIN, money is about to leave your account.","Read the amount. Read the name. Then decide."]}}},{"id":"s_gaming","type":"short","cat":"gaming","sev":"info","days":5,"related":null,"aud":{"types":[],"ages":["a11to13","a14to15","a16to18","a19to25"]},"kw":["gaming","game","teens","chat"],"login":false,"mins":1,"status":"published","text":{"en":{"title":"Safe gaming for teens","summary":"Play hard, stay safe.","sections":[],"frames":["Free diamonds? Free skins? It's a trap.","Your password is yours. Not your squad's, not a \"moderator's\".","Someone in chat asking to move to another app? Red flag.","Anything feels off? Mute, block, report, and tell someone you trust."]}}},{"id":"s_loan_app","type":"short","cat":"phishing","sev":"info","days":7,"related":null,"aud":{"all":true},"kw":["loan","loan app","threat","harassment","recovery"],"login":false,"mins":1,"status":"published","text":{"en":{"title":"Threatened by a loan app?","summary":"What to do when instant-loan apps harass you.","sections":[],"frames":["Instant loan, no documents. Then threats, and morphed photos sent to your contacts.","You are not alone, and this is a crime.","Don't pay more to make it stop. It usually doesn't.","Save every message. Tell your contacts it's a scam.","Report it at cybercrime.gov.in. Check the lender on RBI's Sachet portal."]}}},{"id":"ar_bullying","type":"article","cat":"bullying","sev":"info","days":14,"related":null,"aud":{"all":true},"kw":["bullying","cyberbullying","troll","harassment","mean","friend"],"login":false,"mins":4,"status":"published","text":{"en":{"title":"Understanding cyberbullying","summary":"What it looks like, why it hurts, and how to stop it, for yourself or a friend.","sections":[{"h":"What counts as cyberbullying","body":"Repeated, hurtful behaviour online: mean comments, spreading rumours, leaving someone out of groups on purpose, sharing embarrassing photos, or making fake accounts to mock someone.","bullets":[],"tone":"normal"},{"h":"It is not your fault","body":"Bullying says more about the person doing it than about you. You deserve to feel safe online.","bullets":[],"tone":"normal"},{"h":"What helps","body":null,"bullets":["Don't reply. Bullies want a reaction.","Take screenshots before you block, so you have proof.","Block and report the account in the app.","Tell a trusted adult: a parent, teacher or counsellor."],"tone":"action"},{"h":"If a friend is being bullied","body":null,"bullets":["Message them privately to check in.","Don't share or like the hurtful post.","Offer to go with them to talk to an adult."],"tone":"normal"}],"frames":[]}}},{"id":"ar_phishing","type":"article","cat":"phishing","sev":"info","days":16,"related":null,"aud":{"all":true},"kw":["phishing","email","sms","link","fake website","smishing","vishing"],"login":{"_ref":"true"},"mins":5,"status":"published","text":{"en":{"title":"How phishing really works","summary":"The psychology behind fake messages, and a simple 3-step check you can use on anything.","sections":[{"h":"The trick","body":"Phishing messages create a feeling such as fear, excitement or urgency, so you act before you think. They pretend to be a bank, delivery company, employer or friend.","bullets":[],"tone":"normal"},{"h":"Common forms","body":null,"bullets":["SMS (\"smishing\"): fake delivery, KYC or bill messages.","Calls (\"vishing\"): fake bank or police officers.","Email: fake invoices, prizes or account warnings.","Social media: fake giveaways and hacked friends' accounts."],"tone":"normal"},{"h":"The 3-step check","body":null,"bullets":["Pause: is this pushing me to act right now?","Check: did it come from an official sender or address?","Verify: open the official app or call the number I already know."],"tone":"action"}],"frames":[]}}},{"id":"ar_footprint","type":"article","cat":"social","sev":"info","days":18,"related":null,"aud":{"all":true},"kw":["digital footprint","privacy","social media","settings"],"login":{"_ref":"true"},"mins":4,"status":"published","text":{"en":{"title":"Your digital footprint","summary":"Everything you post leaves a trail. Here's how to keep yours clean and under control.","sections":[{"h":"What is a digital footprint","body":"Posts, comments, likes, tagged photos and even deleted messages that someone screenshotted. Colleges and employers sometimes look.","bullets":[],"tone":"normal"},{"h":"Take control","body":null,"bullets":["Search your own name and see what shows up.","Review old posts and archive anything you'd not want shared.","Turn on tag approval so you choose what appears on your profile.","Check which apps are connected to your accounts and remove old ones."],"tone":"action"}],"frames":[]}}},{"id":"ar_deepfakes","type":"article","cat":"ai","sev":"info","days":20,"related":null,"aud":{"all":true},"kw":["deepfake","ai","morphed","fake video","voice clone"],"login":{"_ref":"true"},"mins":5,"status":"published","text":{"en":{"title":"Deepfakes and AI misuse","summary":"How AI can fake faces and voices, the signs to look for, and what to do if it happens to you.","sections":[{"h":"What they are","body":"Deepfakes are videos, images or audio made with AI to show someone saying or doing something they never did.","bullets":[],"tone":"normal"},{"h":"Signs to look for","body":null,"bullets":["Odd blinking, blurry edges around the face, or lips that don't match the words.","Lighting on the face that doesn't match the background.","A voice that sounds flat or skips.","Detection is getting harder, so always check the source."],"tone":"caution"},{"h":"If you are targeted","body":null,"bullets":["Don't engage with or pay anyone threatening to share it.","Save links and screenshots.","Report it on the platform and at cybercrime.gov.in."],"tone":"action"}],"frames":[]}}},{"id":"ar_after_breach","type":"article","cat":"accounts","sev":"info","days":15,"related":null,"aud":{"all":true},"kw":["breach","leak","password","hacked","data leak"],"login":{"_ref":"true"},"mins":4,"status":"published","text":{"en":{"title":"After a data leak: secure your accounts","summary":"Heard your details were in a leak? A calm, 15-minute checklist.","sections":[{"h":"Start with email","body":null,"bullets":["Change your email password first. It can reset your other accounts.","Turn on 2-step verification.","Check \"recent activity\" and sign out of devices you don't recognise."],"tone":"action"},{"h":"Then","body":null,"bullets":["Change any password you reused anywhere else.","Be extra careful with calls and messages that mention your details. Scammers use leaked data to sound real."],"tone":"normal"}],"frames":[]}}},{"id":"ar_parents_talk","type":"article","cat":"parents","sev":"info","days":13,"related":null,"aud":{"types":["parent","teacher"],"ages":[]},"kw":["parent","child","parental controls","screen time","talk"],"login":{"_ref":"true"},"mins":6,"status":"published","text":{"en":{"title":"Talking to your child about online safety","summary":"Age-by-age conversation starters, and the settings worth turning on together.","sections":[{"h":"Ages 8–12","body":null,"bullets":["Use apps and games together and ask them to teach you.","Agree simple rules: no sharing your school name, address or photos with strangers."],"tone":"normal"},{"h":"Ages 13–18","body":null,"bullets":["Talk about privacy settings, fake profiles and pressure to share photos.","Ask open questions and listen more than you speak."],"tone":"normal"},{"h":"Set up together","body":null,"bullets":["Private accounts and approved followers only.","Purchase approvals in app stores.","Use the parental controls built into the device."],"tone":"action"}],"frames":[]}}},{"id":"ar_strangers","type":"article","cat":"strangers","sev":"info","days":17,"related":null,"aud":{"all":true},"kw":["stranger","grooming","fake profile","secret","online friend"],"login":false,"mins":4,"status":"published","text":{"en":{"title":"Online strangers and grooming signs","summary":"Not everyone online is who they say. These signs help you spot when a \"friend\" is a risk.","sections":[{"h":"Warning signs","body":null,"bullets":["They give lots of compliments and gifts, like game currency.","They ask you to keep your chats secret.","They want to move to a private or disappearing-message app.","They ask for photos, or to meet in person."],"tone":"caution"},{"h":"What to do","body":null,"bullets":["Stop replying, and don't send anything.","Save the chat and block the account.","Tell a trusted adult. You won't be in trouble.","In danger? Call 112. Children can also call Childline on 1098."],"tone":"action"}],"frames":[]}}},{"id":"ar_fake_jobs","type":"article","cat":"jobs","sev":"info","days":19,"related":null,"aud":{"all":true},"kw":["job","internship","offer letter","registration fee","hr"],"login":{"_ref":"true"},"mins":4,"status":"published","text":{"en":{"title":"Spotting fake job and internship offers","summary":"Real employers don't charge you. Here's how to check any offer in five minutes.","sections":[{"h":"Red flags","body":null,"bullets":["A fee for registration, training, laptop or \"security deposit\".","An offer without an interview.","An email from a free address (gmail, yahoo) for a big company."],"tone":"caution"},{"h":"How to check","body":null,"bullets":["Find the job on the company's official careers page.","Call the company on a number from its official website.","Search the recruiter's name with the word \"scam\"."],"tone":"action"}],"frames":[]}}},{"id":"g_money","type":"guide","cat":"banking","sev":"urgent","days":1,"related":null,"aud":{"all":true},"kw":["lost money","payment scam","fraud","upi fraud","money taken","debited","sent money"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"Money was taken or I paid a scammer","summary":"Act fast. The first hours matter most for stopping the money.","sections":[{"h":"Do this right now","body":null,"bullets":["Call 1930, the National Cyber Crime Helpline, right away.","Call your bank using the number on your card or in the official app. Ask them to block your card, UPI and net banking.","Don't send any more money, even if the scammer promises a refund."],"tone":"action"},{"h":"What not to do","body":null,"bullets":["Don't trust \"recovery agents\" who offer to get your money back for a fee. That's a second scam.","Don't delete chats or messages."],"tone":"caution"},{"h":"Save this evidence","body":null,"bullets":["Transaction IDs (UTR numbers), amounts, dates and times.","The scammer's phone number, UPI ID or bank account.","Screenshots of chats, websites and payment screens.","Your bank statement showing the transaction."],"tone":"normal"},{"h":"Secure your accounts","body":null,"bullets":["Change your banking and UPI PINs and passwords.","Uninstall any app the scammer asked you to install."],"tone":"normal"},{"h":"Where to report","body":"Call 1930 and file a complaint at cybercrime.gov.in under financial fraud. Note your complaint number and keep it safe.","bullets":[],"tone":"normal"}]}}},{"id":"g_otp","type":"guide","cat":"banking","sev":"urgent","days":1,"related":null,"aud":{"all":true},"kw":["shared otp","gave otp","told otp","shared details","shared pin","shared password","card details"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"I shared my OTP or bank details","summary":"Stay calm and act now. You may be able to stop anything from happening.","sections":[{"h":"Do this right now","body":null,"bullets":["Call your bank on its official number. Ask them to block your card and pause online transactions.","Change your net banking password and UPI PIN from the official app.","If any money has already left your account, call 1930."],"tone":"action"},{"h":"What not to do","body":null,"bullets":["Don't share any more codes, even if the caller says it's to \"cancel\" the first one."],"tone":"caution"},{"h":"Save this evidence","body":null,"bullets":["The number that called or messaged you.","The OTP message you received (don't delete it)."],"tone":"normal"},{"h":"Secure your accounts","body":null,"bullets":["Turn on transaction alerts by SMS and email.","Check for new payees or linked devices in your banking app."],"tone":"normal"},{"h":"Where to report","body":"Report the call or message on Sanchar Saathi (Chakshu). If money was taken, call 1930 and file at cybercrime.gov.in.","bullets":[],"tone":"normal"}]}}},{"id":"g_link","type":"guide","cat":"phishing","sev":"important","days":2,"related":null,"aud":{"all":true},"kw":["clicked link","opened link","suspicious link","phishing","downloaded","apk"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"I clicked a suspicious link","summary":"Clicking alone is often harmless. What matters is what you entered or installed.","sections":[{"h":"Do this right now","body":null,"bullets":["Close the page. Don't enter anything else.","If you typed a password, change it now on the official app or site.","If you entered card or bank details, call your bank to block your card.","If an app was installed, uninstall it and restart your phone."],"tone":"action"},{"h":"Save this evidence","body":null,"bullets":["The message containing the link (screenshot it).","The full web address, if you can copy it."],"tone":"normal"},{"h":"Secure your accounts","body":null,"bullets":["Turn on 2-step verification for email and social media.","Update your phone's software."],"tone":"normal"},{"h":"Where to report","body":"Report the message on Sanchar Saathi (Chakshu). If money was lost, call 1930.","bullets":[],"tone":"normal"}]}}},{"id":"g_hacked","type":"guide","cat":"accounts","sev":"important","days":2,"related":null,"aud":{"all":true},"kw":["hacked","account hacked","can't log in","password changed","instagram hacked","whatsapp hacked"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"My account was hacked","summary":"You can usually get it back. Start with the app's official recovery page.","sections":[{"h":"Do this right now","body":null,"bullets":["Try to log in and reset your password from the official app.","If you can't, use the app's \"hacked account\" help page. Search inside the app, not on Google.","Warn friends and family that messages from your account may be fake."],"tone":"action"},{"h":"What not to do","body":null,"bullets":["Don't pay anyone who claims they can \"hack it back\"."],"tone":"caution"},{"h":"Save this evidence","body":null,"bullets":["Screenshots of security emails (\"your password was changed\").","Any messages the hacker sent from your account."],"tone":"normal"},{"h":"Secure your accounts","body":null,"bullets":["Once you're back in, turn on 2-step verification.","Sign out of all other devices.","Change the password on your email account too."],"tone":"normal"},{"h":"Where to report","body":"If someone is misusing your account to cheat others or threaten you, file a complaint at cybercrime.gov.in.","bullets":[],"tone":"normal"}]}}},{"id":"g_bullying","type":"guide","cat":"bullying","sev":"important","days":3,"related":null,"aud":{"all":true},"kw":["bullied","bullying","harassed","troll","mean messages","humiliated"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"I'm being bullied or harassed","summary":"It's not your fault, and you don't have to deal with it alone.","sections":[{"h":"Do this right now","body":null,"bullets":["Don't reply, even if you want to.","Take screenshots of messages, posts and profiles.","Block and report the account in the app.","Tell someone you trust: a parent, teacher, counsellor or friend."],"tone":"action"},{"h":"Save this evidence","body":null,"bullets":["Screenshots that show the username, date and time.","Links to posts or profiles."],"tone":"normal"},{"h":"Who to contact","body":null,"bullets":["A trusted adult or school counsellor.","Childline 1098, if you're under 18.","Tele-MANAS 14416, if you're feeling overwhelmed."],"tone":"normal"},{"h":"Where to report","body":"Report it in the app first. If it includes threats, sexual content or keeps happening, file a complaint at cybercrime.gov.in. There's a dedicated section for women and children.","bullets":[],"tone":"normal"}]}}},{"id":"g_suspicious","type":"guide","cat":"phishing","sev":"info","days":3,"related":null,"aud":{"all":true},"kw":["suspicious message","is this a scam","strange call","sms","whatsapp message","email"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"I got a suspicious message or call","summary":"Good instinct. Pausing is the best thing you can do. Here's how to check.","sections":[{"h":"Do this right now","body":null,"bullets":["Don't tap links, call back numbers in the message, or share any codes.","Ask: is it pushing me to act right now? Is it asking for money, OTP or details?","Check by opening the official app or calling the official number yourself."],"tone":"action"},{"h":"What not to do","body":null,"bullets":["Don't forward it to friends \"just to check\". Send a screenshot instead."],"tone":"caution"},{"h":"Where to report","body":"Report suspected fraud calls and messages on Sanchar Saathi (Chakshu), then delete or block.","bullets":[],"tone":"normal"}]}}},{"id":"g_fake_profile","type":"guide","cat":"strangers","sev":"info","days":4,"related":null,"aud":{"all":true},"kw":["fake profile","impersonating me","using my photos","fake account"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"Someone made a fake profile of me","summary":"Platforms take impersonation seriously. Reporting it usually gets it removed.","sections":[{"h":"Do this right now","body":null,"bullets":["Screenshot the profile, including the username and link.","Report it as \"impersonation\" in the app. Ask friends to report it too.","Post on your real account that the other one is fake."],"tone":"action"},{"h":"Save this evidence","body":null,"bullets":["Profile link and screenshots.","Any messages it sent to others."],"tone":"normal"},{"h":"Where to report","body":"If it's used to harass, threaten or cheat people, file a complaint at cybercrime.gov.in.","bullets":[],"tone":"normal"}]}}},{"id":"g_threat","type":"guide","cat":"bullying","sev":"urgent","days":1,"related":null,"aud":{"all":true},"kw":["blackmail","sextortion","threat","leak photos","private photos","video call recorded","morphed photos"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"Someone is threatening or blackmailing me","summary":"This is a crime, and it is not your fault. Help is available, and you are not alone.","sections":[{"h":"Do this right now","body":null,"bullets":["Stop replying. Don't pay. Paying almost always leads to more demands.","Don't delete the chat. Save screenshots of everything.","Tell someone you trust today.","If you are in immediate danger, call 112."],"tone":"action"},{"h":"Save this evidence","body":null,"bullets":["Screenshots of the threats, the account and the username.","Any payment details they asked you to use."],"tone":"normal"},{"h":"Who to contact","body":null,"bullets":["Childline 1098, if you're under 18.","Women Helpline 181.","Tele-MANAS 14416, for free, private support.","Adults can use StopNCII.org to help stop intimate images being shared on major platforms."],"tone":"normal"},{"h":"Where to report","body":"File a complaint at cybercrime.gov.in. Use the section for crimes against women and children where it applies.","bullets":[],"tone":"normal"}]}}},{"id":"g_deepfake","type":"guide","cat":"ai","sev":"important","days":4,"related":null,"aud":{"all":true},"kw":["deepfake","fake video of me","morphed","ai photo","voice clone"],"login":false,"mins":2,"status":"published","text":{"en":{"title":"A deepfake of me is being shared","summary":"You can get it taken down. Act quickly and save proof first.","sections":[{"h":"Do this right now","body":null,"bullets":["Save links and screenshots before reporting. Posts can disappear.","Report it to the platform as fake, non-consensual or impersonation content.","Tell people close to you that it is fake."],"tone":"action"},{"h":"What not to do","body":null,"bullets":["Don't engage with or pay anyone using it to threaten you."],"tone":"caution"},{"h":"Save this evidence","body":null,"bullets":["Links to every post you find.","Screenshots that show the account and the date."],"tone":"normal"},{"h":"Where to report","body":"File a complaint at cybercrime.gov.in. If you're being threatened, also see the blackmail guide.","bullets":[],"tone":"normal"}]}}}],"intents":[{"id":"crisis","priority":100,"kw":["kill myself","suicide","end my life","hurt myself","want to die","self harm"],"reply":{"text":"I'm really sorry you're feeling this way. You deserve support right now, from a real person. Please reach out:","bullets":["Tele-MANAS: call 14416 for free, private, 24x7 support.","If you are in immediate danger, call 112.","Tell someone you trust what you are going through."],"actions":[{"label":"Call 14416","kind":"call","value":"14416"},{"label":"Call 112","kind":"call","value":"112"}],"escalate":{"_ref":"true"},"suggestions":[]}},{"id":"child","priority":40,"kw":["child abuse","grooming","groomed","my child","my son","my daughter","minor","student is"],"reply":{"text":"A child's safety comes first. If a child is in danger, get help now.","bullets":["Call 112 if the child is in immediate danger.","Childline 1098 is free and open 24x7.","Save the evidence but don't forward it. Sharing images of children is itself a crime.","Report at cybercrime.gov.in in the section for crimes against women and children."],"actions":[{"label":"Call 1098","kind":"call","value":"1098"},{"label":"Call 112","kind":"call","value":"112"},{"label":"How to report","kind":"report","value":null}],"escalate":{"_ref":"true"},"suggestions":[]}},{"id":"threat","priority":30,"kw":["blackmail","blackmailing","sextortion","threatening","threat","leak my photos","leak my video","private photos","nude","nudes","video call recorded","extortion"],"reply":{"text":"That sounds frightening, and it's not your fault. This is a crime, and you can get help.","bullets":["Stop replying and don't pay. Paying usually leads to more demands.","Don't delete anything. Take screenshots.","Tell someone you trust today.","If you are in danger right now, call 112."],"actions":[{"label":"Open the step-by-step guide","kind":"openItem","value":"g_threat"},{"label":"How to report","kind":"report","value":null},{"label":"Call 112","kind":"call","value":"112"}],"escalate":{"_ref":"true"},"suggestions":[]}},{"id":"money","priority":25,"kw":["lost money","money gone","money was taken","debited","money deducted","sent money","paid a scammer","paid scammer","upi fraud","money stolen","fraud transaction","transferred money","got scammed","cheated"],"reply":{"text":"Act fast: the first hours matter most. Do these now:","bullets":["Call 1930, the National Cyber Crime Helpline.","Call your bank on its official number and ask them to block your card and UPI.","Save transaction IDs (UTR), screenshots and the scammer's number or UPI ID.","Don't pay anyone who promises to recover the money for a fee."],"actions":[{"label":"Call 1930","kind":"call","value":"1930"},{"label":"Full guide","kind":"openItem","value":"g_money"},{"label":"How to report","kind":"report","value":null}],"escalate":{"_ref":"true"},"suggestions":[]}},{"id":"otp","priority":20,"kw":["otp","shared otp","gave otp","one time password","shared my pin","card details","cvv"],"reply":{"text":"If you shared an OTP, PIN or card details, act now. You may still stop any loss:","bullets":["Call your bank's official number and ask them to block your card and pause transactions.","Change your net banking password and UPI PIN from the official app.","If money has already gone, call 1930.","Remember: no bank, courier or government office ever asks for your OTP."],"actions":[{"label":"Open the guide","kind":"openItem","value":"g_otp"},{"label":"Call 1930","kind":"call","value":"1930"}],"escalate":false,"suggestions":[]}},{"id":"digital_arrest","priority":15,"kw":["digital arrest","cbi","police call","police video","customs","courier","parcel","narcotics","drugs in parcel","arrest warrant","aadhaar misused"],"reply":{"text":"Real police never arrest anyone over a video call. \"Digital arrest\" is a scam.","bullets":["Hang up, even if they threaten you.","Don't transfer money or share Aadhaar, PAN or bank details.","Tell a family member.","If you sent money, call 1930 now."],"actions":[{"label":"Read the alert","kind":"openItem","value":"a_digital_arrest"},{"label":"Call 1930","kind":"call","value":"1930"}],"escalate":false,"suggestions":[]}},{"id":"hacked","priority":10,"kw":["hacked","hacker","hack","can't log in","cant login","password changed","account taken","compromised","locked out","someone logged in"],"reply":{"text":"You can usually get a hacked account back. Here's where to start:","bullets":["Use the app's official recovery or \"hacked account\" page. Search inside the app, not on Google.","Warn friends that messages from your account may be fake.","Once you're back in, turn on 2-step verification and sign out of other devices.","Never pay anyone who offers to \"hack it back\"."],"actions":[{"label":"Step-by-step guide","kind":"openItem","value":"g_hacked"}],"escalate":false,"suggestions":[]}},{"id":"bullying","priority":10,"kw":["bully","bullying","cyberbullying","bullied","troll","trolling","harass","harassing","harassment","mean comments","insulting","humiliate","making fun"],"reply":{"text":"I'm sorry that's happening. It's not your fault, and you don't have to handle it alone.","bullets":["Don't reply. Take screenshots first.","Block and report the account in the app.","Tell someone you trust: a parent, teacher or counsellor.","If you're under 18, Childline 1098 is free and open 24x7."],"actions":[{"label":"What to do, step by step","kind":"openItem","value":"g_bullying"},{"label":"Ask an expert","kind":"expert","value":null}],"escalate":false,"suggestions":[]}},{"id":"fake_profile","priority":12,"kw":["fake profile","fake account","impersonating","pretending to be me","using my photos","catfish"],"reply":{"text":"Platforms usually remove impersonation accounts when they're reported.","bullets":["Screenshot the profile and its link.","Report it as impersonation, and ask friends to report it too.","Let people know on your real account."],"actions":[{"label":"Open the guide","kind":"openItem","value":"g_fake_profile"}],"escalate":false,"suggestions":[]}},{"id":"deepfake","priority":12,"kw":["deepfake","deep fake","morphed","fake video of me","ai video","voice clone","ai photo"],"reply":{"text":"A deepfake can be taken down. Save proof first, then report it.","bullets":["Save links and screenshots before reporting.","Report it to the platform as fake or non-consensual content.","Don't engage with anyone using it to threaten you."],"actions":[{"label":"Open the guide","kind":"openItem","value":"g_deepfake"},{"label":"How to report","kind":"report","value":null}],"escalate":false,"suggestions":[]}},{"id":"link","priority":6,"kw":["link","clicked","url","website","phishing","is this link safe","opened a link","apk"],"reply":{"text":"I can't check links yet, and I'd never call one \"safe\". But these signs show a common scam pattern:","bullets":["It pushes you to act right now.","The address isn't the official website, or has extra words or hyphens.","It asks for a password, OTP, card details or a payment.","If you already clicked: close it, and change any password you typed."],"actions":[{"label":"I clicked a link: what now?","kind":"openItem","value":"g_link"}],"escalate":false,"suggestions":[]}},{"id":"suspicious","priority":4,"kw":["suspicious","is this a scam","is this real","scam","strange message","strange call","sms","whatsapp","unknown number","message","caller"],"reply":{"text":"Good instinct to check. Ask yourself:","bullets":["Is it rushing me or scaring me?","Is it asking for money, an OTP, a PIN or personal details?","Did it come from an official sender?","If any answer worries you, stop and check with the official app or number yourself."],"actions":[{"label":"How to check a message","kind":"openItem","value":"g_suspicious"},{"label":"Report a fraud call or SMS","kind":"web","value":"https://sancharsaathi.gov.in"}],"escalate":false,"suggestions":[]}},{"id":"job","priority":8,"kw":["job","internship","part time","task","work from home","salary","registration fee","recruiter"],"reply":{"text":"Real employers never ask you to pay. Watch out for:","bullets":["A job you didn't apply for, with very high pay.","Fees for registration, training or \"unlocking\" earnings.","Telegram or WhatsApp \"task\" groups."],"actions":[{"label":"Read the job scam alert","kind":"openItem","value":"a_task_job"},{"label":"Job scam topic","kind":"topic","value":"jobs"}],"escalate":false,"suggestions":[]}},{"id":"loan","priority":8,"kw":["loan","loan app","recovery agent","instant loan"],"reply":{"text":"Harassment by loan apps is a crime, and you are not alone.","bullets":["Don't pay extra to make the threats stop.","Save every message and call record.","Tell your contacts that any messages about you are a scam.","Report it at cybercrime.gov.in, and check the lender on RBI's Sachet portal."],"actions":[{"label":"How to report","kind":"report","value":null},{"label":"RBI Sachet","kind":"web","value":"https://sachet.rbi.org.in"}],"escalate":false,"suggestions":[]}},{"id":"upi","priority":7,"kw":["upi","qr","collect request","receive money","gpay","phonepe","paytm","upi pin"],"reply":{"text":"One rule stops most UPI scams: you only enter your UPI PIN to send money, never to receive it.","bullets":["Don't scan QR codes from strangers.","Read the amount and name before entering your PIN.","Use customer care only from inside the official app."],"actions":[{"label":"Read the UPI alert","kind":"openItem","value":"a_upi_collect"}],"escalate":false,"suggestions":[]}},{"id":"password","priority":5,"kw":["password","2fa","two factor","two step","secure my account","strong password"],"reply":{"text":"Two habits make the biggest difference:","bullets":["Turn on 2-step verification for WhatsApp, email and social media.","Use a long passphrase, and a different one for your email."],"actions":[{"label":"2-step verification tip","kind":"openItem","value":"t_2sv"},{"label":"Passwords topic","kind":"topic","value":"accounts"}],"escalate":false,"suggestions":[]}},{"id":"gaming","priority":5,"kw":["game","gaming","skins","diamonds","robux","free fire","bgmi","roblox","minecraft"],"reply":{"text":"Free currency and skins are the most common gaming trap.","bullets":["Only log in through the official game or store.","Never share your password or OTP with teammates or \"moderators\".","Someone in chat asking to move to another app? Block and report."],"actions":[{"label":"Gaming safety","kind":"topic","value":"gaming"}],"escalate":false,"suggestions":[]}},{"id":"report","priority":6,"kw":["report","complaint","fir","where to report","file a complaint","cybercrime"],"reply":{"text":"Cyber Potter doesn't take reports, but I'll point you to the right place:","bullets":["Money lost: call 1930.","Any cybercrime: file a complaint at cybercrime.gov.in.","Fraud call or SMS: report it on Sanchar Saathi (Chakshu).","In danger: call 112."],"actions":[{"label":"Prepare your report","kind":"report","value":null}],"escalate":false,"suggestions":[]}},{"id":"expert","priority":3,"kw":["expert","talk to someone","human","real person","counsellor","help me"],"reply":{"text":"You can send your question to a Cyber Potter expert. They help with lower-risk situations and point serious ones to official channels.","bullets":[],"actions":[{"label":"Ask an expert","kind":"expert","value":null},{"label":"What do I do now?","kind":"whatHappened","value":null}],"escalate":false,"suggestions":[]}},{"id":"thanks","priority":1,"kw":["thanks","thank you","thank","ok thanks","shukriya","dhanyavad"],"reply":{"text":"You're welcome. Stay safe, and come back any time something feels off.","bullets":[],"actions":[],"escalate":false,"suggestions":[]}},{"id":"greeting","priority":1,"kw":["hi","hello","hey","namaste","hii"],"reply":{"text":"Hello! What would you like help with?","bullets":[],"actions":[],"escalate":false,"suggestions":["Is this message a scam?","I shared my OTP","My account got hacked","Someone is bullying me"]}}],"greeting":{"text":"Hi, I'm the Cyber Potter assistant. Tell me what happened in your own words, or pick one of these. I share checked safety guidance. I'm not the police, and I can't see your accounts.","bullets":[],"actions":[],"escalate":false,"suggestions":["Is this message a scam?","I shared my OTP","My account got hacked","Someone is bullying me"]},"fallback":{"text":"I'm not sure I understood. I only share Cyber Potter's checked guidance, so I won't guess. Try one of these, or ask a human expert.","bullets":[],"actions":[{"label":"What do I do now?","kind":"whatHappened","value":null},{"label":"Ask an expert","kind":"expert","value":null}],"escalate":false,"suggestions":["Is this message a scam?","I shared my OTP","My account got hacked","Someone is bullying me"]},"suggestions":["Is this message a scam?","I shared my OTP","My account got hacked","Someone is bullying me"]};</script>
+<script>
+(function () {
+'use strict';
+
+/* ───────── Static data ───────── */
+const USER_TYPES = [['student','Student','At school or college'],['youngAdult','Young adult','Working, studying or just starting out'],['parent','Parent or guardian','Keeping my family safe online'],['teacher','Teacher','Helping students stay safe'],['senior','Senior citizen','Clear, simple guidance'],['general','General user','I just want to stay safe online']];
+const AGES = [['a8to10','8–10'],['a11to13','11–13'],['a14to15','14–15'],['a16to18','16–18'],['a19to25','19–25'],['a26to40','26–40'],['a41to55','41–55'],['a55plus','55+']];
+const MINORS = ['a8to10','a11to13','a14to15','a16to18'];
+const NOTIF = [['daily','Daily','A short safety update every day'],['fewDays','Every few days','A few updates each week'],['weekly','Weekly','One weekly round-up'],['importantOnly','Important only','Only urgent scam alerts'],['off','Off','No notifications. You can still check alerts in the app.']];
+const LANGS = [['en','English','English'],['hi','हिन्दी','Hindi'],['bn','বাংলা','Bengali'],['mr','मराठी','Marathi'],['ta','தமிழ்','Tamil'],['te','తెలుగు','Telugu'],['kn','ಕನ್ನಡ','Kannada'],['gu','ગુજરાતી','Gujarati']];
+const TYPE_LABEL = {alert:'Scam alert',tip:'Quick tip',short:'Cyber Short',article:'Article',guide:'Action guide'};
+const TYPE_PLURAL = {guide:'Action guides',alert:'Scam alerts',tip:'Quick tips',short:'Cyber Shorts',article:'Articles'};
+const SEV_LABEL = {info:'Heads up',important:'Important',urgent:'Urgent'};
+const SEV_RANK = {info:0,important:1,urgent:2};
+const STATUS_LABEL = {draft:'Draft',scheduled:'Scheduled',published:'Published',withdrawn:'Withdrawn'};
+const REQ_STATUS = [['received','Received'],['inReview','In review'],['replied','Replied'],['closed','Closed']];
+const lab = (list, k) => (list.find(x => x[0] === k) || [])[1];
+
+const TOPICS = [
+  {id:'bullying',name:'Cyberbullying',desc:'Spot it, stop it, and support someone who is being targeted.',icon:'users'},
+  {id:'phishing',name:'Phishing and fake links',desc:'Messages and websites that pretend to be someone you trust.',icon:'link'},
+  {id:'banking',name:'OTP and banking fraud',desc:'Keep your OTP, PIN and bank details to yourself.',icon:'bank'},
+  {id:'upi',name:'UPI and payments',desc:'QR codes, collect requests and payment tricks.',icon:'qr'},
+  {id:'jobs',name:'Job and internship scams',desc:'Fake offers, paid tasks and registration fees.',icon:'work'},
+  {id:'social',name:'Social media and privacy',desc:'Privacy settings, digital footprint and what you share.',icon:'eye'},
+  {id:'accounts',name:'Passwords and accounts',desc:'Strong passwords, 2-step verification and recovery.',icon:'lock'},
+  {id:'gaming',name:'Gaming safety',desc:'Free-currency scams, chats with strangers and in-game buys.',icon:'game'},
+  {id:'ai',name:'AI and deepfakes',desc:'Fake videos, cloned voices and AI misuse.',icon:'spark'},
+  {id:'strangers',name:'Online strangers',desc:'Fake profiles, grooming signs and staying in control.',icon:'usersearch'},
+  {id:'impersonation',name:'Digital arrest and impersonation',desc:'Callers pretending to be police, courier or bank staff.',icon:'police'},
+  {id:'parents',name:"Parents' corner",desc:'Keeping children safe and knowing how to talk about it.',icon:'family'}
+];
+const GUIDE_ICONS = {g_money:'rupee',g_otp:'lock',g_link:'link',g_hacked:'lock',g_bullying:'users',g_suspicious:'chat',g_fake_profile:'user',g_threat:'alert',g_deepfake:'spark'};
+const HL = {
+  '1930':{name:'National Cyber Crime Helpline',desc:'For online financial fraud. Call as soon as you can: early reports give the best chance of stopping the money.',value:'1930',phone:true,icon:'phone'},
+  portal:{name:'National Cyber Crime Reporting Portal',desc:"The Government of India's official site for filing cybercrime complaints, including a section for crimes against women and children.",value:'https://cybercrime.gov.in',icon:'globe'},
+  '112':{name:'Emergency',desc:'Police, fire or ambulance. Call 112 if anyone is in immediate danger.',value:'112',phone:true,icon:'alert'},
+  '1098':{name:'Childline',desc:'Free, 24x7 help for children who are in difficulty or at risk.',value:'1098',phone:true,icon:'family'},
+  '181':{name:'Women Helpline',desc:'24x7 support for women facing violence or harassment.',value:'181',phone:true,icon:'help'},
+  chakshu:{name:'Sanchar Saathi (Chakshu)',desc:'Report suspected fraud calls, SMS and WhatsApp messages, even if you did not lose money.',value:'https://sancharsaathi.gov.in',icon:'chat'},
+  '14416':{name:'Tele-MANAS',desc:"Free, 24x7 mental health support from the Government of India. It's okay to ask for help.",value:'14416',phone:true,icon:'heart'}
+};
+const HL_ORDER = ['1930','portal','112','1098','181','chakshu','14416'];
+const HELP_OPTIONS = [['I got a suspicious message','g_suspicious'],['My account was hacked','g_hacked'],["I'm being bullied",'g_bullying'],['I shared my OTP or details','g_otp'],['I lost money','g_money']];
+const REPORT_KINDS = [
+  ['money','Money was taken or I paid a scammer','rupee',['1930','portal'],'Call 1930 as soon as you can. Quick reports give the best chance of stopping the money. Then file on the portal.'],
+  ['harassment','Bullying, harassment, threats or blackmail','users',['portal','181','112'],'File a complaint on the portal. There is a section for crimes against women and children. If you are in danger, call 112.'],
+  ['child','A child is at risk','family',['1098','portal','112'],"Childline 1098 is free and open 24x7. Don't forward images of a child, even as evidence. Sharing them is a crime."],
+  ['hacked','My account was hacked','lock',['portal'],"First recover the account using the app's official help page. If it's being used to cheat or threaten people, report it on the portal."],
+  ['fraudCall','A fraud call, SMS or WhatsApp (no money lost)','chat',['chakshu'],'Report suspected fraud communication on Sanchar Saathi (Chakshu). It helps block numbers used by scammers.'],
+  ['other','Something else','info',['portal','1930'],'The National Cyber Crime Reporting Portal covers all types of cybercrime.']
+];
+const EVIDENCE = ['Screenshots of messages, chats or posts','Phone numbers, usernames or profile links','Website links (copy the full address)','Transaction IDs (UTR), bank or UPI details','Dates and times of what happened',"Emails, with the sender's full address"];
+const ISSUE_TYPES = ['Online fraud or scam','Cyberbullying or harassment','Account security','Privacy and personal data',"A child's safety",'Something else'];
+const INST_CATS = [['school','School','Search for your school'],['college','College or university','Search for your college or university'],['coaching','Coaching institute','Search for your coaching institute'],['work','Workplace','Search for your company or office']];
+// Sample list standing in for Google Places Autocomplete results in this demo.
+const INSTITUTES = [
+  ['school','Delhi Public School, R.K. Puram','New Delhi','dps'],['school','Delhi Public School, Bangalore East','Bengaluru','dps'],['school','Delhi Public School, Ruby Park','Kolkata','dps'],
+  ['school','Kendriya Vidyalaya No. 1, Jalahalli','Bengaluru','kv'],['school','Kendriya Vidyalaya, IIT Powai','Mumbai','kv'],['school','Kendriya Vidyalaya, Gachibowli','Hyderabad','kv'],
+  ['school','Modern School, Barakhamba Road','New Delhi',''],['school','Sanskriti School','New Delhi',''],['school','The Doon School','Dehradun',''],['school','La Martiniere for Boys','Kolkata',''],
+  ['school',"St. Xavier's High School, Fort",'Mumbai','xaviers'],["school","Bishop Cotton Boys' School",'Bengaluru',''],['school','Ryan International School, Malad','Mumbai',''],
+  ['school','DAV Public School, Aundh','Pune','dav'],['school','DAV Boys Senior Secondary School, Gopalapuram','Chennai','dav'],['school','Jawahar Navodaya Vidyalaya, Mohali','Mohali','jnv navodaya'],
+  ['school','The Hyderabad Public School, Begumpet','Hyderabad','hps'],['school','Loreto Convent School','Lucknow',''],
+  ['college','Indian Institute of Technology Bombay','Mumbai','iit iitb'],['college','Indian Institute of Technology Delhi','New Delhi','iit iitd'],['college','Indian Institute of Technology Madras','Chennai','iit iitm'],
+  ['college',"St. Stephen's College, University of Delhi",'New Delhi','du stephens'],['college','Hindu College, University of Delhi','New Delhi','du'],['college','Lady Shri Ram College for Women','New Delhi','lsr du'],
+  ['college','Christ University','Bengaluru',''],['college','Loyola College','Chennai',''],['college','Fergusson College','Pune',''],['college','Jadavpur University','Kolkata','ju'],
+  ['college','Banaras Hindu University','Varanasi','bhu'],['college','Jawaharlal Nehru University','New Delhi','jnu'],['college','Birla Institute of Technology and Science, Pilani','Pilani','bits'],
+  ['college','National Institute of Technology, Tiruchirappalli','Tiruchirappalli','nit trichy'],['college','Anna University','Chennai',''],['college','University of Hyderabad','Hyderabad','uoh'],
+  ['college','Amity University','Noida',''],['college','Symbiosis International University','Pune',''],
+  ['coaching','Allen Career Institute','Kota',''],['coaching','Allen Career Institute, Kalu Sarai','New Delhi',''],['coaching','Aakash Institute, Janakpuri','New Delhi',''],
+  ['coaching','FIITJEE, Kalu Sarai','New Delhi',''],['coaching','Resonance Eduventures','Kota',''],['coaching','Vajiram and Ravi','New Delhi','upsc ias'],
+  ['coaching','Vision IAS, Mukherjee Nagar','New Delhi','upsc ias'],['coaching','T.I.M.E., Ameerpet','Hyderabad','time'],['coaching','Career Launcher, Laxmi Nagar','New Delhi','cl'],
+  ['work','Infosys, Electronics City','Bengaluru',''],['work','Tata Consultancy Services, Siruseri','Chennai','tcs'],['work','Wipro, Sarjapur Road','Bengaluru',''],
+  ['work','HCLTech, Sector 126','Noida','hcl'],['work','Reliance Corporate Park','Navi Mumbai','ril'],['work','All India Institute of Medical Sciences','New Delhi','aiims']
+];
+const AVATARS = ['🦉','🐯','🐼','🦊','🐢','🐬','🦁','🐸','🐝','🦄','🐙','🌻'];
+const AV_BG = ['#E2F0FA','#F6E5D8','#DFEDE5','#ECE4F4','#F4EBC9','#E5EBEF'];
+const SLIDES = [
+  ['Stop cyberbullying','Learn how to spot, block and report bullying and harassment online, and how to help a friend who is being targeted.','users'],
+  ['Stay aware of cybercrime','Get simple alerts about new scams before they reach you, explained without the jargon.','bell'],
+  ['Know how to report','If something goes wrong, get clear next steps and the right official place to report it.','shieldcheck']
+];
+
+/* ───────── Icons ───────── */
+const ICONS = {
+  back:'<path d="M15 18l-6-6 6-6"/>', chev:'<path d="M9 6l6 6-6 6"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 13.3l7.2 4.4M15.6 6.3l-7.2 4.4"/>',
+  home:'<path d="M3.5 11L12 3.8 20.5 11"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5V5.5M20 18v3H6.5"/>',
+  help:'<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="13.5" width="4" height="6.5" rx="1.5"/><rect x="17" y="13.5" width="4" height="6.5" rx="1.5"/><path d="M19 20a4 4 0 01-4 2h-2"/>',
+  phone:'<path d="M5 3.5h3.5l2 5-2.5 1.6a11 11 0 005.4 5.4l1.6-2.5 5 2V18.5a2 2 0 01-2 2A16.5 16.5 0 013 5.5a2 2 0 012-2z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/>',
+  alert:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4h.01"/>',
+  bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.8 10.6c.6.6 1 1.4 1 2.4h5.6c0-1 .4-1.8 1-2.4A6 6 0 0012 3z"/>',
+  play:'<path d="M8 5v14l11-7z"/>', pause:'<path d="M8 5v14M16 5v14"/>',
+  chat:'<path d="M20.5 12a8.5 8.5 0 01-12.2 7.6L3.5 21l1.4-4.6A8.5 8.5 0 1120.5 12z"/>',
+  send:'<path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6z"/>',
+  shieldcheck:'<path d="M12 3l8 3v6c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  police:'<path d="M12 3l8 3v6c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6z"/><path d="M12 8l1.2 2.5 2.8.4-2 1.9.5 2.7-2.5-1.3-2.5 1.3.5-2.7-2-1.9 2.8-.4z"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',
+  bell:'<path d="M6 16.5V11a6 6 0 0112 0v5.5l1.8 1.5H4.2z"/><path d="M10 21h4"/>',
+  guide:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+  article:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7M9 8h3"/>',
+  flag:'<path d="M5 21V4h12l-2 4 2 4H5"/>',
+  expert:'<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.8 5 2.8-1.5-7.5"/>',
+  rupee:'<path d="M7 4.5h10M7 9h10M9 4.5c4.5 0 4.5 9 0 9H7l7.5 7"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M15.5 4.6a3.5 3.5 0 010 6.8M17.5 14a6.5 6.5 0 014 6"/>',
+  link:'<path d="M10 14a4.2 4.2 0 006 0l3-3a4.2 4.2 0 00-6-6l-1 1"/><path d="M14 10a4.2 4.2 0 00-6 0l-3 3a4.2 4.2 0 006 6l1-1"/>',
+  bank:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5M3 20.5h18"/>',
+  qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2v2h-2zM14 19h2M19 14h1"/>',
+  work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12.5h18"/>',
+  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  game:'<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10v5M5 12.5h5M15.5 11.5h.01M18 14h.01"/>',
+  spark:'<path d="M12 3l2 6.2L20 11l-6 1.8L12 19l-2-6.2L4 11l6-1.8z"/><path d="M19 3v3M17.5 4.5h3"/>',
+  usersearch:'<circle cx="10" cy="8" r="4"/><path d="M3 20.5a7 7 0 0111.5-5.4"/><circle cx="17.5" cy="17" r="2.6"/><path d="M19.5 19l2 2"/>',
+  family:'<circle cx="7.5" cy="6" r="2.5"/><circle cx="16.5" cy="6" r="2.5"/><circle cx="12" cy="12.5" r="2"/><path d="M3.5 20v-5a4 4 0 018 0M12 20v-3M20.5 20v-5a4 4 0 00-8 0"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/>',
+  school:'<path d="M2 9.5L12 4.5l10 5-10 5z"/><path d="M6 11.5v5c3 2.2 9 2.2 12 0v-5M22 9.5v5"/>',
+  logout:'<path d="M14.5 4H19v16h-4.5"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  edit:'<path d="M4 20h4L19.5 8.5l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  heart:'<path d="M12 20s-8-4.6-8-10.4A4.6 4.6 0 0112 6.6a4.6 4.6 0 018 3c0 5.8-8 10.4-8 10.4z"/>',
+  folder:'<path d="M3 6.5A1.5 1.5 0 014.5 5h5l2 2.5h8A1.5 1.5 0 0121 9v9.5a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18.5z"/>',
+  text:'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>'
+};
+const ic = (n, cls) => `<svg class="i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.info}</svg>`;
+const LOGO = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5l23 8.5v17C55 45 45 54 32 59 19 54 9 45 9 30.5v-17z" fill="#011A3D"/><path d="M32 17l3.4 10.4L46 31l-10.6 3.5L32 45l-3.4-10.5L18 31l10.6-3.6z" fill="#1F9EF0"/></svg>';
+
+/* ───────── Helpers ───────── */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const DAY = 864e5;
+function ago(ts) {
+  const ms = Date.now() - ts, d = Math.floor(ms / DAY);
+  if (d <= 0) { const m = Math.floor(ms / 6e4); return m < 1 ? 'Just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' h ago'; }
+  return d === 1 ? 'Yesterday' : d + ' days ago';
+}
+const clockTime = ts => new Date(ts).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+const dateStr = ts => { const d = new Date(ts); return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(); };
+
+/* Text matching: a port of lib/services/text_match.dart */
+const STOP = new Set(['the','an','is','my','me','to','of','and','or','in','on','for','it','was','what','how','do','did','does','this','that','with','am','are','be','has','have','can','should','now','someone','some','got','get','please','from','about','at','by','so','just',"i'm",'im','if','there','they','them','he','she','his','her','we','you','your','a','i']);
+const norm = s => String(s).toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9'ऀ-ॿ\s]/g, ' ').replace(/'/g, '').replace(/\s+/g, ' ').trim();
+const toks = s => norm(s).split(' ').filter(t => t.length > 1 && !STOP.has(t));
+function lev(a, b) {
+  if (a === b) return 0; if (!a.length) return b.length; if (!b.length) return a.length;
+  let prev = Array.from({length: b.length + 1}, (_, i) => i), cur = new Array(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    [prev, cur] = [cur, prev];
+  }
+  return prev[b.length];
+}
+function fuzzy(a, b) {
+  if (a === b) return true;
+  const sh = Math.min(a.length, b.length); if (sh < 4) return false;
+  const allowed = sh >= 7 ? 2 : 1; if (Math.abs(a.length - b.length) > allowed) return false;
+  return lev(a, b) <= allowed;
+}
+const tokMatch = (q, t) => q === t || (q.length >= 3 && t.startsWith(q)) || fuzzy(q, t);
+const SYN = [['otp','code','pin','verification'],['hacked','hack','hacker','hacking','compromised','locked'],['bullying','bully','bullied','harassment','harass','harassed','troll','trolling','abuse'],['upi','gpay','phonepe','paytm','qr','payment'],['money','fraud','paid','lost','debited','payment','scam'],['job','jobs','internship','work','task','salary','hiring','recruiter'],['link','links','phishing','url','website','clicked','click'],['scam','scams','fraud','fake','cheat','cheated','dhokha'],['police','arrest','cbi','customs','courier','parcel','impersonation'],['deepfake','deepfakes','morphed','ai','clone','voice'],['password','passwords','passphrase','login'],['game','games','gaming','skins','diamonds','robux','bgmi'],['blackmail','sextortion','threat','threats','threatening','extortion'],['profile','account','impersonating','catfish'],['child','children','kids','son','daughter','parent','parents'],['loan','loans','lender','recovery'],['message','sms','whatsapp','email','text'],['privacy','private','footprint','location']];
+function expand(t) { const o = new Set([t]); for (const g of SYN) if (g.some(w => w === t || fuzzy(w, t))) g.forEach(w => o.add(w)); return o; }
+
+/* ───────── State ───────── */
+const KEY = 'cyberpotter-frontend-demo-v1';
+function freshItems() { const now = Date.now(); return DATA.items.map(i => Object.assign({}, i, {updated: now - i.days * DAY})); }
+function defaults() {
+  return {onboarded:false, setupDone:false, guest:true, phone:null, name:null, userType:null, age:null, consent:false, institute:null,
+    avatar:'🦉', avatarColor:0, lang:'en', notif:'importantOnly', senior:false, ts:1, requests:[], items:freshItems()};
+}
+let S = defaults();
+try { const raw = localStorage.getItem(KEY); if (raw) { const p = JSON.parse(raw); if (p && Array.isArray(p.items)) S = Object.assign(defaults(), p); } } catch (e) { /* storage unavailable */ }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+
+const signedIn = () => !S.guest && !!S.phone;
+const isLive = (i, now) => i.status === 'published' || (i.status === 'scheduled' && i.publishAt && i.publishAt <= (now || Date.now()));
+function audMatch(a) {
+  if (a.all) return true;
+  const t = a.types || [], g = a.ages || [];
+  if (!t.length && !g.length) return false;
+  const ut = signedIn() ? S.userType : null, ag = signedIn() ? S.age : null;
+  if (t.length && (!ut || !t.includes(ut))) return false;
+  if (g.length && (!ag || !g.includes(ag))) return false;
+  return true;
+}
+function visible(type, cat) {
+  const now = Date.now();
+  const l = S.items.filter(i => (!type || i.type === type) && (!cat || i.cat === cat) && isLive(i, now) && audMatch(i.aud));
+  if (type === 'alert') l.sort((a, b) => SEV_RANK[b.sev] - SEV_RANK[a.sev] || b.updated - a.updated);
+  return l;
+}
+const byId = id => S.items.find(i => i.id === id);
+const canSee = i => !!i && isLive(i) && audMatch(i.aud);
+const txt = i => i.text[S.lang] || i.text.en;
+const audLabel = a => a.all ? 'All users' : ([...(a.types || []).map(t => lab(USER_TYPES, t)), (a.ages || []).length ? 'Ages ' + a.ages.map(x => lab(AGES, x)).join(', ') : null].filter(Boolean).join(' · ') || 'No audience');
+const topic = id => TOPICS.find(t => t.id === id);
+const mask = p => '+91 ' + p.slice(0, 2) + '••• ••' + p.slice(7);
+
+/* ───────── Navigation ───────── */
+const screenEl = $('#screen'), ovEl = $('#ov'), toastEl = $('#toast'), sideEl = $('#side');
+let stack = [{s:'splash'}], tab = 'home', lastKey = '', timers = {};
+const cur = () => stack[stack.length - 1];
+function go(s, p) { stack.push(Object.assign({s}, p || {})); render(); }
+function back() { if (stack.length > 1) { stack.pop(); render(); } }
+function replaceTop(s, p) { stack[stack.length - 1] = Object.assign({s}, p || {}); render(); }
+function root(s, p) { stack = [Object.assign({s}, p || {})]; render(); }
+function clearTimer(k) { clearTimeout(timers[k]); clearInterval(timers[k]); delete timers[k]; }
+
+function toast(msg) {
+  toastEl.textContent = msg; toastEl.classList.add('on');
+  clearTimeout(timers.toast); timers.toast = setTimeout(() => toastEl.classList.remove('on'), 2800);
+}
+function overlay(html) { ovEl.innerHTML = html ? `<div class="scrim${html.mid ? ' mid' : ''}" data-a="closeOv" data-self="1">${html.body || html}</div>` : ''; }
+function closeOv() { ovEl.innerHTML = ''; }
+function sheet(body) { overlay({body:`<div class="sheet" role="dialog" aria-modal="true">${body}</div>`}); const f = ovEl.querySelector('button'); if (f) f.focus(); }
+function dialog(body) { overlay({mid:true, body:`<div class="dialog" role="alertdialog" aria-modal="true">${body}</div>`}); const f = ovEl.querySelector('button'); if (f) f.focus(); }
+function loginPrompt(title, message) {
+  sheet(`<span class="bub lg w">${ic('lock')}</span><h3>${esc(title)}</h3><p style="color:#56636D">${esc(message)}</p>
+    <button class="btn" data-a="signInFromApp">Sign in with mobile number</button><button class="btn lnk" data-a="closeOv">Maybe later</button>`);
+}
+const isPhoneDevice = () => window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+function call(num) {
+  if (isPhoneDevice()) { location.href = 'tel:' + num; return; }
+  toast('On a phone, this calls ' + num + '.');
+}
+
+/* ───────── Render ───────── */
+function statusBar(dark) {
+  return `<div class="sb${dark ? ' dark' : ''}" aria-hidden="true"><span>9:41</span><span class="sbi"><span>●●●●</span><span>5G</span><span class="bat"></span></span></div>`;
+}
+function appbar(v) {
+  const showBack = v.back !== false && stack.length > 1;
+  return `<div class="ab">${showBack ? `<button class="ib" data-a="back" aria-label="Back">${ic('back')}</button>` : (v.lead || '')}<h2>${esc(v.title || '')}</h2>${v.action || ''}</div>`;
+}
+function navBar() {
+  const t = (k, icon, l) => `<button data-a="tab" data-v="${k}" ${tab === k ? 'aria-current="page"' : ''}><span class="nb">${ic(icon)}</span>${l}</button>`;
+  return `<nav class="nav" aria-label="Main">${t('home','home','Home')}${t('info','book','Information')}${t('help','help','Call / Help')}</nav>`;
+}
+function render() {
+  Object.keys(timers).forEach(k => { if (k !== 'toast' && k !== 'tick') clearTimer(k); });
+  const c = cur(), v = SCREENS[c.s](c);
+  screenEl.classList.toggle('hc', S.senior);
+  const scale = (S.ts * (S.senior ? 1.2 : 1)).toFixed(3);
+  screenEl.style.setProperty('--ts', scale); ovEl.style.setProperty('--ts', scale);
+  const key = JSON.stringify(c) + stack.length + tab;
+  const old = screenEl.querySelector('.ct'), keep = key === lastKey && old ? old.scrollTop : 0;
+  screenEl.innerHTML = statusBar(v.dark) + (v.raw != null ? v.raw :
+    (v.appbar === false ? '' : appbar(v)) + `<div class="ct${v.center ? ' center' : ''}${v.fab ? ' pad-fab' : ''}">${v.body}</div>` + (v.footer || '') + (v.tabs ? navBar() : '')) + (v.fab || '');
+  const ct = screenEl.querySelector('.ct'); if (ct) ct.scrollTop = keep;
+  lastKey = key;
+  if (v.after) v.after();
+}
+
+/* ───────── Shared pieces ───────── */
+function iconFor(i) { return i.type === 'alert' ? 'alert' : i.type === 'tip' ? 'bulb' : i.type === 'short' ? 'play' : i.type === 'article' ? 'article' : (GUIDE_ICONS[i.id] || 'guide'); }
+function metaFor(i) {
+  const p = [TYPE_LABEL[i.type]];
+  if (i.type === 'alert') p.push(SEV_LABEL[i.sev]);
+  if (i.type === 'article') p.push(i.mins + ' min read');
+  if (i.type === 'short') p.push(i.mins + ' min');
+  p.push(ago(i.updated));
+  return esc(p.join(' · ')) + (i.login && !signedIn() ? ` · ${ic('lock')} Sign in to read` : '');
+}
+function tile(i) {
+  return `<button class="tile" data-a="open" data-v="${i.id}"><span class="bub${i.type === 'alert' ? ' w' : i.type === 'guide' ? ' g' : ''}">${ic(iconFor(i))}</span><span class="tt"><b>${esc(txt(i).title)}</b><span class="meta">${metaFor(i)}</span></span>${ic('chev')}</button>`;
+}
+function simpleTile(label, sub, icon, a, v, tone) {
+  return `<button class="tile" data-a="${a}"${v != null ? ` data-v="${esc(v)}"` : ''}><span class="bub${tone ? ' ' + tone : ''}">${ic(icon)}</span><span class="tt"><b>${esc(label)}</b>${sub ? `<span class="meta">${esc(sub)}</span>` : ''}</span>${ic('chev')}</button>`;
+}
+const listOf = rows => `<div class="list">${rows.join('')}</div>`;
+function shd(title, sub, link, a, v) {
+  return `<div class="shd"><div><h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</div>${link ? `<button data-a="${a}"${v ? ` data-v="${v}"` : ''}>${esc(link)}</button>` : ''}</div>`;
+}
+const opt = (checked, a, v, title, sub, role) => `<button class="opt" role="${role || 'radio'}" aria-checked="${!!checked}" data-a="${a}" data-v="${esc(v)}"><span class="radio"></span><span class="tt"><b>${esc(title)}</b>${sub ? `<span class="meta">${esc(sub)}</span>` : ''}</span></button>`;
+const chk = (checked, a, v, label, sub) => `<button class="chk" role="checkbox" aria-checked="${!!checked}" data-a="${a}" data-v="${esc(v)}"><span class="box">${ic('check')}</span><span class="tt"><b>${esc(label)}</b>${sub ? `<span class="meta">${esc(sub)}</span>` : ''}</span></button>`;
+const sw = (on, a, title, sub) => `<button class="swrow" role="switch" aria-checked="${!!on}" data-a="${a}"><span class="tt"><b>${esc(title)}</b>${sub ? `<span class="meta">${esc(sub)}</span>` : ''}</span><span class="toggle"></span></button>`;
+const banner = (text, title, tone, icon) => `<div class="banner${tone ? ' ' + tone : ''}">${ic(icon || 'info')}<div>${title ? `<b>${esc(title)}</b>` : ''}${esc(text)}</div></div>`;
+function helplineCard(id) {
+  const h = HL[id];
+  const btn = h.phone ? `<button class="btn sm warm" data-a="call" data-v="${h.value}">${ic('phone')} Call ${h.value}</button>`
+    : `<a class="btn sm" href="${h.value}" target="_blank" rel="noopener">${ic('globe')} Open website</a>`;
+  return `<div class="hlc"><span class="bub${h.phone ? ' w' : ''}">${ic(h.icon)}</span><div class="tt"><b>${esc(h.name)}</b><span>${esc(h.phone ? h.value : h.value.replace(/^https?:\/\//, ''))}</span><span>${esc(h.desc)}</span>${btn}</div></div>`;
+}
+function emergencyCard(title, msg) {
+  return `<div class="emg"><b>${esc(title)}</b><p>${esc(msg)}</p><button class="btn" data-a="call" data-v="1930">${ic('phone')} Call 1930</button></div>`;
+}
+
+/* ───────── Institute picker ───────── */
+let instUI = {owner:null, cat:null, sel:null};
+function instInit(owner, existing, userType) {
+  if (instUI.owner === owner) return;
+  const cat = existing ? existing.cat : (['student','teacher'].includes(userType) ? 'school' : userType === 'youngAdult' ? 'college' : null);
+  instUI = {owner, cat, sel: existing || null};
+}
+function instPicker() {
+  const catInfo = INST_CATS.find(c => c[0] === instUI.cat);
+  let inner = '';
+  if (instUI.cat === 'none') inner = `<p class="muted">No problem. You can add one later in Settings.</p>`;
+  else if (instUI.cat && instUI.sel) {
+    const s = instUI.sel;
+    inner = `<div class="card selc"><span class="bub">${ic(s.cat === 'work' ? 'work' : 'school')}</span><span class="tt"><b>${esc(s.name)}</b><span class="meta">${esc([s.city, lab(INST_CATS, s.cat), s.custom ? 'typed by you' : null].filter(Boolean).join(' · '))}</span></span><button class="tb" data-a="instClear">Change</button></div>`;
+  } else if (instUI.cat) {
+    inner = `<label class="lbl" for="instq">Institute name</label>
+      <div class="dd"><div class="field">${ic('search')}<input id="instq" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="instl" placeholder="${esc(catInfo[2])}" data-input="inst" data-keys="inst"></div>
+      <div class="ddl" id="instl" role="listbox" hidden></div></div>
+      <p class="hint" id="insthint">Type at least 3 letters to see suggestions.</p>`;
+  }
+  return `<h1 class="h1">Where do you study or work?</h1>
+    <p class="lead">This is required. Pick a category, then search for your school, college or workplace. It helps us share safety tips for your institute.</p>
+    <div class="chips" role="group" aria-label="Institute category">${INST_CATS.map(([k, l]) => `<button class="chip" aria-pressed="${instUI.cat === k}" data-a="instCat" data-v="${k}">${esc(l)}</button>`).join('')}</div>
+    ${inner}
+    ${instUI.cat && instUI.cat !== 'none' ? `<p class="muted">Suggestions come from Google Places through our server. In this demo, a sample list of Indian institutes stands in for Google.</p>` : ''}`;
+}
+function instSearch(q, cat) {
+  const qt = norm(q).split(' ').filter(Boolean), qn = norm(q);
+  const out = [];
+  INSTITUTES.forEach((r, idx) => {
+    if (r[0] !== cat) return;
+    const words = norm(r[1] + ' ' + r[2] + ' ' + r[3]).split(' ');
+    let score = 0;
+    for (const t of qt) {
+      let best = 0;
+      for (const w of words) { if (w === t) best = Math.max(best, 3); else if (w.startsWith(t)) best = Math.max(best, 2); else if (fuzzy(t, w)) best = Math.max(best, 1); }
+      if (!best) return;
+      score += best;
+    }
+    if (norm(r[1]).startsWith(qn)) score += 2;
+    out.push({idx, name:r[1], city:r[2], score});
+  });
+  return out.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)).slice(0, 5);
+}
+function hl(name, q) {
+  const terms = norm(q).split(' ').filter(t => t.length > 1).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!terms.length) return esc(name);
+  const re = new RegExp('(^|[^a-z0-9])(' + terms.join('|') + ')', 'gi');
+  let out = '', last = 0, m;
+  while ((m = re.exec(name))) { const start = m.index + m[1].length; out += esc(name.slice(last, start)) + '<mark>' + esc(m[2]) + '</mark>'; last = start + m[2].length; if (re.lastIndex === m.index) re.lastIndex++; }
+  return out + esc(name.slice(last));
+}
+function instShow(q) {
+  const list = $('#instl'), hint = $('#insthint'), input = $('#instq');
+  if (!list) return;
+  const r = instSearch(q, instUI.cat);
+  list.innerHTML = (r.length ? r.map((x, k) => `<button class="ddi${k === 0 ? ' act' : ''}" role="option" data-a="instPick" data-v="${x.idx}"><b>${hl(x.name, q)}</b><span>${esc(x.city)}, India</span></button>`).join('') : `<div class="ddn">No matches on Google for “${esc(q)}”.</div>`)
+    + `<button class="ddi free${r.length ? '' : ' act'}" role="option" data-a="instFree"><b>Use “${esc(q)}”</b><span>Not listed? Save it as you typed it.</span></button>`
+    + `<div class="ddf">powered by <b>Google</b> · simulated</div>`;
+  list.hidden = false; input.setAttribute('aria-expanded', 'true');
+  hint.textContent = r.length ? `${r.length} suggestion${r.length > 1 ? 's' : ''}. Use the arrow keys or tap one.` : 'Not listed? You can still use what you typed.';
+}
+function instHide() { const l = $('#instl'); if (l) { l.hidden = true; $('#instq').setAttribute('aria-expanded', 'false'); } }
+
+/* ───────── Screens ───────── */
+const SCREENS = {};
+let draft = null, otp = null, otpName = '', sends = [], chatLog = [], typing = false, reportUI = {kind:null, checked:[]}, expertUI = null, alertFilter = 'all', shortUI = {i:0, paused:false};
+
+SCREENS.splash = () => ({raw:`<div class="ct center" style="gap:.8em">${LOGO}<div class="h1">Cyber Potter</div><p class="muted">Learn. Recognise. Act. Escalate.</p></div>`,
+  after() { timers.splash = setTimeout(() => { if (cur().s !== 'splash') return; root(S.setupDone ? 'shell' : S.onboarded ? 'welcome' : 'onboarding'); }, 1300); }});
+
+SCREENS.onboarding = c => {
+  const i = c.i || 0, [title, body, icon] = SLIDES[i];
+  return {appbar:false, center:true, body:`
+    <div style="display:flex;justify-content:flex-end;margin:-.2em -.4em 0"><button class="tb" data-a="obDone">Skip</button></div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.1em">
+      <div class="ill">${ic(icon)}</div><h1 class="h1">${esc(title)}</h1><p class="lead" style="color:var(--muted)">${esc(body)}</p>
+      <div class="dots" aria-label="Slide ${i + 1} of 3">${[0,1,2].map(k => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
+    </div>
+    <button class="btn" data-a="${i < 2 ? 'obNext' : 'obDone'}">${i < 2 ? 'Next' : 'Get started'}</button>`};
+};
+
+SCREENS.welcome = () => ({appbar:false, center:true, body:`
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:1em">${LOGO}
+  <h1 class="h1">Welcome to Cyber Potter</h1>
+  <p class="lead" style="color:var(--muted)">Free cyber-safety help for India, built by students and checked by experts. No email or photo needed.</p></div>
+  <div class="stack"><button class="btn" data-a="nav" data-v="phone">${ic('phone')} Continue with mobile number</button>
+  <button class="btn sec" data-a="guest">Explore as guest</button>
+  <p class="muted" style="font-size:.78em">Guests get alerts, tips and help guides. Sign in for content made for you and to ask an expert.</p></div>`});
+
+SCREENS.phone = () => ({title:'Register or sign in', body:`
+  <p class="lead">Enter your name and mobile number. We'll send a 6-digit code to check it's you.</p>
+  <label class="lbl" for="nm">Your name<span class="reqd">Required</span></label>
+  <div class="field">${ic('user')}<input id="nm" type="text" autocomplete="name" maxlength="50" placeholder="For example, Priya Sharma" value="${esc(otpName)}" aria-required="true" data-keys="phone"></div>
+  <label class="lbl" for="ph">Mobile number<span class="reqd">Required</span></label>
+  <div class="field"><span class="pre">+91</span><input id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="98765 43210" aria-required="true" data-keys="phone"></div>
+  <p class="err" id="pherr" role="alert"></p>
+  <button class="btn" data-a="getOtp">Get OTP</button>
+  ${banner("Your name personalises the app and tells an expert who they're helping. Your number is only for sign-in and expert replies, and is never shown in full to anyone, including our staff.", null, null, 'shield')}`,
+  after() { const el = $(otpName ? '#ph' : '#nm'); if (el) el.focus(); }});
+
+SCREENS.otp = () => {
+  const left = otp ? Math.max(0, Math.ceil((otp.sentAt + 30000 - Date.now()) / 1000)) : 0;
+  return {title:'Verify your number', body:`
+    <p class="lead">Hi ${esc(otpName.split(' ')[0])}, enter the 6-digit code sent to ${esc(otp ? mask(otp.phone) : '')}.</p>
+    <div class="demo">Demo only. Your code is <b>${otp ? otp.code : ''}</b>. In the real app it comes by SMS, and no one else can see it.</div>
+    <div class="field"><input id="otpin" class="otpin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="6-digit code" data-keys="otp"></div>
+    <p class="err" id="otperr" role="alert"></p>
+    <button class="btn" data-a="verify">Verify</button>
+    <div style="text-align:center" id="resend">${left > 0 ? `<span class="muted">Resend code in ${left}s</span>` : `<button class="tb" data-a="resend">Resend code</button>`}</div>
+    <button class="btn lnk" data-a="back">Change number</button>`,
+    after() {
+      const el = $('#otpin'); if (el) el.focus();
+      timers.otp = setInterval(() => {
+        const r = $('#resend'); if (!r || !otp) return;
+        const l = Math.max(0, Math.ceil((otp.sentAt + 30000 - Date.now()) / 1000));
+        if (l > 0) r.innerHTML = `<span class="muted">Resend code in ${l}s</span>`;
+        else if (!r.querySelector('button')) r.innerHTML = `<button class="tb" data-a="resend">Resend code</button>`;
+      }, 500);
+    }};
+};
+
+function setupSteps() { return signedIn() ? ['language','userType','institute','age','prefs'] : ['language','prefs']; }
+function ensureDraft() { if (!draft) draft = {lang:S.lang, userType:S.userType, age:S.age, consent:S.consent, notif:S.notif, senior:S.senior}; }
+SCREENS.setup = c => {
+  ensureDraft();
+  const steps = setupSteps(), idx = Math.min(c.step || 0, steps.length - 1), step = steps[idx], last = idx === steps.length - 1;
+  let body = '', blocked = false;
+  if (step === 'language') {
+    body = `<h1 class="h1">Choose your language</h1><p class="lead">You can change this any time in Settings. Anything not translated yet is shown in English.</p>
+      <div class="opts" role="radiogroup">${LANGS.map(([k, n, e]) => opt(draft.lang === k, 'draft', 'lang:' + k, n, n === e ? '' : e)).join('')}</div>`;
+  } else if (step === 'userType') {
+    body = `<h1 class="h1">Which best describes you?</h1><p class="lead">This picks the alerts and tips you see. It's never shown to anyone.</p>
+      <div class="opts" role="radiogroup">${USER_TYPES.map(([k, l, d]) => opt(draft.userType === k, 'draft', 'userType:' + k, l, d)).join('')}</div>`;
+  } else if (step === 'institute') {
+    instInit('setup', 'institute' in draft ? draft.institute : S.institute, draft.userType);
+    body = instPicker();
+    blocked = !instUI.sel;
+    if (blocked) body += `<p class="muted">Choose your institute to continue.</p>`;
+  } else if (step === 'age') {
+    const minor = MINORS.includes(draft.age);
+    blocked = minor && !draft.consent;
+    body = `<h1 class="h1">How old are you?</h1><p class="lead">We use an age band, never your date of birth.</p>
+      <div class="chips" role="radiogroup">${AGES.map(([k, l]) => `<button class="chip" role="radio" aria-pressed="${draft.age === k}" aria-checked="${draft.age === k}" data-a="draft" data-v="age:${k}">${l}</button>`).join('')}</div>
+      ${minor ? `<div class="card">${chk(draft.consent, 'draftToggle', 'consent', "My parent or guardian knows I'm using Cyber Potter", 'Under 18? A parent or guardian should know you use the app (DPDP Act). We never ask for their details.')}</div>` : ''}`;
+  } else {
+    body = `<h1 class="h1">How often should we alert you?</h1><p class="lead">Urgent scam alerts can't wait. Everything else follows your choice.</p>
+      <div class="opts" role="radiogroup">${NOTIF.map(([k, l, d]) => opt(draft.notif === k, 'draft', 'notif:' + k, l, d)).join('')}</div>
+      ${shd('Easier to read')}<div class="card">${sw(draft.senior, 'draftSenior', 'Senior Safety Mode', 'Larger text, higher contrast and fewer things on each screen.')}</div>`;
+  }
+  return {title:`Step ${idx + 1} of ${steps.length}`, back:false,
+    lead: idx > 0 ? `<button class="ib" data-a="setupBack" aria-label="Previous step">${ic('back')}</button>` : '',
+    action: step === 'institute' ? '' : `<button class="tb" data-a="setupNext" data-v="skip">Skip</button>`,
+    body: body + `<div style="margin-top:auto;padding-top:.5em"><button class="btn" data-a="setupNext" ${blocked ? 'disabled' : ''}>${last ? 'Finish' : 'Continue'}</button></div>`,
+    after() { if (step === 'institute' && instUI.cat && instUI.cat !== 'none' && !instUI.sel) { const q = $('#instq'); if (q && c.focus) q.focus(); } }};
+};
+
+/* Shell tabs */
+function greet() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
+function homeBody() {
+  const st = signedIn(), alerts = visible('alert'), urgent = alerts.find(a => a.sev === 'urgent');
+  const tips = visible('tip'), shorts = visible('short'), arts = visible('article'), fy = st ? visible().filter(i => !i.aud.all) : [];
+  const ut = lab(USER_TYPES, S.userType);
+  let h = `<div class="hh"><div><div class="hello">${greet()}${st && S.name ? ', ' + esc(S.name.split(' ')[0]) : ''}</div><p class="muted">${st ? esc(ut ? 'Safety picks for you as a ' + ut.toLowerCase() : 'Signed in as ' + S.phone) : 'Browsing as a guest'}</p></div>
+    <button class="av" data-a="nav" data-v="profile" style="background:${AV_BG[S.avatarColor] || AV_BG[0]}" aria-label="Open profile">${S.avatar}</button></div>
+    <button class="searchbtn" data-a="nav" data-v="search">${ic('search')}<span>Search in your own words, like “gpay scam”</span></button>`;
+  if (!st) h += `<div class="gb"><div style="flex:1"><b>Sign in for alerts made for you</b><span class="muted">Your name and mobile number. No email.</span></div><button class="btn sm" data-a="signInFromApp">Sign in</button></div>`;
+  if (urgent) { const t = txt(urgent); h += `<button class="ucard" data-a="open" data-v="${urgent.id}"><span><span class="pill urgent">${ic('alert')} Urgent alert</span></span><b>${esc(t.title)}</b><span class="clamp">${esc(t.summary)}</span><span class="go">Read what to do →</span></button>`; }
+  h += shd('What do you need help with?') + listOf(HELP_OPTIONS.filter(([, id]) => canSee(byId(id))).map(([l, id]) => simpleTile(l, null, GUIDE_ICONS[id], 'open', id, 'g')).concat([simpleTile('Something else? Describe it', 'Our assistant points you to the right guide', 'chat', 'nav', 'chat')]));
+  if (alerts.length) h += shd('Scam alerts', 'New scams, explained simply', 'See all', 'nav', 'alerts') + `<div class="hs">${alerts.map(a => { const t = txt(a); return `<button class="acard" data-a="open" data-v="${a.id}"><span><span class="pill ${a.sev}">${SEV_LABEL[a.sev]}</span></span><b>${esc(t.title)}</b><span class="clamp">${esc(t.summary)}</span><span class="meta">${ago(a.updated)}</span></button>`; }).join('')}</div>`;
+  if (!S.senior && tips.length) h += shd('Quick cyber tips', 'One idea, one minute') + `<div class="hs">${tips.map(a => { const t = txt(a); return `<button class="acard" data-a="open" data-v="${a.id}"><span class="bub">${ic('bulb')}</span><b>${esc(t.title)}</b><span class="clamp">${esc(t.summary)}</span></button>`; }).join('')}</div>`;
+  if (!S.senior && shorts.length) h += shd('Cyber Shorts', 'Learn in under a minute') + `<div class="hs">${shorts.map(a => `<button class="scard" data-a="open" data-v="${a.id}"><span class="pb">${ic('play')}</span><span><b>${esc(txt(a).title)}</b><small>${a.mins} min · captions</small></span></button>`).join('')}</div>`;
+  if (fy.length) h += shd('For you', ut ? `Picked for ${ut.toLowerCase()}s` + (S.age ? ', ages ' + lab(AGES, S.age) : '') : 'Picked for your age group') + listOf(fy.slice(0, 5).map(tile));
+  h += shd('Safety topics', null, 'All topics', 'tab', 'info') + `<div class="grid2">${TOPICS.slice(0, S.senior ? 4 : 6).map(t => `<button class="tcard2" data-a="topic" data-v="${t.id}"><span class="bub">${ic(t.icon)}</span><b>${esc(t.name)}</b></button>`).join('')}</div>`;
+  if (!S.senior && arts.length) h += shd('Learn something new', 'Deep dives, 4 to 6 minutes') + listOf(arts.slice(0, 4).map(tile));
+  return h;
+}
+function infoBody() {
+  const n = visible('alert').length;
+  return `<button class="searchbtn" data-a="nav" data-v="search">${ic('search')}<span>Search topics, scams and guides</span></button>
+    <button class="ucard" data-a="nav" data-v="alerts" style="flex-direction:row;align-items:center"><span class="bub w">${ic('alert')}</span><span class="tt"><b style="font-size:1em">Scam alerts</b><span class="muted">${n} active alert${n === 1 ? '' : 's'} right now</span></span>${ic('chev')}</button>
+    ${shd('Safety topics', '12 topics, explained simply')}
+    ${listOf(TOPICS.map(t => simpleTile(t.name, t.desc, t.icon, 'topic', t.id)))}`;
+}
+function helpBody() {
+  return `${emergencyCard('Lost money? Call 1930 now', 'The first hours matter most. The National Cyber Crime Helpline can try to stop the money.')}
+    ${listOf([simpleTile('What do I do now?', 'Step-by-step help for 9 situations', 'guide', 'nav', 'whatHappened', 'g'), simpleTile('Report cybercrime', 'Get your evidence ready, then go to the right place', 'flag', 'reportStart'), simpleTile('Ask an expert', 'A cyber-safety professional replies', 'expert', 'expert'), simpleTile('Chat with the assistant', 'Describe what happened in your own words', 'chat', 'nav', 'chat')])}
+    ${shd('Official helplines', "Cyber Potter isn't a government service. These are.")}
+    ${listOf(HL_ORDER.map(helplineCard))}`;
+}
+SCREENS.shell = () => {
+  if (tab === 'home') return {appbar:false, tabs:true, body:homeBody(), fab:`<button class="fab" data-a="nav" data-v="chat" aria-label="Chat with the assistant">${ic('chat')}<span>Ask</span></button>`};
+  if (tab === 'info') return {title:'Information', tabs:true, body:infoBody()};
+  return {title:'Call / Help', tabs:true, body:helpBody()};
+};
+
+SCREENS.topic = c => {
+  const t = topic(c.id);
+  const groups = ['guide','alert','tip','short','article'].map(ty => [ty, visible(ty, c.id)]).filter(([, l]) => l.length);
+  return {title:t.name, body:`<div class="row"><span class="bub lg">${ic(t.icon)}</span><p class="lead">${esc(t.desc)}</p></div>
+    ${groups.length ? groups.map(([ty, l]) => shd(TYPE_PLURAL[ty]) + listOf(l.map(tile))).join('') : `<p class="muted">Nothing here for you yet.</p>`}
+    <button class="btn sec" data-a="chatQ" data-v="${esc(t.name)}">${ic('chat')} Ask the assistant about this</button>`};
+};
+SCREENS.alerts = () => {
+  const all = visible('alert'), l = alertFilter === 'all' ? all : all.filter(a => a.sev === alertFilter);
+  return {title:'Scam alerts', body:`<p class="muted">Sorted by how urgent they are, then by date. Checked by Cyber Potter's experts.</p>
+    <div class="chips">${[['all','All'],['urgent','Urgent'],['important','Important'],['info','Heads up']].map(([k, n]) => `<button class="chip" aria-pressed="${alertFilter === k}" data-a="alertFilter" data-v="${k}">${n}</button>`).join('')}</div>
+    ${l.length ? listOf(l.map(tile)) : `<p class="muted">No alerts in this group right now.</p>`}`};
+};
+SCREENS.detail = c => {
+  const i = byId(c.id);
+  if (!canSee(i)) return {title:'Not available', center:true, body:`<span class="bub lg" style="margin:0 auto">${ic('info')}</span><h1 class="h1">This content isn't available any more</h1><p class="muted">It may have been updated or withdrawn by our team.</p><button class="btn" data-a="home">Back to home</button>`};
+  const t = txt(i), fb = S.lang !== 'en' && !i.text[S.lang], tp = topic(i.cat);
+  const secs = t.sections.map(s => `<div class="sec ${s.tone}"><h3>${esc(s.h)}</h3>${s.body ? `<p>${esc(s.body)}</p>` : ''}${s.bullets.length ? `<ul>${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}</div>`).join('');
+  let extra = '';
+  if (i.type === 'alert' && i.related && canSee(byId(i.related))) extra += `<button class="btn" data-a="open" data-v="${i.related}">${ic('guide')} I think this happened to me</button>`;
+  if (i.type === 'guide') extra += `<div class="stack">${i.sev === 'urgent' ? `<button class="btn warm" data-a="call" data-v="1930">${ic('phone')} Call 1930 now</button>` : ''}<button class="btn sec" data-a="reportStart">${ic('flag')} How to report</button><button class="btn sec" data-a="expert">${ic('expert')} Ask an expert</button></div>`;
+  return {title:TYPE_LABEL[i.type], action:`<button class="ib" data-a="share" data-v="${i.id}" aria-label="Share">${ic('share')}</button>`, body:`
+    <div class="row" style="flex-wrap:wrap;gap:.4em"><span class="pill">${TYPE_LABEL[i.type]}</span>${i.type === 'alert' || i.type === 'guide' ? `<span class="pill ${i.sev}">${SEV_LABEL[i.sev]}</span>` : ''}${tp ? `<span class="pill info">${esc(tp.name)}</span>` : ''}</div>
+    <h1 class="h1">${esc(t.title)}</h1>
+    <p class="meta">${ic('clock')} Updated ${ago(i.updated).toLowerCase()}${i.type === 'article' ? ' · ' + i.mins + ' min read' : ''}</p>
+    <p class="lead">${esc(t.summary)}</p>
+    ${fb ? banner(`This isn't available in ${lab(LANGS, S.lang)} yet, so it's shown in English.`, null, null, 'globe') : ''}
+    ${secs}${extra}
+    <p class="muted" style="text-align:center;font-size:.78em">${ic('shieldcheck')} Checked by Cyber Potter's cybersecurity reviewer</p>`};
+};
+SCREENS.short = c => {
+  const i = byId(c.id); if (!canSee(i)) return SCREENS.detail(c);
+  const t = txt(i), fr = t.frames, n = fr.length, k = shortUI.i, dur = Math.round(3600 * (S.senior ? 1.4 : 1));
+  const done = k >= n, tp = topic(i.cat);
+  const bars = fr.map((_, j) => `<span><i class="${j < k ? 'done' : j === k ? 'run' : ''}"></i></span>`).join('');
+  const body = done ? `<div class="endc"><div class="cap" style="font-size:1.6em">That's it!</div><p style="opacity:.9">${esc(t.summary)}</p>
+      <button class="btn" data-a="shortRestart">${ic('play')} Watch again</button>${tp ? `<button class="btn sec" data-a="topic" data-v="${tp.id}">More on ${esc(tp.name)}</button>` : ''}<button class="btn sec" data-a="back">Done</button></div>`
+    : `<p class="cap">${esc(fr[k])}</p>`;
+  return {dark:true, raw:`<div class="sp${shortUI.paused ? ' paused' : ''}" style="--dur:${dur}ms"><div class="spbars" aria-hidden="true">${bars}</div>
+    <div class="sptop"><span>${esc(t.title)}</span><button class="ib" data-a="back" aria-label="Close">${ic('x')}</button></div>
+    ${done ? '' : `<button class="spl" data-a="shortPrev" aria-label="Previous caption"></button><button class="spr" data-a="shortNext" aria-label="Next caption"></button>`}
+    <div class="spbody" aria-live="polite">${body}</div>
+    ${done ? '' : `<div class="spfoot"><button data-a="shortPause" aria-label="${shortUI.paused ? 'Play' : 'Pause'}">${ic(shortUI.paused ? 'play' : 'pause')}</button><span>Captions on · ${k + 1} of ${n}</span></div>`}</div>`,
+    after() { if (!done && !shortUI.paused) timers.short = setTimeout(() => { shortUI.i++; render(); }, dur); }};
+};
+
+SCREENS.search = c => ({title:'Search', body:`
+  <div class="field">${ic('search')}<input id="sq" type="search" placeholder="Try “gpay scam” or “acount hackd”" value="${esc(c.q || '')}" aria-label="Search" data-input="search" autocomplete="off"></div>
+  <div id="sres" class="stack" aria-live="polite">${searchResults(c.q || '')}</div>`,
+  after() { const el = $('#sq'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }});
+function searchResults(q) {
+  if (!q.trim()) return `<p class="muted">Search in everyday words. Typos and nicknames are fine.</p><div class="chips">${['gpay scam','acount hackd','digital arest','free diamonds','job registration fee','someone bullying me'].map(s => `<button class="chip" data-a="searchFill" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+  const terms = toks(q); if (!terms.length) return '';
+  const ex = terms.map(t => [t, expand(t)]), phrase = norm(q), res = [];
+  const score = fields => { let tot = 0; for (const [o, alts] of ex) { let best = 0; for (const [words, w] of fields) for (const x of words) { if (tokMatch(o, x)) { if (w > best) best = w; } else { for (const al of alts) if (al !== o && tokMatch(al, x)) { if (w * 0.6 > best) best = w * 0.6; break; } } } tot += best; } return tot; };
+  for (const i of visible()) {
+    const t = txt(i), en = i.text.en, tp = topic(i.cat);
+    let s = score([[toks(t.title + ' ' + en.title), 3], [i.kw.flatMap(k => toks(k)), 2.5], [toks(tp ? tp.name : ''), 1.5], [toks(t.summary + ' ' + en.summary), 1]]);
+    if (s <= 0) continue;
+    if (phrase.length > 3 && (norm(t.title).includes(phrase) || i.kw.some(k => norm(k) === phrase))) s += 3;
+    res.push({i, s});
+  }
+  for (const tp of TOPICS) { const s = score([[toks(tp.name), 3], [toks(tp.desc), 1]]); if (s > 0) res.push({tp, s: s + 0.5}); }
+  res.sort((a, b) => b.s - a.s);
+  if (!res.length) return `<p class="muted">No matches yet. Try different words, or describe it to the assistant.</p><button class="btn sec" data-a="chatQ" data-v="${esc(q)}">${ic('chat')} Ask the assistant</button>`;
+  return `<p class="muted">${res.length > 30 ? 30 : res.length} result${res.length === 1 ? '' : 's'}</p>` + listOf(res.slice(0, 30).map(r => r.i ? tile(r.i) : simpleTile(r.tp.name, 'Topic · ' + r.tp.desc, r.tp.icon, 'topic', r.tp.id)));
+}
+
+SCREENS.chat = c => {
+  if (!chatLog.length) chatLog.push({who:'bot', r:DATA.greeting});
+  if (c.q && !c.sent) { c.sent = true; setTimeout(() => sendChat(c.q), 50); }
+  const lastBot = [...chatLog].reverse().find(m => m.who === 'bot');
+  const sugg = !typing && lastBot && lastBot.r.suggestions.length ? `<div class="chips">${lastBot.r.suggestions.map(s => `<button class="chip" data-a="chatSend" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : '';
+  const msgs = chatLog.map(m => m.who === 'me' ? `<div class="msg me">${esc(m.text)}</div>` :
+    `<div class="msg bot${m.r.escalate ? ' esc' : ''}">${m.r.escalate ? `<div class="escl">${ic('alert')} Get help now</div>` : ''}${esc(m.r.text)}${m.r.bullets.length ? `<ul>${m.r.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}${m.r.actions.length ? `<div class="acts">${m.r.actions.map(a => `<button class="${a.kind === 'call' ? 'call' : ''}" data-a="bot" data-v="${esc(a.kind + '|' + (a.value || ''))}">${esc(a.label)}</button>`).join('')}</div>` : ''}</div>`).join('');
+  return {title:'Cyber Potter assistant', body:`${banner("Checked guidance only. I'm not the police, and I can't see your accounts.", null, null, 'shieldcheck')}
+    <div class="chat">${msgs}${typing ? '<div class="msg bot typing" aria-label="Typing"><i></i><i></i><i></i></div>' : ''}</div>${sugg}`,
+    footer:`<div class="foot"><div class="field"><input id="chatin" type="text" placeholder="Describe what happened" aria-label="Message" data-keys="chat" autocomplete="off"></div><button class="send" data-a="chatSendInput" aria-label="Send">${ic('send')}</button></div>`,
+    after() { const ct = screenEl.querySelector('.ct'); ct.scrollTop = ct.scrollHeight; const el = $('#chatin'); if (el && !c.q) el.focus(); }};
+};
+function respond(input) {
+  const n = norm(input), tk = toks(input);
+  if (!n) return DATA.greeting;
+  let best = null, bs = 0;
+  for (const it of DATA.intents) {
+    let h = 0;
+    for (const k of it.kw) { const kn = norm(k); if (kn.includes(' ')) { if (n.includes(kn)) h += 2; } else if (tk.some(t => t === kn || (kn.length >= 4 && fuzzy(t, kn)) || (t.length >= 4 && kn.startsWith(t)))) h += 1; }
+    if (!h) continue;
+    const sc = h + it.priority / 10; if (sc > bs) { bs = sc; best = it; }
+  }
+  return best ? best.reply : DATA.fallback;
+}
+function sendChat(text) {
+  text = String(text || '').trim(); if (!text || typing) return;
+  chatLog.push({who:'me', text}); typing = true; render();
+  setTimeout(() => { typing = false; chatLog.push({who:'bot', r:respond(text)}); if (cur().s === 'chat') render(); }, 650);
+}
+
+SCREENS.whatHappened = () => ({title:'What happened?', body:`
+  <p class="lead">Pick the closest match. You'll get clear steps: what to do now, what to save, and where to report.</p>
+  ${listOf(visible('guide').map(tile))}
+  <button class="btn sec" data-a="nav" data-v="chat">${ic('chat')} Not sure? Describe it to the assistant</button>
+  <button class="btn lnk" data-a="call" data-v="112">${ic('alert')} In danger right now? Call 112</button>`});
+
+SCREENS.report = () => {
+  const k = REPORT_KINDS.find(r => r[0] === reportUI.kind);
+  return {title:'Report cybercrime', body:`
+    ${banner("Cyber Potter doesn't accept reports and isn't a government service. We'll help you get ready, then send you to the official channel.", 'Before you start', 'caution', 'info')}
+    ${shd('1. What happened?')}
+    <div class="opts" role="radiogroup">${REPORT_KINDS.map(r => opt(reportUI.kind === r[0], 'reportKind', r[0], r[1])).join('')}</div>
+    ${shd('2. Prepare your report', 'Tick off what you have. This list stays on your phone.')}
+    <div class="card" style="padding:.4em 1em">${EVIDENCE.map((e, j) => chk(reportUI.checked.includes(j), 'reportCheck', j, e)).join('')}</div>
+    ${banner("Keep evidence on your phone. Don't send it to Cyber Potter. Don't delete chats, even if they upset you.", null, null, 'folder')}
+    ${shd('3. Where to report')}
+    ${k ? `<p class="lead">${esc(k[4])}</p>${listOf(k[3].map(helplineCard))}` : `<p class="muted">Choose what happened above to see the right place to report.</p>`}
+    ${shd('What to expect')}
+    <div class="sec"><ul><li>You'll get a complaint or acknowledgement number. Write it down and keep it safe.</li><li>Use it to check progress on the portal or with the police.</li><li>Never pay anyone who promises to speed up your case or recover money.</li></ul></div>`};
+};
+
+SCREENS.expert = () => {
+  if (!expertUI) expertUI = {issue:null, desc:'', contact:'inApp', consent:false, err:'', sending:false};
+  const e = expertUI;
+  return {title:'Ask an expert', body:`
+    <p class="lead">A cyber-safety professional working with Cyber Potter will read your question and reply.</p>
+    ${emergencyCard('Lost money in the last few hours?', "Call 1930 first. Experts can't stop a payment; the helpline may be able to.")}
+    ${shd('What is it about?')}
+    <div class="chips">${ISSUE_TYPES.map(t => `<button class="chip" aria-pressed="${e.issue === t}" data-a="expIssue" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+    ${shd('What happened?')}
+    <div class="field"><textarea id="expdesc" placeholder="Describe what happened in your own words." aria-label="What happened" data-input="expDesc" maxlength="1000">${esc(e.desc)}</textarea></div>
+    ${banner("Never include passwords, OTPs, PINs or card numbers. Don't attach screenshots. Keep evidence on your phone.", null, 'caution', 'lock')}
+    ${shd('How should we reply?')}
+    <div class="opts" role="radiogroup">${opt(e.contact === 'inApp', 'expContact', 'inApp', 'Reply in the app')}${opt(e.contact === 'callback', 'expContact', 'callback', 'Call me back on my registered number', S.phone)}</div>
+    ${chk(e.consent, 'expConsent', '1', 'I understand Cyber Potter gives guidance, not police action. Serious cases will be pointed to official channels.')}
+    <p class="err" role="alert">${esc(e.err)}</p>
+    <button class="btn" data-a="expSend" ${e.sending ? 'disabled' : ''}>${e.sending ? 'Sending…' : 'Send request'}</button>`};
+};
+SCREENS.expertDone = c => {
+  const r = S.requests.find(x => x.ref === c.ref) || {};
+  return {title:'Request sent', back:false, center:true, body:`<div class="center-col"><span class="bub lg g">${ic('check')}</span><h1 class="h1">We've received your request</h1>
+    <p class="lead">Reference <b>${esc(r.ref)}</b>. An expert will reply ${r.contact === 'callback' ? 'by calling your registered number' : 'in the app'}, usually within 2 working days.</p></div>
+    ${banner('This is guidance, not police action. If money was lost or someone is in danger, use the official helplines in Call / Help.', null, 'caution', 'info')}
+    <button class="btn" data-a="nav" data-v="myRequests">View my requests</button><button class="btn sec" data-a="home">Back to home</button>`};
+};
+SCREENS.myRequests = () => ({title:'My expert requests', body: S.requests.length ? listOf(S.requests.map(r => `<div class="req"><div class="row" style="justify-content:space-between"><b style="color:var(--navy)">${esc(r.ref)}</b><span class="pill${r.status === 'replied' ? ' info' : ''}">${esc(lab(REQ_STATUS, r.status))}</span></div><span class="meta">${esc(r.issue)} · ${dateStr(r.created)}</span><p style="font-size:.9em">${esc(r.desc.length > 160 ? r.desc.slice(0, 160) + '…' : r.desc)}</p>${r.reply ? `<div class="banner ok">${ic('expert')}<div><b>Expert reply</b>${esc(r.reply)}</div></div>` : ''}</div>`))
+  : `<div class="center-col" style="padding-top:2em"><span class="bub lg">${ic('expert')}</span><h1 class="h1" style="font-size:1.2em">No requests yet</h1><p class="muted">When you ask an expert a question, you can follow it here.</p></div>`});
+
+SCREENS.profile = () => {
+  const st = signedIn(), inst = S.institute;
+  const av = `<div class="center-col"><div class="av xl" style="background:${AV_BG[S.avatarColor]}">${S.avatar}</div><button class="tb" data-a="avatar">Change avatar</button></div>`;
+  if (!st) return {title:'Profile', body:`${av}<div class="card center-col"><b style="color:var(--navy)">You're browsing as a guest</b><p class="muted">Sign in to get alerts for your age and role, read deep-dive guides and ask an expert.</p><button class="btn" data-a="signInFromApp">Sign in with mobile number</button></div>
+    ${listOf([simpleTile('Settings', 'Language, text size, Senior Safety Mode', 'settings', 'nav', 'settings'), simpleTile('About Cyber Potter', null, 'info', 'nav', 'about')])}`};
+  return {title:'Profile', body:`${av}
+    <div class="card"><div class="kv"><span>Name</span><span>${esc(S.name || 'Not set')}</span></div><div class="kv"><span>Mobile</span><span>${esc(S.phone)}</span></div><div class="kv"><span>I am</span><span>${esc(lab(USER_TYPES, S.userType) || 'Not set')}</span></div>
+    <div class="kv"><span>Institute</span><span>${esc(inst ? inst.name : 'Not set')}</span></div><div class="kv"><span>Age band</span><span>${esc(lab(AGES, S.age) || 'Not set')}</span></div><div class="kv"><span>Language</span><span>${esc(lab(LANGS, S.lang))}</span></div></div>
+    ${listOf([simpleTile('Settings', 'Profile, alerts, text size', 'settings', 'nav', 'settings'), simpleTile('My expert requests', S.requests.length + ' request' + (S.requests.length === 1 ? '' : 's'), 'expert', 'nav', 'myRequests'), simpleTile('About Cyber Potter', null, 'info', 'nav', 'about')])}
+    <button class="btn sec" data-a="signOut">${ic('logout')} Sign out</button>
+    <p class="muted" style="text-align:center;font-size:.78em">We never collect your email, photo or date of birth.</p>`};
+};
+SCREENS.settings = () => {
+  const st = signedIn();
+  return {title:'Settings', body:`<p class="muted">Changing settings never removes access to basic help.</p>
+    <div class="card stack">${sw(S.senior, 'toggleSenior', 'Senior Safety Mode', 'Larger text, higher contrast and a simpler Home screen.')}</div>
+    <div class="card stack"><b style="color:var(--navy)">Text size</b><div class="row"><span style="font-size:.85em">A</span><input class="range" id="tsr" type="range" min="0.9" max="1.4" step="0.05" value="${S.ts}" aria-label="Text size" data-input="ts"><span style="font-size:1.4em">A</span></div><p class="muted">This is how text will look.</p></div>
+    ${shd('Language')}<div class="field"><select aria-label="Language" data-change="lang">${LANGS.map(([k, n, e]) => `<option value="${k}"${S.lang === k ? ' selected' : ''}>${n}${n !== e ? ' · ' + e : ''}</option>`).join('')}</select></div>
+    ${shd('Alert frequency')}<div class="opts" role="radiogroup">${NOTIF.map(([k, l, d]) => opt(S.notif === k, 'setNotif', k, l, d)).join('')}</div>
+    ${st ? `${shd('About you', 'Used to personalise the app')}
+      <label class="lbl" for="nmset">Your name</label><div class="field">${ic('user')}<input id="nmset" type="text" maxlength="50" value="${esc(S.name || '')}" autocomplete="name" data-change="name"></div><p class="err" id="nmerr" role="alert"></p>
+      <div class="field"><select aria-label="I am" data-change="userType"><option value="">I am… (not set)</option>${USER_TYPES.map(([k, l]) => `<option value="${k}"${S.userType === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+      ${listOf([simpleTile('Institute', S.institute ? S.institute.name : 'Required. Add your school, college or workplace', 'school', 'nav', 'institute')])}
+      <div class="field"><select aria-label="Age band" data-change="age"><option value="">Age band (not set)</option>${AGES.map(([k, l]) => `<option value="${k}"${S.age === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+      <button class="btn sec" data-a="signOut">${ic('logout')} Sign out</button>
+      <button class="btn lnk" style="color:#B3261E" data-a="deleteAsk">${ic('trash')} Delete my account</button>`
+    : `<button class="btn lnk" style="color:#B3261E" data-a="deleteAsk">${ic('trash')} Clear my data and start again</button>`}`};
+};
+SCREENS.institute = () => {
+  instInit('settings', S.institute, S.userType);
+  return {title:'Your institute', body: instPicker() + `<div style="margin-top:auto" class="stack"><button class="btn" data-a="instSave" ${instUI.sel ? '' : 'disabled'}>Save</button></div>`};
+};
+SCREENS.about = () => ({title:'About Cyber Potter', body:`<div class="center-col">${LOGO}<h1 class="h1">Cyber Potter</h1></div>
+  <p class="lead">A student-led, expert-backed cyber-safety companion for India. We help you <b>learn</b> about online risks, <b>recognise</b> scams early, <b>act</b> fast when something goes wrong, and <b>escalate</b> to the right official channel.</p>
+  <div class="sec"><h3>What we promise</h3><ul><li>Basic safety help is free for everyone, guests included.</li><li>All guidance is checked by a cybersecurity expert.</li><li>We only ask for your name, mobile number and institute. Never your email, photo or date of birth.</li><li>We never take official reports. We point you to cybercrime.gov.in and 1930.</li></ul></div>
+  <p class="muted" style="text-align:center">Version 1.0.0 (MVP)</p>
+  <button class="btn sec" data-a="openAdmin">${ic('settings')} Staff: admin panel (demo)</button>`});
+
+/* ───────── Actions ───────── */
+const ACT = {
+  back, home() { tab = 'home'; root('shell'); },
+  nav(v) { if (v === 'search') go('search', {q:''}); else go(v); },
+  tab(v) { tab = v; stack = [{s:'shell'}]; render(); },
+  closeOv(v, el, e) { if (el.dataset.self && e.target !== el) return; closeOv(); },
+  obNext() { replaceTop('onboarding', {i:(cur().i || 0) + 1}); },
+  obDone() { S.onboarded = true; save(); root('welcome'); },
+  guest() { S.guest = true; S.phone = null; save(); draft = null; root('setup', {step:0}); },
+  signInFromApp() { closeOv(); go('phone'); },
+  getOtp() {
+    const raw = ($('#ph').value || ''), err = $('#pherr');
+    const name = ($('#nm').value || '').trim().replace(/\s+/g, ' ');
+    if (name.length < 2) { err.textContent = 'Enter your name (at least 2 letters).'; $('#nm').focus(); return; }
+    if (!/^\p{L}[\p{L}\p{M} .'-]*$/u.test(name)) { err.textContent = 'Use letters in your name. Spaces, dots and hyphens are fine.'; $('#nm').focus(); return; }
+    otpName = name;
+    let d = raw.replace(/[\s\-()]/g, '');
+    if (d.startsWith('+91')) d = d.slice(3); else if (d.startsWith('91') && d.length === 12) d = d.slice(2); else if (d.startsWith('0') && d.length === 11) d = d.slice(1);
+    const digits = raw.replace(/\D/g, '');
+    if (!/^[6-9]\d{9}$/.test(d)) { err.textContent = !digits ? 'Enter your 10-digit mobile number.' : digits.length < 10 ? 'That number looks too short. Indian mobile numbers have 10 digits.' : "That doesn't look like an Indian mobile number. It should have 10 digits and start with 6, 7, 8 or 9."; return; }
+    const now = Date.now();
+    if (otp && otp.phone === d && now - otp.sentAt < 30000) { err.textContent = `Please wait ${Math.ceil((otp.sentAt + 30000 - now) / 1000)} seconds before asking for a new code.`; return; }
+    sends = sends.filter(t => now - t < 15 * 6e4);
+    if (sends.length >= 4) { err.textContent = "You've asked for a lot of codes. Please wait 15 minutes and try again."; return; }
+    sends.push(now);
+    const code = Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b % 10).join('');
+    otp = {phone:d, code, sentAt:now, expires:now + 5 * 6e4, fails:0, used:false};
+    go('otp');
+  },
+  resend() {
+    const now = Date.now(); sends = sends.filter(t => now - t < 15 * 6e4);
+    if (sends.length >= 4) { $('#otperr').textContent = "You've asked for a lot of codes. Please wait 15 minutes and try again."; return; }
+    sends.push(now);
+    otp = Object.assign({}, otp, {code:Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b % 10).join(''), sentAt:now, expires:now + 5 * 6e4, fails:0, used:false});
+    render(); toast('New code sent. The old code no longer works.');
+  },
+  verify() {
+    const err = $('#otperr'), code = ($('#otpin').value || '').replace(/\D/g, '');
+    if (!otp || otp.used) { err.textContent = 'Ask for a code first.'; return; }
+    if (otp.fails >= 5) { err.textContent = 'Too many wrong tries. Ask for a new code.'; return; }
+    if (Date.now() > otp.expires) { err.textContent = 'That code has expired. Tap "Resend code" to get a new one.'; return; }
+    if (code.length !== 6) { err.textContent = 'Enter all 6 digits of the code.'; return; }
+    if (code !== otp.code) { otp.fails++; const l = 5 - otp.fails; err.textContent = l <= 0 ? 'Too many wrong tries. Ask for a new code.' : `That code doesn't match. Check it and try again (${l} ${l === 1 ? 'try' : 'tries'} left).`; return; }
+    otp.used = true; S.guest = false; S.phone = mask(otp.phone); S.name = otpName; S.onboarded = true; save(); draft = null; instUI.owner = null;
+    root('setup', {step:0});
+  },
+  draft(v) { const [k, val] = v.split(':'); draft[k] = val; if (k === 'userType') instUI.owner = null; render(); },
+  draftToggle(v) { draft[v] = !draft[v]; render(); },
+  draftSenior() { draft.senior = !draft.senior; S.senior = draft.senior; render(); },
+  setupBack() { const c = cur(); replaceTop('setup', {step:Math.max(0, (c.step || 0) - 1)}); },
+  setupNext(v) {
+    const steps = setupSteps(), c = cur(), idx = c.step || 0;
+    if (v === 'skip') { const st = steps[idx]; if (st === 'userType') draft.userType = null; if (st === 'age') { draft.age = null; draft.consent = false; } if (st === 'institute') instUI = {owner:'setup', cat:null, sel:null}; }
+    if (steps[idx] === 'institute' && !instUI.sel) { toast('Choose your institute to continue.'); return; }
+    if (steps[idx] === 'institute') draft.institute = instUI.cat && instUI.cat !== 'none' ? instUI.sel : null;
+    if (idx < steps.length - 1) { replaceTop('setup', {step:idx + 1, focus:steps[idx + 1] === 'institute'}); return; }
+    S.lang = draft.lang; S.notif = draft.notif; S.senior = draft.senior;
+    if (signedIn()) { S.userType = draft.userType || null; S.age = draft.age || null; S.consent = MINORS.includes(draft.age) && !!draft.consent; if ('institute' in draft) S.institute = draft.institute || null; }
+    S.setupDone = true; save(); draft = null; instUI.owner = null; tab = 'home'; root('shell');
+    toast(signedIn() ? "You're signed in. Your feed now matches your choices." : "You're all set. Basic safety help is always free.");
+  },
+  instCat(v) {
+    instUI.cat = v; if (instUI.sel && instUI.sel.cat !== v) instUI.sel = null; render();
+    const q = $('#instq'); if (q) q.focus();
+  },
+  instPick(v) { const r = INSTITUTES[+v]; instUI.sel = {cat:r[0], name:r[1], city:r[2], placeId:'demo-place-' + v}; render(); },
+  instFree() { const q = ($('#instq').value || '').trim(); if (q) { instUI.sel = {cat:instUI.cat, name:q, city:null, custom:true}; render(); } },
+  instClear() { instUI.sel = null; render(); const q = $('#instq'); if (q) q.focus(); },
+  instSave() { if (!instUI.sel) { toast('Choose your institute first.'); return; } S.institute = instUI.sel; save(); instUI.owner = null; back(); toast('Institute saved.'); },
+  instRemove() { S.institute = null; save(); instUI.owner = null; back(); toast('Institute removed.'); },
+  open(id) {
+    const i = byId(id);
+    if (!canSee(i)) { toast("That content isn't available right now."); return; }
+    if (i.type === 'short') { shortUI = {i:0, paused:false}; go('short', {id}); return; }
+    if (i.login && !signedIn()) { loginPrompt('Sign in to read the full guide', 'Deep-dive articles are for registered users. Alerts, tips and help guides stay free for everyone.'); return; }
+    go('detail', {id});
+  },
+  topic(id) { go('topic', {id}); },
+  alertFilter(v) { alertFilter = v; render(); },
+  share(id) {
+    const i = byId(id), t = txt(i), text = `${t.title}: ${t.summary} (shared from Cyber Potter)`;
+    if (navigator.share) navigator.share({title:t.title, text}).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Copied. Paste it anywhere to share.'), () => toast(text));
+    else toast(text);
+  },
+  shortNext() { shortUI.i++; render(); },
+  shortPrev() { shortUI.i = Math.max(0, shortUI.i - 1); render(); },
+  shortPause() { shortUI.paused = !shortUI.paused; render(); },
+  shortRestart() { shortUI = {i:0, paused:false}; render(); },
+  searchFill(v) { const el = $('#sq'); el.value = v; cur().q = v; $('#sres').innerHTML = searchResults(v); el.focus(); },
+  chatQ(v) { go('chat', {q:v}); },
+  chatSend(v) { sendChat(v); },
+  chatSendInput() { const el = $('#chatin'); sendChat(el.value); },
+  bot(v) {
+    const [kind, value] = v.split('|');
+    if (kind === 'openItem') ACT.open(value); else if (kind === 'report') ACT.reportStart(); else if (kind === 'call') call(value);
+    else if (kind === 'web') window.open(value, '_blank', 'noopener'); else if (kind === 'expert') ACT.expert(); else if (kind === 'topic') go('topic', {id:value}); else if (kind === 'whatHappened') go('whatHappened');
+  },
+  call(v) { call(v); },
+  reportStart() { reportUI = {kind:null, checked:[]}; go('report'); },
+  reportKind(v) { reportUI.kind = v; render(); },
+  reportCheck(v) { v = +v; reportUI.checked = reportUI.checked.includes(v) ? reportUI.checked.filter(x => x !== v) : reportUI.checked.concat(v); render(); },
+  expert() {
+    if (!signedIn()) { loginPrompt('Sign in to ask an expert', 'So an expert can reply to you, sign in with your name and mobile number. No email or photo.'); return; }
+    expertUI = null; go('expert');
+  },
+  expIssue(v) { expertUI.issue = v; render(); },
+  expContact(v) { expertUI.contact = v; render(); },
+  expConsent() { expertUI.consent = !expertUI.consent; render(); },
+  expSend() {
+    const e = expertUI, d = e.desc.trim();
+    e.err = !e.issue ? 'Choose what your question is about.' : d.length < 20 ? 'Tell us a little more (at least 20 characters) so the expert can help.' : !e.consent ? 'Please tick the box to confirm you understand how Ask an Expert works.' : '';
+    if (e.err) { render(); return; }
+    e.sending = true; render();
+    setTimeout(() => {
+      let ref; do { ref = 'CP-' + (1000 + Math.floor(Math.random() * 9000)); } while (S.requests.some(r => r.ref === ref));
+      S.requests.unshift({ref, name:S.name, issue:e.issue, desc:d, contact:e.contact, created:Date.now(), status:'received'});
+      save(); expertUI = null; replaceTop('expertDone', {ref}); renderSide();
+    }, 700);
+  },
+  avatar() {
+    const a = {e:S.avatar, c:S.avatarColor}; ACT._av = a;
+    const draw = () => sheet(`<h3>Choose your avatar</h3><p style="color:#56636D;font-size:.88em">Profiles use avatars, never photos.</p>
+      <div class="emo">${AVATARS.map(x => `<button aria-pressed="${a.e === x}" data-a="avPick" data-v="${x}" aria-label="Avatar ${x}">${x}</button>`).join('')}</div>
+      <b style="font-size:.9em">Background</b><div class="cols">${AV_BG.map((c, k) => `<button style="background:${c}" aria-pressed="${a.c === k}" data-a="avCol" data-v="${k}" aria-label="Colour ${k + 1}"></button>`).join('')}</div>
+      <button class="btn" data-a="avSave">Save avatar</button>`);
+    ACT._avDraw = draw; draw();
+  },
+  avPick(v) { ACT._av.e = v; ACT._avDraw(); },
+  avCol(v) { ACT._av.c = +v; ACT._avDraw(); },
+  avSave() { S.avatar = ACT._av.e; S.avatarColor = ACT._av.c; save(); closeOv(); render(); },
+  signOut() { S.guest = true; S.phone = null; S.name = null; S.userType = null; S.age = null; S.consent = false; S.institute = null; save(); tab = 'home'; root('shell'); toast("You're signed out. Basic safety help is still here."); },
+  deleteAsk() {
+    dialog(`<h3>${signedIn() ? 'Delete your account?' : 'Clear your data?'}</h3><p style="color:#56636D">${signedIn() ? 'This removes your number, profile, preferences and expert requests. It cannot be undone.' : 'This clears your preferences from this phone.'}</p>
+      <div class="row" style="justify-content:flex-end"><button class="btn sm sec" data-a="closeOv">Cancel</button><button class="btn sm" style="background:#B3261E" data-a="deleteDo">Delete</button></div>`);
+  },
+  deleteDo() { const items = S.items; S = defaults(); S.items = items; save(); closeOv(); draft = null; chatLog = []; root('splash'); renderSide(); },
+  toggleSenior() { S.senior = !S.senior; save(); render(); },
+  setNotif(v) { S.notif = v; save(); render(); },
+  openAdmin() { sideTab = 'admin'; renderSide(); sideEl.scrollIntoView({behavior:'smooth', block:'start'}); toast('The admin panel opened beside the phone.'); }
+};
+const INPUT = {
+  inst(el) {
+    const q = el.value.trim(); clearTimer('inst');
+    const hint = $('#insthint');
+    if (q.length < 3) { instHide(); hint.textContent = 'Type at least 3 letters to see suggestions.'; return; }
+    hint.textContent = 'Searching…';
+    timers.inst = setTimeout(() => instShow(q), 300 + 180);
+  },
+  search(el) { cur().q = el.value; $('#sres').innerHTML = searchResults(el.value); },
+  expDesc(el) { expertUI.desc = el.value; },
+  ts(el) { S.ts = +el.value; save(); const scale = (S.ts * (S.senior ? 1.2 : 1)).toFixed(3); screenEl.style.setProperty('--ts', scale); ovEl.style.setProperty('--ts', scale); }
+};
+const CHANGE = {
+  name(el) {
+    const v = el.value.trim().replace(/\s+/g, ' '), err = $('#nmerr');
+    if (v.length < 2 || !/^\p{L}[\p{L}\p{M} .'-]*$/u.test(v)) { err.textContent = 'Enter your name using letters (at least 2).'; return; }
+    err.textContent = ''; S.name = v; save(); toast('Name saved.');
+  },
+  lang(el) { S.lang = el.value; save(); render(); toast('Language changed. Content not yet translated stays in English.'); },
+  userType(el) { S.userType = el.value || null; save(); render(); },
+  age(el) { S.age = el.value || null; if (!MINORS.includes(S.age)) S.consent = false; save(); render(); }
+};
+const KEYS = {
+  phone(e) { if (e.key === 'Enter') ACT.getOtp(); },
+  otp(e) { if (e.key === 'Enter') ACT.verify(); },
+  chat(e) { if (e.key === 'Enter') ACT.chatSendInput(); },
+  inst(e) {
+    const l = $('#instl'); if (!l || l.hidden) { if (e.key === 'Enter') e.preventDefault(); return; }
+    const items = [...l.querySelectorAll('.ddi')]; let k = items.findIndex(x => x.classList.contains('act'));
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); k = (k + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((x, j) => x.classList.toggle('act', j === k)); items[k].scrollIntoView({block:'nearest'}); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (items[k]) items[k].click(); }
+    else if (e.key === 'Escape') instHide();
+  }
+};
+document.addEventListener('click', e => {
+  if (!e.target.closest('.dd')) instHide();
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const f = ACT[el.dataset.a] || ADMIN[el.dataset.a]; if (!f) return;
+  e.preventDefault(); f(el.dataset.v, el, e);
+});
+document.addEventListener('input', e => { const n = e.target.dataset && e.target.dataset.input; if (n && INPUT[n]) INPUT[n](e.target, e); });
+document.addEventListener('change', e => { const n = e.target.dataset && e.target.dataset.change; if (n && CHANGE[n]) CHANGE[n](e.target, e); else if (n && ADMIN_CHANGE[n]) ADMIN_CHANGE[n](e.target, e); });
+document.addEventListener('keydown', e => {
+  const n = e.target.dataset && e.target.dataset.keys; if (n && KEYS[n]) KEYS[n](e, e.target);
+  if (e.key === 'Escape' && ovEl.innerHTML) closeOv();
+});
+
+/* ───────── Side panel: guide + admin CMS ───────── */
+let sideTab = 'guide', adminView = 'content', adminFilter = 'all', editor = null;
+function demoSignIn() { if (!signedIn()) { S.guest = false; S.phone = '+91 98••• ••210'; S.name = S.name || 'Priya Sharma'; S.userType = S.userType || 'student'; S.age = S.age || 'a19to25'; } S.onboarded = true; save(); }
+function demoSetup() { S.onboarded = true; S.setupDone = true; save(); }
+const JUMPS = [
+  ['Onboarding', () => root('onboarding')],
+  ['Register: name + OTP', () => { root('welcome'); go('phone'); }],
+  ['Institute step', () => { demoSignIn(); draft = null; instUI.owner = null; root('setup', {step:2, focus:true}); }, true],
+  ['Home', () => { demoSetup(); tab = 'home'; root('shell'); }],
+  ['Information hub', () => { demoSetup(); tab = 'info'; root('shell'); }],
+  ['Scam alert', () => { demoSetup(); tab = 'home'; root('shell'); ACT.open('a_digital_arrest'); }],
+  ['Cyber Short', () => { demoSetup(); tab = 'home'; root('shell'); ACT.open('s_digital_arrest'); }],
+  ['Search', () => { demoSetup(); tab = 'home'; root('shell'); go('search', {q:'acount hackd'}); }],
+  ['Chatbot', () => { demoSetup(); tab = 'home'; root('shell'); go('chat'); }],
+  ['What do I do now?', () => { demoSetup(); tab = 'help'; root('shell'); go('whatHappened'); }],
+  ['Reporting guide', () => { demoSetup(); tab = 'help'; root('shell'); ACT.reportStart(); }],
+  ['Call / Help', () => { demoSetup(); tab = 'help'; root('shell'); }],
+  ['Ask an expert', () => { demoSignIn(); demoSetup(); tab = 'help'; root('shell'); ACT.expert(); }],
+  ['Profile', () => { demoSetup(); tab = 'home'; root('shell'); go('profile'); }],
+  ['Settings', () => { demoSetup(); tab = 'home'; root('shell'); go('profile'); go('settings'); }]
+];
+function renderSide() {
+  const seg = `<div class="seg" role="group" aria-label="Panel"><button aria-pressed="${sideTab === 'guide'}" data-a="sideTab" data-v="guide">Demo guide</button><button aria-pressed="${sideTab === 'admin'}" data-a="sideTab" data-v="admin">Admin CMS</button></div>`;
+  if (sideTab === 'guide') {
+    sideEl.innerHTML = seg + `<h2>Jump to a screen</h2><p>Every screen also works by tapping through the phone.</p>
+      <div class="jump">${JUMPS.map(([l, , n], k) => `<button class="${n ? 'new' : ''}" data-a="jump" data-v="${k}">${esc(l)}${n ? '<span class="tag">New</span>' : ''}</button>`).join('')}</div>
+      <h3>Things to try</h3><ul class="notes">
+        <li><b>Registration:</b> name, mobile number and OTP are required, and so is the institute. Guests can still explore without signing in.</li>
+        <li><b>Institute step:</b> pick School and type “dps”, “kendriya” or “xaviers”. Try College with “iit” or a typo like “jadavpr”.</li>
+        <li><b>Search:</b> “acount hackd” or “gpay” still find the right help.</li>
+        <li><b>Chatbot:</b> tell it “I shared my OTP”, “someone is blackmailing me” or “digital arrest call”.</li>
+        <li><b>Language:</b> switch to हिन्दी in Settings. Two alerts and one tip are translated; the rest fall back to English with a notice.</li>
+        <li><b>Targeting:</b> sign in as a parent, then as a student aged 14–15. “For you” changes. Guests only see “All users” content.</li>
+        <li><b>Live updates:</b> publish or withdraw an alert in Admin CMS and watch the phone update.</li>
+        <li><b>Senior Safety Mode:</b> turn it on in Settings for bigger text, higher contrast and a simpler Home.</li>
+      </ul>
+      <h3>What's simulated</h3><ul class="notes">
+        <li>The OTP is made in the browser and shown on screen. The real app sends it by SMS from the server.</li>
+        <li>Institute suggestions come from a sample list of ${INSTITUTES.length} Indian institutes, not Google Places.</li>
+        <li>Content, admin changes and expert requests are saved in this browser only.</li>
+        <li>On a computer, call buttons show a message instead of dialling.</li>
+      </ul>`;
+    return;
+  }
+  const reqN = S.requests.length;
+  let h = seg + `<div class="seg" role="group" aria-label="Admin section" style="margin-left:6px"><button aria-pressed="${adminView === 'content'}" data-a="adminView" data-v="content">Content</button><button aria-pressed="${adminView === 'requests'}" data-a="adminView" data-v="requests">Expert queue (${reqN})</button></div>`;
+  if (adminView === 'requests') {
+    h += `<h2>Expert request queue</h2><p>Requests sent from the app land here. Change a status and the user's “My expert requests” screen updates.</p>`;
+    h += reqN ? `<div class="arows">${S.requests.map(r => `<div class="arow"><div><b>${esc(r.ref)} · ${esc(r.issue)}</b><small>${esc((r.name ? r.name + ' · ' : '') + (r.contact === 'callback' ? 'Call back' : 'Reply in app'))} · ${dateStr(r.created)}</small><p style="margin:6px 0 0;color:var(--pg-ink)">${esc(r.desc)}</p></div><span class="st st-${r.status}">${esc(lab(REQ_STATUS, r.status))}</span>
+      <div class="aacts"><select aria-label="Status for ${esc(r.ref)}" data-change="reqStatus" data-ref="${esc(r.ref)}">${REQ_STATUS.map(([k, l]) => `<option value="${k}"${r.status === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
+      <button class="abtn ghost" data-a="reqReply" data-v="${esc(r.ref)}">Send sample reply</button></div></div>`).join('')}</div>` : `<p>No requests yet. Sign in on the phone and use Ask an expert.</p>`;
+    sideEl.innerHTML = h; return;
+  }
+  h += `<h2>Content manager</h2><p>Changes go live in the app straight away, with targeting applied. Scheduled items publish themselves at the set time.</p>`;
+  if (editor) {
+    h += `<form class="af" id="aform" onsubmit="return false">
+      <b>New scam alert</b>
+      <label>Title<input id="ae-title" maxlength="80" value="${esc(editor.title)}" placeholder="Fake electricity bill calls"></label>
+      <label>Summary<textarea id="ae-sum" rows="2" maxlength="220" placeholder="One or two sentences on what's happening">${esc(editor.sum)}</textarea></label>
+      <label>What to do (one point per line)<textarea id="ae-do" rows="3" placeholder="Hang up and call the official number.&#10;If you paid, call 1930.">${esc(editor.todo)}</textarea></label>
+      <div class="two"><label>Severity<select id="ae-sev">${['urgent','important','info'].map(s => `<option value="${s}"${editor.sev === s ? ' selected' : ''}>${SEV_LABEL[s]}</option>`).join('')}</select></label>
+      <label>Topic<select id="ae-cat">${TOPICS.map(t => `<option value="${t.id}"${editor.cat === t.id ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label></div>
+      <fieldset><legend>Audience</legend><label><input type="radio" name="ae-aud" value="all"${editor.aud === 'all' ? ' checked' : ''} data-change="aeAud"> All users</label><label><input type="radio" name="ae-aud" value="target"${editor.aud === 'target' ? ' checked' : ''} data-change="aeAud"> Targeted</label></fieldset>
+      ${editor.aud === 'target' ? `<fieldset><legend>User types</legend>${USER_TYPES.map(([k, l]) => `<label><input type="checkbox" class="ae-type" value="${k}"${editor.types.includes(k) ? ' checked' : ''}> ${l}</label>`).join('')}</fieldset>
+      <fieldset><legend>Age bands</legend>${AGES.map(([k, l]) => `<label><input type="checkbox" class="ae-age" value="${k}"${editor.ages.includes(k) ? ' checked' : ''}> ${l}</label>`).join('')}</fieldset>` : ''}
+      <fieldset><legend>Publish</legend>${[['now','Now'],['schedule','In 1 minute'],['draft','Save as draft']].map(([k, l]) => `<label><input type="radio" name="ae-pub" value="${k}"${editor.pub === k ? ' checked' : ''}> ${l}</label>`).join('')}</fieldset>
+      <p class="aerr" id="aerr"></p>
+      <div style="display:flex;gap:8px"><button class="abtn" type="button" data-a="aeSave">Save alert</button><button class="abtn ghost" type="button" data-a="aeCancel">Cancel</button></div></form>`;
+  }
+  const rows = S.items.filter(i => adminFilter === 'all' || i.type === adminFilter);
+  h += `<div class="atools">${editor ? '' : `<button class="abtn" data-a="aeNew">+ New scam alert</button>`}<select aria-label="Filter by type" data-change="adminFilter"><option value="all">All types (${S.items.length})</option>${Object.keys(TYPE_LABEL).map(k => `<option value="${k}"${adminFilter === k ? ' selected' : ''}>${TYPE_PLURAL[k]}</option>`).join('')}</select></div>
+    <div class="arows">${rows.map(i => {
+      const st = i.status === 'scheduled' && isLive(i) ? 'published' : i.status;
+      const acts = st === 'published' ? `<button class="abtn ghost" data-a="aStatus" data-v="${i.id}|withdrawn">Withdraw</button>` : `<button class="abtn" data-a="aStatus" data-v="${i.id}|published">Publish now</button>`;
+      return `<div class="arow"><div><b>${esc(i.text.en.title)}</b><small>${TYPE_LABEL[i.type]}${i.type === 'alert' ? ' · ' + SEV_LABEL[i.sev] : ''} · ${esc(audLabel(i.aud))}${i.login ? ' · Login only' : ''} · ${Object.keys(i.text).map(l => l.toUpperCase()).join(', ')}</small></div>
+        <span class="st st-${st}">${STATUS_LABEL[st]}${st === 'scheduled' ? ` · <span data-countdown="${i.publishAt}"></span>` : ''}</span><div class="aacts">${acts}</div></div>`;
+    }).join('')}</div>`;
+  sideEl.innerHTML = h; tickCountdowns();
+}
+function readEditor() {
+  if (!editor) return;
+  const v = id => (document.getElementById(id) || {}).value;
+  editor.title = v('ae-title') || ''; editor.sum = v('ae-sum') || ''; editor.todo = v('ae-do') || ''; editor.sev = v('ae-sev') || 'important'; editor.cat = v('ae-cat') || 'phishing';
+  if (editor.aud === 'target') { editor.types = [...sideEl.querySelectorAll('.ae-type:checked')].map(x => x.value); editor.ages = [...sideEl.querySelectorAll('.ae-age:checked')].map(x => x.value); }
+  const p = sideEl.querySelector('input[name="ae-pub"]:checked'); editor.pub = p ? p.value : 'now';
+}
+const ADMIN = {
+  sideTab(v) { readEditor(); sideTab = v; renderSide(); },
+  adminView(v) { readEditor(); adminView = v; renderSide(); },
+  jump(v) { closeOv(); JUMPS[+v][1](); renderSide(); },
+  aeNew() { editor = {title:'', sum:'', todo:'', sev:'important', cat:'phishing', aud:'all', types:[], ages:[], pub:'now'}; renderSide(); const t = $('#ae-title'); if (t) t.focus(); },
+  aeCancel() { editor = null; renderSide(); },
+  aeSave() {
+    readEditor(); const e = editor, err = $('#aerr');
+    if (e.title.trim().length < 6) { err.textContent = 'Give the alert a title (at least 6 characters).'; return; }
+    if (e.sum.trim().length < 20) { err.textContent = 'Write a short summary (at least 20 characters).'; return; }
+    if (e.aud === 'target' && !e.types.length && !e.ages.length) { err.textContent = 'Pick at least one user type or age band, or choose All users. Content with no audience is never shown.'; return; }
+    const todo = e.todo.split('\n').map(s => s.trim()).filter(Boolean), now = Date.now();
+    const item = {id:'a_new_' + now, type:'alert', cat:e.cat, sev:e.sev, days:0, related:'g_money', aud: e.aud === 'all' ? {all:true} : {types:e.types, ages:e.ages}, kw: toks(e.title + ' ' + e.sum), login:false, mins:2,
+      status: e.pub === 'now' ? 'published' : e.pub === 'draft' ? 'draft' : 'scheduled', publishAt: e.pub === 'schedule' ? now + 60000 : null, updated: now,
+      text:{en:{title:e.title.trim(), summary:e.sum.trim(), sections:[{h:"What's happening", body:e.sum.trim(), bullets:[], tone:'normal'}].concat(todo.length ? [{h:'What to do', body:null, bullets:todo, tone:'action'}] : []).concat([{h:'Where to report', body:'If you lost money, call 1930 and file a complaint at cybercrime.gov.in. Report fraud calls and messages on Sanchar Saathi (Chakshu).', bullets:[], tone:'normal'}]), frames:[]}}};
+    S.items.unshift(item); save(); editor = null; renderSide(); render();
+    toast(item.status === 'published' ? (audMatch(item.aud) ? 'New alert published. It is on Home now.' : 'Published, but not for this viewer: the audience does not match.') : item.status === 'draft' ? 'Draft saved. Drafts are never shown in the app.' : 'Scheduled. It goes live in 1 minute.');
+  },
+  aStatus(v) {
+    const [id, st] = v.split('|'), i = byId(id); if (!i) return;
+    i.status = st; i.publishAt = null; i.updated = Date.now(); save(); renderSide(); render();
+    toast(st === 'withdrawn' ? 'Withdrawn. It disappeared from open screens.' : 'Published. It is live in the app.');
+  },
+  reqReply(ref) {
+    const r = S.requests.find(x => x.ref === ref); if (!r) return;
+    r.status = 'replied'; r.reply = 'Thanks for writing in. From what you describe, start with the step-by-step guide in “What do I do now?”. If money left your account, call 1930 straight away. Reply here if you need more help.';
+    save(); renderSide(); render(); toast('Push notification: an expert replied to ' + ref + '.');
+  }
+};
+const ADMIN_CHANGE = {
+  adminFilter(el) { readEditor(); adminFilter = el.value; renderSide(); },
+  aeAud(el) { readEditor(); editor.aud = el.value; renderSide(); },
+  reqStatus(el) { const r = S.requests.find(x => x.ref === el.dataset.ref); if (!r) return; r.status = el.value; save(); renderSide(); render(); toast('Push notification: your request ' + r.ref + ' is now “' + lab(REQ_STATUS, r.status) + '”.'); }
+};
+function tickCountdowns() {
+  sideEl.querySelectorAll('[data-countdown]').forEach(el => { const s = Math.max(0, Math.ceil((+el.dataset.countdown - Date.now()) / 1000)); el.textContent = s + 's'; });
+}
+let liveSig = '';
+const sig = () => S.items.filter(i => isLive(i)).map(i => i.id).join(',');
+timers.tick = setInterval(() => {
+  tickCountdowns();
+  const s = sig();
+  if (s !== liveSig) { const first = !liveSig; liveSig = s; if (!first) { readEditor(); renderSide(); if (!['search','chat','phone','otp','expert'].includes(cur().s) && !(cur().s === 'setup')) render(); toast('A scheduled alert just went live.'); } }
+}, 1000);
+liveSig = sig();
+
+$('#reset').addEventListener('click', () => {
+  try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+  S = defaults(); draft = null; otp = null; sends = []; chatLog = []; editor = null; instUI = {owner:null}; tab = 'home'; closeOv(); liveSig = sig(); root('splash'); renderSide();
+});
+
+render(); renderSide();
+})();
+</script>
+</body>
+</html>

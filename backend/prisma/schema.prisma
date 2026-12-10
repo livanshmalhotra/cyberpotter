@@ -1,0 +1,260 @@
+// Cyber Potter backend. Sprint 1 tables: sign-in, sessions, devices, profile,
+// institute and guardian consent. Sprint 2: content, usage events, staff
+// (admins), staff sessions and the audit log. Expert requests and
+// notifications come later (see the backend implementation plan).
+//
+// Personal data lives only in users, user_institutes and guardian_consents.
+// Phone numbers are stored encrypted (AES-256-GCM) plus a keyed hash for
+// lookup; plain numbers are never stored or logged. OTP codes never touch the
+// database: they live in Redis for 5 minutes, as a hash.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   String    @id @default(uuid()) @db.Uuid
+  name                 String?
+  phoneEnc             String?   @map("phone_enc")
+  /// HMAC-SHA256 of the 10-digit number. Cleared on deletion so the number can register again.
+  phoneHash            String?   @unique @map("phone_hash")
+  /// student | youngAdult | parent | teacher | senior | general
+  userType             String?   @map("user_type")
+  /// a8to10 | a11to13 | a14to15 | a16to18 | a19to25 | a26to40 | a41to55 | a55plus
+  ageBand              String?   @map("age_band")
+  language             String    @default("en")
+  /// daily | fewDays | weekly | importantOnly | off
+  notifFrequency       String?   @map("notif_frequency")
+  seniorMode           Boolean   @default(false) @map("senior_mode")
+  textScale            Float     @default(1.0) @map("text_scale")
+  avatar               String?
+  avatarColor          Int       @default(0) @map("avatar_color")
+  /// active | suspended | deleted
+  status               String    @default("active")
+  privacyNoticeVersion String?   @map("privacy_notice_version")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
+  deletedAt            DateTime? @map("deleted_at")
+
+  institute UserInstitute?
+  sessions  Session[]
+  devices   Device[]
+  consents  GuardianConsent[]
+
+  @@map("users")
+}
+
+/// One current institute per user, required at registration.
+model UserInstitute {
+  userId        String   @id @map("user_id") @db.Uuid
+  /// school | college | coaching | work
+  category      String
+  name          String
+  city          String?
+  googlePlaceId String?  @map("google_place_id")
+  /// True when the user typed a name that wasn't in the suggestions.
+  custom        Boolean  @default(false)
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([googlePlaceId])
+  @@map("user_institutes")
+}
+
+/// Places we've seen chosen, so repeat lookups skip Google. Refreshed every 30 days.
+model InstituteCache {
+  googlePlaceId String   @id @map("google_place_id")
+  name          String
+  city          String?
+  category      String
+  types         String[]
+  refreshedAt   DateTime @default(now()) @map("refreshed_at")
+
+  @@map("institutes_cache")
+}
+
+/// Verifiable guardian consent for under-18 users (DPDP Act): the guardian
+/// confirms with a code sent to their own phone.
+model GuardianConsent {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  guardianPhoneHash String?   @map("guardian_phone_hash")
+  guardianPhoneEnc  String?   @map("guardian_phone_enc")
+  /// sms_code
+  method            String    @default("sms_code")
+  /// pending | confirmed | withdrawn
+  status            String    @default("pending")
+  noticeVersion     String?   @map("notice_version")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  confirmedAt       DateTime? @map("confirmed_at")
+  withdrawnAt       DateTime? @map("withdrawn_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@map("guardian_consents")
+}
+
+/// One row per signed-in device. The refresh token rotates on every use; the
+/// previous hash is kept so a replayed old token can be spotted and the
+/// session revoked.
+model Session {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @map("user_id") @db.Uuid
+  deviceId        String?   @map("device_id") @db.Uuid
+  refreshHash     String    @unique @map("refresh_hash")
+  prevRefreshHash String?   @map("prev_refresh_hash")
+  expiresAt       DateTime  @map("expires_at")
+  revokedAt       DateTime? @map("revoked_at")
+  revokeReason    String?   @map("revoke_reason")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  lastUsedAt      DateTime  @default(now()) @map("last_used_at")
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  device Device? @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+/// Guests get a device row too (no user), so urgent alerts can reach them.
+model Device {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String?  @map("user_id") @db.Uuid
+  /// android | ios | web
+  platform   String
+  fcmToken   String?  @map("fcm_token")
+  appVersion String?  @map("app_version")
+  createdAt  DateTime @default(now()) @map("created_at")
+  lastSeen   DateTime @default(now()) @map("last_seen")
+
+  user     User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  sessions Session[]
+
+  @@index([userId])
+  @@map("devices")
+}
+
+/// Everything the app shows: alerts, tips, Cyber Shorts, articles, guides.
+/// Every row carries its audience from day one. Drafts and withdrawn rows are
+/// never sent to the app; scheduled rows go live on their own at publish_at.
+model Content {
+  id            String    @id
+  /// alert | tip | short | article | guide
+  type          String
+  /// One of the 12 safety topics (bullying, phishing, banking, ...)
+  categoryId    String    @map("category_id")
+  /// info | important | urgent
+  severity      String    @default("info")
+  /// True = everyone, guests included. Otherwise user_types and/or age_bands.
+  audienceAll   Boolean   @default(true) @map("audience_all")
+  userTypes     String[]  @map("user_types")
+  ageBands      String[]  @map("age_bands")
+  keywords      String[]
+  requiresLogin Boolean   @default(false) @map("requires_login")
+  /// draft | scheduled | published | withdrawn
+  status        String    @default("draft")
+  publishAt     DateTime? @map("publish_at")
+  readMinutes   Int       @default(2) @map("read_minutes")
+  relatedId     String?   @map("related_id")
+  /// Text per language: { "en": { title, summary, sections[], frames[] }, "hi": ... }
+  text          Json
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @default(now()) @map("updated_at")
+  createdBy     String?   @map("created_by") @db.Uuid
+  updatedBy     String?   @map("updated_by") @db.Uuid
+
+  @@index([status, publishAt])
+  @@map("content")
+}
+
+/// Anonymous usage events from the app, for the analytics dashboard.
+/// Never holds a phone number, name or free text other than a trimmed
+/// search query with long digit runs removed.
+model Event {
+  id         BigInt   @id @default(autoincrement())
+  /// app_open | content_view | search | chatbot_message | short_view |
+  /// helpline_tap | report_guide | expert_request | share
+  name       String
+  deviceId   String?  @map("device_id") @db.Uuid
+  userId     String?  @map("user_id") @db.Uuid
+  itemId     String?  @map("item_id")
+  props      Json?
+  at         DateTime
+  receivedAt DateTime @default(now()) @map("received_at")
+
+  @@index([at])
+  @@index([name, at])
+  @@index([userId])
+  @@map("events")
+}
+
+/// Staff who run the service from the admin panel. Separate from app users:
+/// email + password + authenticator-app code, and a role.
+model Admin {
+  id                 String    @id @default(uuid()) @db.Uuid
+  email              String    @unique
+  name               String
+  /// super | content | expert | analytics
+  role               String
+  /// scrypt: "s1:<salt>:<hash>"
+  passwordHash       String    @map("password_hash")
+  /// True after an account is created or a password is reset by someone else.
+  mustChangePassword Boolean   @default(true) @map("must_change_password")
+  /// Authenticator secret, encrypted like phone numbers.
+  totpSecretEnc      String?   @map("totp_secret_enc")
+  totpEnabled        Boolean   @default(false) @map("totp_enabled")
+  /// Last 30-second step accepted, so a code can't be used twice.
+  totpLastStep       Int?      @map("totp_last_step")
+  /// active | disabled
+  status             String    @default("active")
+  lastLoginAt        DateTime? @map("last_login_at")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  sessions AdminSession[]
+
+  @@map("admins")
+}
+
+/// One row per staff sign-in. The token is random; only its hash is stored.
+model AdminSession {
+  id         String    @id @default(uuid()) @db.Uuid
+  adminId    String    @map("admin_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash")
+  /// web | app
+  client     String    @default("web")
+  expiresAt  DateTime  @map("expires_at")
+  revokedAt  DateTime? @map("revoked_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  lastUsedAt DateTime  @default(now()) @map("last_used_at")
+
+  admin Admin @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId])
+  @@map("admin_sessions")
+}
+
+/// Every staff change, with what it looked like before and after.
+model AuditLog {
+  id         BigInt   @id @default(autoincrement())
+  adminId    String?  @map("admin_id") @db.Uuid
+  adminEmail String   @map("admin_email")
+  /// e.g. content.publish, user.suspend, admin.create, auth.login
+  action     String
+  targetType String?  @map("target_type")
+  targetId   String?  @map("target_id")
+  before     Json?
+  after      Json?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@index([targetType, targetId])
+  @@map("audit")
+}

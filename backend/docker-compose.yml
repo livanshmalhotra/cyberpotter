@@ -1,0 +1,17 @@
+# Optional: PostgreSQL 16 + Redis 7 in Docker, closer to AWS than the built-in
+# local database. Use with DATABASE_URL=postgresql://postgres:postgres@localhost:5432/cyberpotter
+# and REDIS_URL=redis://localhost:6379 in .env (port 5432 may clash with a
+# locally installed PostgreSQL; change the left-hand port if so).
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: cyberpotter
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+volumes:
+  pgdata:

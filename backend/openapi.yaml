@@ -1,0 +1,646 @@
+openapi: 3.0.0
+paths:
+  /v1/auth/otp/request:
+    post:
+      operationId: AuthController_request
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OtpRequestDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OtpRequestResponseDto"
+      summary: Send a 6-digit code by SMS. 30 s between sends, 4 per 15 minutes.
+      tags: &a1
+        - auth
+  /v1/auth/otp/verify:
+    post:
+      operationId: AuthController_verify
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OtpVerifyDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignInResponseDto"
+      summary: Check the code and sign in (creates the account on first sign-in). Name
+        is required.
+      tags: *a1
+  /v1/auth/refresh:
+    post:
+      operationId: AuthController_refresh
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefreshDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokensDto"
+      summary: Swap a refresh token for new tokens. The old refresh token stops working.
+      tags: *a1
+  /v1/auth/logout:
+    post:
+      operationId: AuthController_logout
+      parameters: []
+      responses:
+        "204":
+          description: ""
+      security:
+        - bearer: []
+      tags: *a1
+  /v1/devices:
+    post:
+      operationId: DevicesController_register
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterDeviceDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeviceResponseDto"
+      security:
+        - bearer: []
+      summary: Register or update this phone. Works without signing in.
+      tags:
+        - devices
+  /v1/me:
+    get:
+      operationId: UsersController_me
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileDto"
+      security: &a2
+        - bearer: []
+      tags: &a3
+        - me
+    patch:
+      operationId: UsersController_update
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileDto"
+      security: *a2
+      summary: Update name, setup answers and preferences (Senior Safety Mode, text
+        size)
+      tags: *a3
+    delete:
+      operationId: UsersController_remove
+      parameters: []
+      responses:
+        "204":
+          description: ""
+      security: *a2
+      summary: "Delete the account: signs out every device now and erases personal data"
+      tags: *a3
+  /v1/me/institute:
+    put:
+      operationId: UsersController_setInstitute
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetInstituteDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileDto"
+      security: *a2
+      summary: "Set the institute: a placeId from suggestions, or a typed name. It
+        cannot be removed."
+      tags: *a3
+  /v1/me/export:
+    get:
+      operationId: UsersController_export
+      parameters: []
+      responses:
+        "200":
+          description: ""
+      security: *a2
+      summary: Download all personal data we hold (DPDP right of access)
+      tags: *a3
+  /v1/me/guardian-consent:
+    post:
+      operationId: GuardianConsentController_start
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StartConsentDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StartConsentResponseDto"
+      security: &a4
+        - bearer: []
+      summary: Send a confirmation code to the parent or guardian's phone
+      tags: &a5
+        - me
+    delete:
+      operationId: GuardianConsentController_withdraw
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileDto"
+      security: *a4
+      summary: Withdraw guardian consent
+      tags: *a5
+  /v1/me/guardian-consent/confirm:
+    post:
+      operationId: GuardianConsentController_confirm
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConfirmConsentDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileDto"
+      security: *a4
+      summary: Enter the guardian's code to record consent
+      tags: *a5
+  /v1/institutes/suggest:
+    get:
+      operationId: InstitutesController_suggest
+      parameters:
+        - name: q
+          required: true
+          in: query
+          description: What the user typed. Under 3 letters returns no suggestions.
+          schema:
+            type: string
+        - name: category
+          required: true
+          in: query
+          schema:
+            type: string
+            enum:
+              - school
+              - college
+              - coaching
+              - work
+        - name: sessionToken
+          required: false
+          in: query
+          description: One random token per search session (Google bills per session)
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuggestResponseDto"
+      security:
+        - bearer: []
+      tags:
+        - institutes
+info:
+  title: Cyber Potter API
+  description: 'App API (/v1). Errors are always { "error": { "code", "message" }
+    } with a plain-language message the app can show.'
+  version: 0.1.0
+  contact: {}
+tags: []
+servers: []
+components:
+  securitySchemes:
+    bearer:
+      scheme: bearer
+      bearerFormat: JWT
+      type: http
+  schemas:
+    OtpRequestDto:
+      type: object
+      properties:
+        phone:
+          type: string
+          example: "9876543210"
+          description: 10-digit Indian mobile; +91, 91 or 0 prefixes are accepted
+      required:
+        - phone
+    OtpRequestResponseDto:
+      type: object
+      properties:
+        phoneMasked:
+          type: string
+          example: +91 98••• ••210
+        expiresInSec:
+          type: number
+          example: 300
+        resendInSec:
+          type: number
+          example: 30
+        codeLength:
+          type: number
+          example: 6
+        devCode:
+          type: string
+          description: Development only (OTP_DEV_ECHO). Never present in production.
+      required:
+        - phoneMasked
+        - expiresInSec
+        - resendInSec
+        - codeLength
+    OtpVerifyDto:
+      type: object
+      properties:
+        phone:
+          type: string
+          example: "9876543210"
+        code:
+          type: string
+          example: "123456"
+        name:
+          type: string
+          example: Priya Sharma
+          description: Required. Saved for new users; existing users keep their name.
+        deviceId:
+          type: string
+          description: From POST /v1/devices, to tie the session to this phone
+      required:
+        - phone
+        - code
+        - name
+    InstituteDto:
+      type: object
+      properties:
+        category:
+          type: string
+          enum: &a10
+            - school
+            - college
+            - coaching
+            - work
+        name:
+          type: string
+        city:
+          type: string
+          nullable: true
+        placeId:
+          type: string
+          nullable: true
+        custom:
+          type: boolean
+          description: True when the user typed a name that was not in the suggestions
+      required:
+        - category
+        - name
+        - custom
+    GuardianConsentStateDto:
+      type: object
+      properties:
+        required:
+          type: boolean
+          description: True for under-18 age bands
+        status:
+          type: string
+          enum:
+            - none
+            - pending
+            - confirmed
+            - withdrawn
+        guardianPhone:
+          type: string
+          nullable: true
+          description: Masked guardian number
+        confirmedAt:
+          type: string
+          nullable: true
+      required:
+        - required
+        - status
+    ProfileDto:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        phoneMasked:
+          type: string
+          example: +91 98••• ••210
+        userType:
+          type: string
+          enum: &a6
+            - student
+            - youngAdult
+            - parent
+            - teacher
+            - senior
+            - general
+          nullable: true
+        ageBand:
+          type: string
+          enum: &a7
+            - a8to10
+            - a11to13
+            - a14to15
+            - a16to18
+            - a19to25
+            - a26to40
+            - a41to55
+            - a55plus
+          nullable: true
+        language:
+          type: string
+          enum: &a8
+            - en
+            - hi
+            - bn
+            - mr
+            - ta
+            - te
+            - kn
+            - gu
+        notifFrequency:
+          type: string
+          enum: &a9
+            - daily
+            - fewDays
+            - weekly
+            - importantOnly
+            - off
+          nullable: true
+        seniorMode:
+          type: boolean
+        textScale:
+          type: number
+        avatar:
+          type: string
+          nullable: true
+        avatarColor:
+          type: number
+        institute:
+          nullable: true
+          type: object
+          allOf:
+            - $ref: "#/components/schemas/InstituteDto"
+        guardianConsent:
+          $ref: "#/components/schemas/GuardianConsentStateDto"
+        setupComplete:
+          type: boolean
+          description: Name, institute, user type and age band are all set
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - phoneMasked
+        - language
+        - seniorMode
+        - textScale
+        - avatarColor
+        - guardianConsent
+        - setupComplete
+        - createdAt
+    SignInResponseDto:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        accessTokenExpiresInSec:
+          type: number
+          example: 900
+        refreshToken:
+          type: string
+          description: Rotates on every use. Keep it in secure storage.
+        refreshTokenExpiresAt:
+          type: string
+        isNewUser:
+          type: boolean
+        user:
+          $ref: "#/components/schemas/ProfileDto"
+      required:
+        - accessToken
+        - accessTokenExpiresInSec
+        - refreshToken
+        - refreshTokenExpiresAt
+        - isNewUser
+        - user
+    RefreshDto:
+      type: object
+      properties:
+        refreshToken:
+          type: string
+      required:
+        - refreshToken
+    TokensDto:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        accessTokenExpiresInSec:
+          type: number
+          example: 900
+        refreshToken:
+          type: string
+          description: Rotates on every use. Keep it in secure storage.
+        refreshTokenExpiresAt:
+          type: string
+      required:
+        - accessToken
+        - accessTokenExpiresInSec
+        - refreshToken
+        - refreshTokenExpiresAt
+    RegisterDeviceDto:
+      type: object
+      properties:
+        deviceId:
+          type: string
+          description: Send the ID you got last time to update it instead of making a new
+            one
+        platform:
+          type: string
+          enum:
+            - android
+            - ios
+            - web
+        appVersion:
+          type: string
+        fcmToken:
+          type: string
+          description: Firebase Cloud Messaging token, once push is allowed
+      required:
+        - platform
+    DeviceResponseDto:
+      type: object
+      properties:
+        deviceId:
+          type: string
+      required:
+        - deviceId
+    UpdateProfileDto:
+      type: object
+      properties:
+        name:
+          type: string
+        userType:
+          type: string
+          enum: *a6
+        ageBand:
+          type: string
+          enum: *a7
+        language:
+          type: string
+          enum: *a8
+        notifFrequency:
+          type: string
+          enum: *a9
+        seniorMode:
+          type: boolean
+        textScale:
+          type: number
+          minimum: 0.9
+          maximum: 1.4
+        avatar:
+          type: string
+        avatarColor:
+          type: number
+    SetInstituteDto:
+      type: object
+      properties:
+        category:
+          type: string
+          enum: *a10
+        placeId:
+          type: string
+          description: From /v1/institutes/suggest. Leave out to save a typed name.
+        name:
+          type: string
+          description: Required when placeId is left out
+        city:
+          type: string
+      required:
+        - category
+    StartConsentDto:
+      type: object
+      properties:
+        guardianPhone:
+          type: string
+          example: "9123456780"
+          description: Parent or guardian's 10-digit mobile
+      required:
+        - guardianPhone
+    StartConsentResponseDto:
+      type: object
+      properties:
+        guardianPhoneMasked:
+          type: string
+          example: +91 91••• ••780
+        expiresInSec:
+          type: number
+        resendInSec:
+          type: number
+        devCode:
+          type: string
+          description: Development only
+      required:
+        - guardianPhoneMasked
+        - expiresInSec
+        - resendInSec
+    ConfirmConsentDto:
+      type: object
+      properties:
+        code:
+          type: string
+          example: "123456"
+          description: The code sent to the guardian
+      required:
+        - code
+    SuggestionDto:
+      type: object
+      properties:
+        placeId:
+          type: string
+        name:
+          type: string
+        city:
+          type: string
+          nullable: true
+        category:
+          type: string
+          enum: *a10
+      required:
+        - placeId
+        - name
+        - category
+    SuggestResponseDto:
+      type: object
+      properties:
+        suggestions:
+          type: array
+          items:
+            $ref: "#/components/schemas/SuggestionDto"
+        source:
+          type: string
+          enum:
+            - google
+            - demo
+          description: Show "powered by Google" when google
+      required:
+        - suggestions
+        - source
